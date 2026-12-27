@@ -8,7 +8,7 @@
  *   GEMINI_API_KEY = <your key from https://aistudio.google.com/apikey>
  *
  * Optional Variables:
- *   GEMINI_MODEL   = gemini-2.5-flash-lite (default — cheapest + free tier)
+ *   GEMINI_MODEL   = gemini-3.5-flash-lite (default — current free-tier model)
  *   ALLOWED_ORIGIN = https://ctrlaltnate-dev.github.io (extra origin allowed)
  */
 
@@ -185,7 +185,7 @@ export default {
           service: 'ctrlaltnate-ai-worker',
           hasApiKey: Boolean(env.GEMINI_API_KEY),
           guarded: true,
-          model: env.GEMINI_MODEL || 'gemini-2.5-flash-lite',
+          model: env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
         }),
         { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } }
       );
@@ -243,7 +243,7 @@ export default {
       }
 
       const portfolioContext = typeof body?.portfolioContext === 'string' ? body.portfolioContext : '';
-      const model = env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+      const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
 
       const geminiRes = await fetch(endpoint, {

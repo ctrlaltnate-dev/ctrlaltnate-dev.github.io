@@ -86,7 +86,7 @@ async function startServer() {
 
       // 5. Call Gemini with strict temperature and tight token budget
       const response = await ai.models.generateContent({
-        model: 'gemini-3.1-flash-lite',
+        model: 'gemini-3.5-flash-lite',
         contents: sanitizedContents,
         config: {
           systemInstruction: strictSystemInstruction,
