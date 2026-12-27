@@ -1,0 +1,693 @@
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { Code2, Cpu, Server, Terminal as TerminalIcon, Wrench } from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { useInViewport } from '../hooks/useInViewport';
+import { OdometerNumber, SvgStrokeSwap } from './MotionPrimitives';
+
+/* ==========================================================================
+   Bare Accent SVG Icon (NO rounded box around icon!)
+   ========================================================================== */
+export function BareServiceIcon({
+  type,
+  active,
+}: {
+  type: 'iot' | 'programming' | 'it-systems' | 'software-tools';
+  active: boolean;
+}) {
+  const key = `${type}-${active ? 'hov' : 'idl'}`;
+  return (
+    <span className="inline-flex items-center justify-center accent-text shrink-0">
+      <SvgStrokeSwap iconKey={key} duration={0.55}>
+        {type === 'iot' && <Cpu className="w-8 h-8" strokeWidth={1.65} />}
+        {type === 'programming' && <Code2 className="w-8 h-8" strokeWidth={1.65} />}
+        {type === 'it-systems' && <Server className="w-8 h-8" strokeWidth={1.65} />}
+        {type === 'software-tools' && <Wrench className="w-8 h-8" strokeWidth={1.65} />}
+      </SvgStrokeSwap>
+    </span>
+  );
+}
+
+/* ==========================================================================
+   1. IoT & Electronics — Minimal 3-Stage End-to-End Hardware Flow
+   Instantly readable: Sensor -> Controller -> Cloud with animated signal pulse!
+   ========================================================================== */
+export function IoTSignalGraph() {
+  const { language } = useApp();
+  const [step, setStep] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInViewport(rootRef, '120px 0px', false);
+
+  const stages = [
+    {
+      id: 'sense',
+      titleEn: 'Sense',
+      titleDe: 'Erfassen',
+      sub: language === 'de' ? 'Sensoren · Bauteile' : 'Sensors · Modules',
+      descEn: 'Interfacing sensors & electronic components',
+      descDe: 'Sensoren & Elektronikbauteile anbinden',
+    },
+    {
+      id: 'process',
+      titleEn: 'Process',
+      titleDe: 'Verarbeiten',
+      sub: language === 'de' ? 'MCU · Boards · PCB' : 'MCU · Boards · PCB',
+      descEn: 'Microcontroller firmware & custom circuit boards',
+      descDe: 'Mikrocontroller-Firmware & eigene Leiterplatten',
+    },
+    {
+      id: 'connect',
+      titleEn: 'Connect',
+      titleDe: 'Übertragen',
+      sub: 'Embedded · Cloud · IoT',
+      descEn: 'Real-time communication, alerts & control',
+      descDe: 'Echtzeit-Kommunikation, Alerts & Steuerung',
+    },
+  ];
+
+  useEffect(() => {
+    if (!inView) return;
+    const id = window.setInterval(() => {
+      setStep((s) => (s + 1) % stages.length);
+    }, 2400);
+    return () => window.clearInterval(id);
+  }, [stages.length, inView]);
+
+  const active = stages[step];
+
+  return (
+    <div ref={rootRef} className="space-y-4 py-1">
+      {/* Clean horizontal 3-node connected pipeline (frameless, works seamlessly in Light & Dark) */}
+      <div className="relative flex items-start justify-between gap-2">
+        {/* Continuous connecting rail */}
+        <span
+          aria-hidden="true"
+          className="absolute left-[14%] right-[14%] top-[13px] h-[2px] rounded-full"
+          style={{ backgroundColor: 'var(--border-strong)' }}
+        />
+        {/* Animated active progress segment */}
+        <span
+          aria-hidden="true"
+          className="absolute left-[14%] top-[13px] h-[2px] rounded-full"
+          style={{
+            width: step === 0 ? '0%' : step === 1 ? '36%' : '72%',
+            backgroundColor: 'var(--accent)',
+            boxShadow: '0 0 8px rgba(var(--accent-rgb), 0.6)',
+            transition: 'width 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        />
+
+        {stages.map((st, idx) => {
+          const isReached = idx <= step;
+          const isCurrent = idx === step;
+          return (
+            <button
+              key={st.id}
+              type="button"
+              onClick={() => setStep(idx)}
+              className="relative z-10 flex-1 flex flex-col items-center text-center gap-1.5 cursor-pointer bg-transparent border-0 p-0"
+            >
+              <span
+                className="w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all duration-300"
+                style={{
+                  backgroundColor: isReached ? 'var(--accent)' : 'var(--bg-elevated)',
+                  borderColor: isReached ? 'var(--accent)' : 'var(--border-strong)',
+                  boxShadow: isCurrent ? '0 0 14px rgba(var(--accent-rgb), 0.55)' : 'none',
+                  transform: isCurrent ? 'scale(1.12)' : 'scale(1)',
+                }}
+              >
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{
+                    backgroundColor: isReached ? 'var(--accent-ink)' : 'var(--ink-muted)',
+                  }}
+                />
+              </span>
+
+              <span
+                className="font-display italic text-[17px] sm:text-[19px] font-black uppercase leading-none transition-colors"
+                style={{ color: isCurrent ? 'var(--accent)' : 'var(--ink)' }}
+              >
+                {language === 'de' ? st.titleDe : st.titleEn}
+              </span>
+              <span
+                className="font-mono-tech text-[9.5px] sm:text-[10px] leading-tight"
+                style={{ color: 'var(--ink-muted)' }}
+              >
+                {st.sub}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Concise 1-line highlighted caption explaining the active stage */}
+      <div
+        className="text-center font-mono-tech text-[11px] font-medium pt-1 transition-opacity duration-300"
+        style={{ color: 'var(--ink-secondary)' }}
+      >
+        <span className="font-bold accent-text mr-1.5">
+          {language === 'de' ? active.titleDe : active.titleEn}:
+        </span>
+        <span>{language === 'de' ? active.descDe : active.descEn}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   2. Programming — TRUE INFINITE-LOOP FM Radio Tuner + Self-Drawing SVG
+   Only the Programming card uses the iconic FM Tuner sliding dial!
+   ========================================================================== */
+interface LangShowcaseItem {
+  id: string;
+  name: string;
+  en: string;
+  de: string;
+  roleEn: string;
+  roleDe: string;
+}
+
+function LanguageLineSvg({ id, svgRef }: { id: string; svgRef: React.RefObject<SVGSVGElement | null> }) {
+  const common = {
+    fill: 'none',
+    stroke: 'var(--accent)',
+    strokeWidth: 3.1,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
+
+  if (id === 'python') {
+    return (
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+        <path
+          {...common}
+          d="M59 16 C38 16 38 25 38 35 V47 H61 V52 H29 C19 52 14 59 14 70 C14 81 20 88 29 88 H38 V75 C38 66 45 59 54 59 H74 C81 59 86 54 86 47 V35 C86 24 78 16 59 16 Z"
+        />
+        <path
+          {...common}
+          d="M61 104 C82 104 82 95 82 85 V73 H59 V68 H91 C101 68 106 61 106 50 C106 39 100 32 91 32 H82 V45 C82 54 75 61 66 61 H46 C39 61 34 66 34 73 V85 C34 96 42 104 61 104 Z"
+        />
+        <circle {...common} cx="49" cy="30" r="3.5" />
+        <circle {...common} cx="71" cy="90" r="3.5" />
+      </svg>
+    );
+  }
+
+  if (id === 'cpp') {
+    return (
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+        <polygon {...common} points="60,12 102,36 102,84 60,108 18,84 18,36" />
+        <path {...common} d="M68 44 A20 20 0 1 0 68 76" />
+        <path {...common} d="M76 54 V66 M70 60 H82" />
+        <path {...common} d="M92 54 V66 M86 60 H98" />
+      </svg>
+    );
+  }
+
+  if (id === 'react') {
+    return (
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+        <ellipse {...common} cx="60" cy="60" rx="46" ry="17" />
+        <ellipse {...common} cx="60" cy="60" rx="46" ry="17" transform="rotate(60 60 60)" />
+        <ellipse {...common} cx="60" cy="60" rx="46" ry="17" transform="rotate(120 60 60)" />
+        <circle {...common} cx="60" cy="60" r="6.5" />
+      </svg>
+    );
+  }
+
+  if (id === 'swift') {
+    return (
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+        <path
+          {...common}
+          d="M20 82 C42 96 74 96 92 78 C98 84 102 90 104 94 C106 82 100 66 88 54 C92 42 86 24 72 16 C78 30 76 44 68 54 C54 42 36 28 24 22 C36 38 48 52 58 62 C44 54 26 42 18 36 C28 52 44 68 58 76 C44 82 32 84 20 82 Z"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+      <polygon {...common} points="20,20 100,20 60,60 100,100 20,100" />
+      <line {...common} x1="20" y1="100" x2="60" y2="60" />
+      <line {...common} x1="20" y1="60" x2="60" y2="20" />
+    </svg>
+  );
+}
+
+function InfiniteFmTunerBar({
+  labels,
+  virtualIdx,
+  onSelectReal,
+}: {
+  labels: string[];
+  virtualIdx: number;
+  onSelectReal: (realIdx: number) => void;
+}) {
+  const n = labels.length;
+  // Tripled array lets the strip slide continuously forever left without snapping back!
+  const extended = [...labels, ...labels, ...labels];
+  const centerIdx = n + ((((virtualIdx % n) + n) % n));
+  const trackRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [shiftX, setShiftX] = useState(0);
+  const [instant, setInstant] = useState(false);
+
+  useEffect(() => {
+    const compute = () => {
+      const track = trackRef.current;
+      const btn = itemRefs.current[centerIdx];
+      if (!track || !btn) return;
+      const btnCenter = btn.offsetLeft + btn.offsetWidth / 2;
+      const trackCenter = track.offsetWidth / 2;
+      setShiftX(trackCenter - btnCenter);
+    };
+    compute();
+    window.addEventListener('resize', compute);
+    return () => window.removeEventListener('resize', compute);
+  }, [centerIdx, n]);
+
+  // Brief non-animated recenter only when mounting or resizing
+  useEffect(() => {
+    setInstant(true);
+    const id = requestAnimationFrame(() => setInstant(false));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  return (
+    <div className="relative z-10 w-full select-none pt-1">
+      <div className="relative h-3.5 flex items-end justify-between px-2 overflow-hidden pointer-events-none">
+        {Array.from({ length: 29 }).map((_, i) => {
+          const isMajor = i % 4 === 0;
+          return (
+            <span
+              key={i}
+              className="w-[1px] rounded-full"
+              style={{
+                height: isMajor ? '7px' : '3.5px',
+                backgroundColor: 'var(--ink-muted)',
+                opacity: isMajor ? 0.35 : 0.16,
+              }}
+            />
+          );
+        })}
+        <span
+          aria-hidden="true"
+          className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[2px] h-3.5 rounded-full"
+          style={{
+            backgroundColor: 'var(--accent)',
+            boxShadow: '0 0 8px rgba(var(--accent-rgb), 0.7)',
+          }}
+        />
+      </div>
+
+      <div
+        ref={trackRef}
+        className="relative overflow-hidden py-1.5"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%)',
+        }}
+      >
+        <div
+          className="flex items-center gap-6 w-max"
+          style={{
+            transform: `translate3d(${shiftX.toFixed(1)}px, 0, 0)`,
+            transition: instant ? 'none' : 'transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        >
+          {extended.map((label, idx) => {
+            const dist = Math.abs(idx - centerIdx);
+            const isAct = dist === 0;
+            const opacity = isAct ? 1 : dist === 1 ? 0.44 : 0.2;
+            const realIdx = idx % n;
+            return (
+              <button
+                key={`${label}-${idx}`}
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
+                type="button"
+                onClick={() => onSelectReal(realIdx)}
+                className="font-mono-tech text-[11px] whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 px-1"
+                style={{
+                  color: isAct ? 'var(--accent)' : 'var(--ink-secondary)',
+                  fontWeight: isAct ? 700 : 500,
+                  opacity,
+                  transform: isAct ? 'scale(1.08)' : 'scale(0.95)',
+                  transition: 'opacity 0.42s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease',
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ProgrammingBarGraph() {
+  const { language } = useApp();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [seed, setSeed] = useState(0);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+
+  const items: LangShowcaseItem[] = [
+    {
+      id: 'python',
+      name: 'Python',
+      roleEn: 'AI & Signal Processing',
+      roleDe: 'KI & Signalverarbeitung',
+      en: 'Biomedical ECG models, image processing & quick automation scripts.',
+      de: 'Biomedizinische EKG-Modelle, Bildverarbeitung & Automatisierung.',
+    },
+    {
+      id: 'cpp',
+      name: 'C / C++',
+      roleEn: 'Embedded Firmware',
+      roleDe: 'Embedded-Firmware',
+      en: 'Low-latency ESP32 & Arduino drivers, sensors & custom PCB logic.',
+      de: 'ESP32- & Arduino-Treiber, Sensoren & Echtzeit-Steuerlogik.',
+    },
+    {
+      id: 'react',
+      name: 'React / Web',
+      roleEn: 'Full-Stack Dashboards',
+      roleDe: 'Full-Stack-Dashboards',
+      en: 'Responsive web apps, live telemetry UIs & TypeScript frontends.',
+      de: 'Responsive Web-Apps, Live-Telemetrie & TypeScript-Frontends.',
+    },
+    {
+      id: 'swift',
+      name: 'Swift',
+      roleEn: 'iOS Native Apps',
+      roleDe: 'Native iOS-Apps',
+      en: 'Clean mobile clients paired with Bluetooth & cloud IoT devices.',
+      de: 'Mobile Apps gekoppelt mit Bluetooth- & Cloud-IoT-Geräten.',
+    },
+    {
+      id: 'kotlin',
+      name: 'Kotlin',
+      roleEn: 'Android Mobile',
+      roleDe: 'Android-Apps',
+      en: 'Connected Android interfaces for alerts, maps & device control.',
+      de: 'Android-Apps für Warnungen, Karten & Gerätesteuerung.',
+    },
+  ];
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setActiveIdx((i) => (i + 1) % items.length);
+    }, 3200);
+    return () => window.clearTimeout(id);
+  }, [activeIdx, seed, items.length]);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    const copy = copyRef.current;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const tl = gsap.timeline();
+    if (svg) {
+      const shapes = svg.querySelectorAll<SVGGeometryElement>('path, polygon, ellipse, circle, line');
+      shapes.forEach((el, idx) => {
+        const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 160;
+        gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 0.95 });
+        tl.to(el, { strokeDashoffset: 0, duration: 0.85, ease: 'power2.out' }, idx * 0.09);
+      });
+      tl.fromTo(
+        svg,
+        { scale: 0.9, rotate: -6, opacity: 0 },
+        { scale: 1, rotate: -4, opacity: 1, duration: 0.72, ease: 'expo.out' },
+        0
+      );
+    }
+    if (copy) {
+      tl.fromTo(
+        copy,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'expo.out', clearProps: 'transform' },
+        0.04
+      );
+    }
+    return () => {
+      tl.kill();
+    };
+  }, [activeIdx]);
+
+  const current = items[activeIdx];
+
+  return (
+    <div className="relative min-h-[160px] flex flex-col justify-between gap-4">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -right-4 -bottom-5 sm:-right-3 sm:-bottom-4 w-36 h-36 sm:w-44 sm:h-44 opacity-75"
+      >
+        <LanguageLineSvg key={current.id} id={current.id} svgRef={svgRef} />
+      </div>
+
+      <div ref={copyRef} className="relative z-10 pr-28 sm:pr-40 space-y-1.5">
+        <div className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] accent-text">
+          {language === 'de' ? current.roleDe : current.roleEn}
+        </div>
+        <div className="font-display italic text-[36px] sm:text-[44px] font-black uppercase leading-[0.95] tracking-tight" style={{ color: 'var(--ink)' }}>
+          {current.name}
+        </div>
+        <p className="text-[13.5px] leading-snug m-0 max-w-[34ch]" style={{ color: 'var(--ink-secondary)' }}>
+          {language === 'de' ? current.de : current.en}
+        </p>
+      </div>
+
+      <InfiniteFmTunerBar
+        labels={items.map((item) => item.name)}
+        virtualIdx={activeIdx}
+        onSelectReal={(idx) => {
+          setActiveIdx(idx);
+          setSeed((s) => s + 1);
+        }}
+      />
+    </div>
+  );
+}
+
+/* ==========================================================================
+   3. IT Systems — Live CLI / Terminal Ops Check Console
+   Distinct terminal-command style showing real verified ops metrics!
+   ========================================================================== */
+export function ITSystemsTrendGraph() {
+  const { language } = useApp();
+  const [activeIdx, setActiveIdx] = useState(2);
+
+  const checks = [
+    {
+      cmd: 'egat.sensors',
+      metric: '-15%',
+      labelEn: 'Lower sensor error',
+      labelDe: 'Weniger Fehler',
+    },
+    {
+      cmd: 'chula.uptime',
+      metric: '98%',
+      labelEn: 'Lab system uptime',
+      labelDe: 'System-Verfügbarkeit',
+    },
+    {
+      cmd: 'aia.rfid',
+      metric: '-30%',
+      labelEn: 'Less RFID downtime',
+      labelDe: 'Weniger Ausfallzeit',
+    },
+    {
+      cmd: 'mikrotik.net',
+      metric: '24/7',
+      labelEn: 'Network & access ops',
+      labelDe: 'Netzwerk & Zugriff',
+    },
+  ];
+
+  const [tick, setTick] = useState(0);
+  const [phase, setPhase] = useState<'spin' | 'blink' | 'ok'>('ok');
+  const [spinFrame, setSpinFrame] = useState(0);
+  const opsRef = useRef<HTMLDivElement>(null);
+  const opsInView = useInViewport(opsRef, '120px 0px', false);
+  const SPIN_FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧'];
+
+  useEffect(() => {
+    if (!opsInView) return;
+    const id = window.setInterval(() => {
+      setTick((t) => t + 1);
+      setActiveIdx((i) => (i + 1) % checks.length);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [checks.length, opsInView]);
+
+  // Alternate playful spinner / blink states whenever the active row advances
+  useEffect(() => {
+    if (!opsInView || tick === 0) return;
+    const mode: 'spin' | 'blink' | 'ok' =
+      tick % 3 === 1 ? 'spin' : tick % 3 === 2 ? 'blink' : 'ok';
+    setPhase(mode);
+    if (mode !== 'ok') {
+      const reset = window.setTimeout(() => setPhase('ok'), 460);
+      return () => window.clearTimeout(reset);
+    }
+  }, [tick, opsInView]);
+
+  // Fast smooth Braille spinner frames only while spinning & visible
+  useEffect(() => {
+    if (!opsInView || phase !== 'spin') return;
+    const id = window.setInterval(() => {
+      setSpinFrame((f) => (f + 1) % SPIN_FRAMES.length);
+    }, 60);
+    return () => window.clearInterval(id);
+  }, [phase, opsInView]);
+
+  const current = checks[activeIdx];
+
+  return (
+    <div
+      ref={opsRef}
+      className="rounded-2xl border p-4 space-y-2.5 font-mono-tech"
+      style={{
+        backgroundColor: '#070c08',
+        borderColor: 'rgba(255, 255, 255, 0.12)',
+      }}
+    >
+      <div className="flex items-center justify-between text-[10px] pb-2 border-b border-white/10 text-[#9ec4a2]">
+        <span className="inline-flex items-center gap-1.5">
+          <TerminalIcon className="w-3.5 h-3.5 text-[#39ff14]" />
+          <span className="text-[#f4f9f4] font-semibold">ops@ctrlaltnate:~$</span>
+          <span>
+            status
+            <span className="text-[#39ff14] animate-underscore-blink" aria-hidden="true">_</span>
+          </span>
+        </span>
+        <span className="text-[#39ff14] font-bold">
+          <OdometerNumber key={current.cmd} value={current.metric} />
+        </span>
+      </div>
+
+      <div className="space-y-1.5">
+        {checks.map((row, idx) => {
+          const isAct = idx === activeIdx;
+          const isSpinning = isAct && phase === 'spin';
+          const isBlinking = isAct && phase === 'blink';
+
+          return (
+            <button
+              key={row.cmd}
+              type="button"
+              onClick={() => {
+                setActiveIdx(idx);
+                setPhase('spin');
+                window.setTimeout(() => setPhase('ok'), 420);
+              }}
+              className="w-full flex items-center justify-between gap-2 px-2 py-1 rounded-md text-left text-[11px] cursor-pointer transition-all duration-200"
+              style={{
+                backgroundColor: isAct ? 'rgba(57, 255, 20, 0.14)' : 'transparent',
+                color: isAct ? '#f4f9f4' : 'rgba(244, 249, 244, 0.5)',
+              }}
+            >
+              <span className="truncate">
+                <span className={`text-[#39ff14] mr-1.5 ${isBlinking ? 'animate-pulse' : ''}`}>
+                  {isSpinning ? SPIN_FRAMES[spinFrame] : isAct ? '>' : '·'}
+                </span>
+                <span className={isAct ? 'font-bold' : ''}>{row.cmd}</span>
+                <span className="hidden sm:inline opacity-65 ml-2">
+                  {language === 'de' ? row.labelDe : row.labelEn}
+                </span>
+              </span>
+              <span className="shrink-0 flex items-center gap-1.5">
+                <span className={isAct ? 'text-[#39ff14] font-bold' : ''}>{row.metric}</span>
+                <span
+                  className={`text-[9px] px-1.5 py-0.5 rounded font-bold min-w-[26px] text-center ${
+                    isBlinking ? 'animate-pulse' : ''
+                  }`}
+                  style={{
+                    backgroundColor: isSpinning
+                      ? 'rgba(255, 190, 40, 0.2)'
+                      : isAct
+                      ? 'rgba(57, 255, 20, 0.2)'
+                      : 'rgba(255,255,255,0.06)',
+                    color: isSpinning
+                      ? '#ffc94a'
+                      : isAct
+                      ? '#39ff14'
+                      : 'rgba(244,249,244,0.45)',
+                  }}
+                >
+                  {isSpinning ? SPIN_FRAMES[spinFrame] : 'OK'}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   4. Software Tools — Pure Icon-Only Infinite Marquee (Zero text labels!)
+   Silky continuous loop using real software icons with soft edge fade mask.
+   ========================================================================== */
+const TOOL_ICONS = [
+  { id: 'vscode', alt: 'VS Code', src: '/assets/images/icon-vscode.png' },
+  { id: 'kicad', alt: 'KiCad', src: '/assets/images/icon-kicad.png' },
+  { id: 'photoshop', alt: 'Adobe Photoshop', src: '/assets/images/icon-photoshop.png' },
+  { id: 'lightroom', alt: 'Adobe Lightroom', src: '/assets/images/icon-lightroom.png' },
+  { id: 'finalcut', alt: 'Final Cut Pro', src: '/assets/images/icon-finalcut.png' },
+  { id: 'office', alt: 'Microsoft Office', src: '/assets/images/icon-office.png' },
+];
+
+export function ToolsRadialGraph() {
+  const loop = [...TOOL_ICONS, ...TOOL_ICONS];
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const inView = useInViewport(toolsRef, '120px 0px', false);
+
+  return (
+    <div
+      ref={toolsRef}
+      className="relative w-full flex items-center overflow-hidden group"
+      style={{ contain: 'layout paint style' }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-10 z-10"
+        style={{ background: 'linear-gradient(to right, var(--bg-elevated, var(--bg)) 0%, transparent 100%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-10 z-10"
+        style={{ background: 'linear-gradient(to left, var(--bg-elevated, var(--bg)) 0%, transparent 100%)' }}
+      />
+      <div
+        className="flex items-center gap-9 sm:gap-12 w-max py-2 group-hover:[animation-play-state:paused]"
+        style={{
+          animation: 'tool-marquee 10s linear infinite',
+          animationPlayState: inView ? 'running' : 'paused',
+          willChange: inView ? 'transform' : 'auto',
+        }}
+      >
+        {loop.map((tool, i) => (
+          <div
+            key={`${tool.id}-${i}`}
+            title={tool.alt}
+            className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110"
+          >
+            <img
+              src={tool.src}
+              alt={tool.alt}
+              className="w-full h-full object-contain drop-shadow-md"
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

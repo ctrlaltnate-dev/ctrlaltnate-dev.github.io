@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment / secrets (NEVER commit API keys!)
+.env
+.env.*
+!.env.example
+
+# Raw reference / local drafts (already copied to public/assets/)
+ref/
+
+# OS & logs
+.DS_Store
+*.log
+npm-debug.log*
