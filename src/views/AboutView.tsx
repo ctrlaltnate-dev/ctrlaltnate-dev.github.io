@@ -906,84 +906,88 @@ function ImpactBentoSection({
 
   const tileConfigs = [
     {
-      span: 'col-span-2 lg:col-span-5 lg:row-span-2 min-h-[210px] sm:min-h-[280px] p-6 sm:p-8 flex flex-col justify-between',
-      icon: (cls: string) => <Trophy className={cls} strokeWidth={1.9} />,
-      numCls: 'text-[72px] sm:text-[96px] lg:text-[108px]',
+      span: 'col-span-2 lg:col-span-5 lg:row-span-2 min-h-[220px] sm:min-h-[300px] p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-4',
+      icon: (cls: string) => <Trophy className={cls} strokeWidth={1.65} />,
+      wmCls: 'w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 -right-8 -bottom-10',
+      numCls: 'text-[96px] sm:text-[136px] lg:text-[168px]',
+      firstCls: 'text-[28px] sm:text-[36px] lg:text-[42px]',
+      restCls: 'text-[20px] sm:text-[26px] lg:text-[30px]',
+      subCls: 'text-[11px] sm:text-[12.5px]',
       tilt: '-rotate-12',
       style: isLight
         ? {
             bg: '#12c244',
             text: '#060d07',
-            muted: 'rgba(6, 13, 7, 0.72)',
+            muted: 'rgba(6, 13, 7, 0.74)',
             border: 'rgba(6, 13, 7, 0.14)',
-            badgeBg: 'rgba(6, 13, 7, 0.12)',
-            badgeInk: '#060d07',
-            wmOp: 0.14,
+            wmOp: 0.16,
           }
         : {
             bg: '#0e5f27',
             text: '#f5f7f5',
-            muted: 'rgba(245, 247, 245, 0.74)',
+            muted: 'rgba(245, 247, 245, 0.76)',
             border: 'rgba(74, 255, 119, 0.28)',
-            badgeBg: 'rgba(74, 255, 119, 0.14)',
-            badgeInk: '#4aff77',
-            wmOp: 0.14,
+            wmOp: 0.16,
           },
     },
     {
-      span: 'col-span-2 lg:col-span-7 min-h-[150px] sm:min-h-[168px] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4',
-      icon: (cls: string) => <Cpu className={cls} strokeWidth={1.85} />,
-      numCls: 'text-[58px] sm:text-[78px]',
+      span: 'col-span-2 lg:col-span-7 min-h-[168px] sm:min-h-[192px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6',
+      icon: (cls: string) => <Cpu className={cls} strokeWidth={1.65} />,
+      wmCls: 'w-40 h-40 sm:w-52 sm:h-52 lg:w-60 lg:h-60 -right-6 -bottom-8',
+      numCls: 'text-[80px] sm:text-[108px] lg:text-[128px]',
+      firstCls: 'text-[26px] sm:text-[34px] lg:text-[38px]',
+      restCls: 'text-[19px] sm:text-[24px] lg:text-[28px]',
+      subCls: 'text-[11px] sm:text-[12px]',
       tilt: 'rotate-6',
       style: isLight
         ? {
             bg: '#f5f7f5',
             text: '#0b110c',
-            muted: 'rgba(11, 17, 12, 0.62)',
+            muted: 'rgba(11, 17, 12, 0.64)',
             border: 'rgba(11, 17, 12, 0.12)',
-            badgeBg: 'rgba(18, 194, 68, 0.14)',
-            badgeInk: '#095d22',
-            wmOp: 0.08,
+            wmOp: 0.1,
           }
         : {
             bg: '#f5f7f5',
             text: '#0b110c',
-            muted: 'rgba(11, 17, 12, 0.64)',
+            muted: 'rgba(11, 17, 12, 0.66)',
             border: 'rgba(255, 255, 255, 0.8)',
-            badgeBg: 'rgba(14, 95, 39, 0.12)',
-            badgeInk: '#095d22',
-            wmOp: 0.08,
+            wmOp: 0.11,
           },
     },
     {
-      span: 'col-span-1 lg:col-span-4 min-h-[146px] sm:min-h-[162px] p-4 sm:p-6 flex flex-col justify-between gap-3',
-      icon: (cls: string) => <Clock className={cls} strokeWidth={1.85} />,
-      numCls: 'text-[44px] sm:text-[62px]',
+      span: 'col-span-1 lg:col-span-4 min-h-[156px] sm:min-h-[190px] p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-3',
+      icon: (cls: string) => <Clock className={cls} strokeWidth={1.65} />,
+      wmCls: 'w-32 h-32 sm:w-44 sm:h-44 lg:w-48 lg:h-48 -right-6 -bottom-7',
+      numCls: 'text-[46px] sm:text-[72px] lg:text-[84px]',
+      firstCls: 'text-[20px] sm:text-[26px] lg:text-[30px]',
+      restCls: 'text-[14px] sm:text-[19px] lg:text-[22px]',
+      subCls: 'text-[9.5px] sm:text-[11px]',
       tilt: '-rotate-6',
       style: isLight
         ? {
             bg: '#e8ede9',
             text: '#0b110c',
-            muted: 'rgba(11, 17, 12, 0.62)',
+            muted: 'rgba(11, 17, 12, 0.64)',
             border: 'rgba(11, 17, 12, 0.1)',
-            badgeBg: 'rgba(11, 17, 12, 0.08)',
-            badgeInk: '#0b110c',
-            wmOp: 0.08,
+            wmOp: 0.11,
           }
         : {
             bg: '#1c241e',
             text: '#f5f7f5',
-            muted: 'rgba(245, 247, 245, 0.64)',
+            muted: 'rgba(245, 247, 245, 0.66)',
             border: 'rgba(255, 255, 255, 0.12)',
-            badgeBg: 'rgba(255, 255, 255, 0.09)',
-            badgeInk: '#4aff77',
-            wmOp: 0.1,
+            wmOp: 0.13,
           },
     },
     {
-      span: 'col-span-1 lg:col-span-3 min-h-[146px] sm:min-h-[162px] p-4 sm:p-6 flex flex-col justify-between gap-3',
-      icon: (cls: string) => <Globe className={cls} strokeWidth={1.85} />,
-      numCls: 'text-[44px] sm:text-[62px]',
+      span: 'col-span-1 lg:col-span-3 min-h-[156px] sm:min-h-[190px] p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-3',
+      icon: (cls: string) => <Globe className={cls} strokeWidth={1.65} />,
+      wmCls: 'w-32 h-32 sm:w-44 sm:h-44 lg:w-48 lg:h-48 -right-6 -bottom-7',
+      numCls: 'text-[56px] sm:text-[80px] lg:text-[96px]',
+      firstCls: 'text-[20px] sm:text-[26px] lg:text-[30px]',
+      restCls: 'text-[14px] sm:text-[19px] lg:text-[22px]',
+      subCls: 'text-[9.5px] sm:text-[11px]',
       tilt: 'rotate-12',
       style: isLight
         ? {
@@ -991,18 +995,14 @@ function ImpactBentoSection({
             text: '#f5f7f5',
             muted: 'rgba(245, 247, 245, 0.68)',
             border: 'rgba(11, 17, 12, 0.2)',
-            badgeBg: 'rgba(34, 240, 90, 0.16)',
-            badgeInk: '#22f05a',
-            wmOp: 0.12,
+            wmOp: 0.14,
           }
         : {
             bg: '#0b110c',
             text: '#f5f7f5',
-            muted: 'rgba(245, 247, 245, 0.65)',
+            muted: 'rgba(245, 247, 245, 0.66)',
             border: 'rgba(74, 255, 119, 0.24)',
-            badgeBg: 'rgba(74, 255, 119, 0.14)',
-            badgeInk: '#4aff77',
-            wmOp: 0.12,
+            wmOp: 0.15,
           },
     },
   ];
@@ -1037,55 +1037,41 @@ function ImpactBentoSection({
                 color: cfg.style.text,
               }}
             >
-              {/* Oversized tilted watermark SVG */}
+              {/* Single oversized tilted watermark SVG (no duplicate corner badge!) */}
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute -right-5 -bottom-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${cfg.tilt} group-hover:scale-110 group-hover:rotate-0`}
+                className={`pointer-events-none absolute transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${cfg.wmCls} ${cfg.tilt} group-hover:scale-110 group-hover:rotate-0`}
                 style={{ color: cfg.style.text, opacity: cfg.style.wmOp }}
               >
-                {cfg.icon(idx === 0 ? 'w-44 h-44 sm:w-56 sm:h-56' : 'w-28 h-28 sm:w-36 sm:h-36')}
+                {cfg.icon('w-full h-full')}
               </span>
 
-              {/* Top icon badge + number */}
-              <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="flex flex-col gap-3">
-                  <span
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"
-                    style={{
-                      backgroundColor: cfg.style.badgeBg,
-                      color: cfg.style.badgeInk,
-                    }}
-                  >
-                    {cfg.icon('w-5 h-5')}
-                  </span>
-
-                  <div
-                    className={`font-display italic font-black tracking-tight leading-[0.9] pr-2 ${cfg.numCls}`}
-                    style={{ color: cfg.style.text }}
-                  >
-                    <OdometerNumber
-                      key={`${metric.value}-${entered[idx] ? 'in' : 'out'}`}
-                      value={metric.value}
-                      replayOnHover
-                    />
-                  </div>
-                </div>
+              {/* Hero Odometer number */}
+              <div
+                className={`relative z-10 font-display italic font-black tracking-tight leading-[0.84] pr-2 ${cfg.numCls}`}
+                style={{ color: cfg.style.text }}
+              >
+                <OdometerNumber
+                  key={`${metric.value}-${entered[idx] ? 'in' : 'out'}`}
+                  value={metric.value}
+                  replayOnHover
+                />
               </div>
 
               {/* Mixed bold + light editorial typography */}
-              <div className="relative z-10 flex flex-col gap-0.5 sm:text-left">
-                <div className="leading-tight tracking-tight flex flex-wrap items-baseline gap-x-1.5">
-                  <span className="font-display italic font-black uppercase text-[20px] sm:text-[26px]">
+              <div className={`relative z-10 flex flex-col gap-0.5 ${idx === 1 ? 'sm:items-end sm:text-right sm:pb-1.5 sm:pr-6' : ''}`}>
+                <div className="leading-[0.98] tracking-tight flex flex-wrap items-baseline gap-x-1.5">
+                  <span className={`font-display italic font-black uppercase ${cfg.firstCls}`}>
                     {firstWord}
                   </span>
                   {restWords && (
-                    <span className="font-display italic font-normal uppercase text-[15px] sm:text-[20px] opacity-80">
+                    <span className={`font-display italic font-normal uppercase opacity-80 ${cfg.restCls}`}>
                       {restWords}
                     </span>
                   )}
                 </div>
                 <div
-                  className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.08em]"
+                  className={`font-mono-tech uppercase tracking-[0.09em] ${cfg.subCls}`}
                   style={{ color: cfg.style.muted }}
                 >
                   {metric.sub}
