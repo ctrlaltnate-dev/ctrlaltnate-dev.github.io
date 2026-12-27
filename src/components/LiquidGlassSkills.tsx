@@ -405,7 +405,8 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
     raf = requestAnimationFrame(positionCards);
 
     const probe = document.createElement('canvas');
-    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    // On mobile (< 768px), skip WebGL for 27 moving cards and use crisp 60fps CSS frosted `.lg-skill-card`
+    const gl = isMobile ? null : probe.getContext('webgl2') || probe.getContext('webgl');
     let rafInit = 0;
     let rafPaint1 = 0;
     let rafPaint2 = 0;
