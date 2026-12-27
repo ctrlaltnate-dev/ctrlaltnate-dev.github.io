@@ -48,6 +48,7 @@ setInterval(() => {
  */
 const PORTFOLIO_ALLOWLIST_KEYWORDS = [
   'ekkaluck', 'nate', 'ctrlaltnate', 'doungmusik',
+  'เน็ต', 'เนต', 'เนท', 'เอกลักษณ์', 'ด่วงมุสิก', 'ภาษา',
   'portfolio', 'พอร์ต', 'ผลงาน', 'โปรเจกต์', 'โปรเจค', 'project',
   'ประวัติ', 'resume', 'cv', 'experience', 'ประสบการณ์', 'ประวัติการทำงาน',
   'skill', 'skills', 'ทักษะ', 'ความสามารถ', 'ถนัด',

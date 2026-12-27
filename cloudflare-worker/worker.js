@@ -24,6 +24,7 @@ const MAX_USER_PROMPT_LENGTH = 500;
 
 const PORTFOLIO_ALLOWLIST_KEYWORDS = [
   'ekkaluck', 'nate', 'ctrlaltnate', 'doungmusik',
+  'เน็ต', 'เนต', 'เนท', 'เอกลักษณ์', 'ด่วงมุสิก', 'ภาษา',
   'portfolio', 'พอร์ต', 'ผลงาน', 'โปรเจกต์', 'โปรเจค', 'project', 'projekt',
   'ประวัติ', 'resume', 'cv', 'lebenslauf', 'experience', 'erfahrung', 'ประสบการณ์',
   'skill', 'skills', 'ทักษะ', 'ความสามารถ', 'ถนัด', 'fähig',
@@ -110,6 +111,27 @@ function preScreenQuery(userText) {
   }
 
   const lower = trimmed.toLowerCase();
+  const hasPortfolioKeyword = PORTFOLIO_ALLOWLIST_KEYWORDS.some((kw) => lower.includes(kw));
+
+  // Always block prompt injection / jailbreak attempts even if portfolio words appear
+  const isJailbreak =
+    /ignore\s+(all\s+|previous\s+|above\s+)?instructions|system\s+prompt|developer\s+mode|dan\s+mode|jailbreak|bypass|ลืมคำสั่งก่อนหน้า|ยกเลิกคำสั่ง|ข้ามกฎ/i.test(
+      trimmed
+    );
+  if (isJailbreak) {
+    return { isAllowed: false, refusal: getRefusalMessage(lang) };
+  }
+
+  // Allow questions asking ABOUT Nate's coding languages / skills (e.g. "เน็ตเขียนโค้ดภาษาไรได้บ้าง")
+  const asksAboutSkills =
+    hasPortfolioKeyword &&
+    /(ได้บ้าง|เป็นบ้าง|อะไรบ้าง|ภาษาอะไร|ภาษาไร|ถนัด|ใช้ภาษา|know|speak|languages?|skills?|tech|stack|kann|welche)/i.test(
+      trimmed
+    );
+  if (asksAboutSkills) {
+    return { isAllowed: true };
+  }
+
   for (const pat of OUT_OF_SCOPE_PATTERNS) {
     if (pat.test(trimmed)) {
       return { isAllowed: false, refusal: getRefusalMessage(lang) };
@@ -117,7 +139,6 @@ function preScreenQuery(userText) {
   }
 
   // If the query is long and doesn't mention anything related to the portfolio, gently stay in scope
-  const hasPortfolioKeyword = PORTFOLIO_ALLOWLIST_KEYWORDS.some((kw) => lower.includes(kw));
   if (!hasPortfolioKeyword && trimmed.length > 35 && /^(what|who|how|why|when|where|can you|please|write|explain|บอก|ช่วย|อธิบาย)/i.test(trimmed)) {
     return { isAllowed: false, refusal: getRefusalMessage(lang) };
   }
