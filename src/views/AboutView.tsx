@@ -30,10 +30,8 @@ import {
   HeroRoleStage,
   HighlightUnderline,
   OdometerNumber,
-  Reveal,
   StickySectionHeader,
   SvgStrokeSwap,
-  VelocityMarquee,
 } from '../components/MotionPrimitives';
 import {
   BareServiceIcon,
@@ -212,52 +210,6 @@ export function AboutView() {
       de: 'Professioneller Workflow mit VS Code, KiCad-PCB-CAD, Adobe Photoshop & Lightroom sowie Final Cut Pro für Demos und Präsentationen.',
     },
   };
-
-  const marqueeItems = [
-    {
-      label: language === 'de' ? 'Royal Award · 2. Platz' : 'Royal Award · 2nd Place',
-      meta: 'Junior Inventor VEC · 2018',
-      icon: <Trophy className="w-4 h-4" strokeWidth={2.2} />,
-      accent: true,
-    },
-    {
-      label: 'ECG AI · ≥90% Accuracy',
-      meta: 'ADS1293 · Raspberry Pi CM5',
-      icon: <HeartPulse className="w-4 h-4" strokeWidth={2.2} />,
-    },
-    {
-      label: language === 'de' ? 'RRR Award · 1. Platz' : 'RRR Award · 1st Place',
-      meta: 'KidsAlarm National · 2016',
-      icon: <Award className="w-4 h-4" strokeWidth={2.2} />,
-      accent: true,
-    },
-    {
-      label: 'SEAMEO Top 10 Thailand',
-      meta: 'Wuxi, China · Exchange',
-      icon: <Globe className="w-4 h-4" strokeWidth={2.2} />,
-    },
-    {
-      label: 'Embedded & IoT Systems',
-      meta: 'ESP32 · KiCad PCB · RFID',
-      icon: <Cpu className="w-4 h-4" strokeWidth={2.2} />,
-    },
-    {
-      label: language === 'de' ? 'Street- & Porträtfotografie' : 'Street & Portrait Photo',
-      meta: 'By Passion',
-      icon: <Camera className="w-4 h-4" strokeWidth={2.2} />,
-      accent: true,
-    },
-    {
-      label: 'BLE Hospital Navigation',
-      meta: 'RSSI · NFC · FSM · LVGL',
-      icon: <Radio className="w-4 h-4" strokeWidth={2.2} />,
-    },
-    {
-      label: language === 'de' ? '5.000+ Std. Erfahrung' : '5,000+ Guide Hours',
-      meta: 'EGAT Maemoh · Museums',
-      icon: <Clock className="w-4 h-4" strokeWidth={2.2} />,
-    },
-  ];
 
   return (
     <div className="space-y-10 sm:space-y-14 md:space-y-20">
@@ -735,43 +687,14 @@ export function AboutView() {
         </LiquidGlassShowcase>
       </section>
 
-      {/* Scroll-Velocity Marquee */}
-      <VelocityMarquee items={marqueeItems} />
-
       {/* =================================================================
-          Highlight Metrics — Big Slot-Machine / Odometer Numbers
+          Impact Snapshot — Asymmetric Bento Box with Scroll-Tracked Reveal
           ================================================================= */}
-      <Reveal>
-        <section aria-label={t.about.metricsLabel} className="space-y-5">
-          <div
-            className="font-mono-tech text-[11px] uppercase tracking-[0.2em]"
-            style={{ color: 'var(--ink-muted)' }}
-          >
-            {t.about.metricsLabel}
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            {t.about.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="lg-surface lg-surface-interactive rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between gap-2 sm:gap-3 cursor-default"
-              >
-                <div className="font-display italic font-black text-4xl sm:text-6xl tracking-tight accent-text leading-none">
-                  <OdometerNumber value={metric.value} replayOnHover />
-                </div>
-                <div>
-                  <div className="text-[13.5px] sm:text-[15.5px] font-bold leading-snug">{metric.label}</div>
-                  <div
-                    className="font-mono-tech text-[10px] sm:text-[11px] mt-0.5 sm:mt-1"
-                    style={{ color: 'var(--ink-muted)' }}
-                  >
-                    {metric.sub}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </Reveal>
+      <ImpactBentoSection
+        metrics={t.about.metrics}
+        label={t.about.metricsLabel}
+        isLight={theme === 'light'}
+      />
 
       {/* =================================================================
           What I'm Doing — NO category filters, NO labs, NO boxed SVG icons
@@ -899,5 +822,277 @@ export function AboutView() {
       {/* Photography Showcase — Full dual-row auto-scrolling gallery with lightbox zoom */}
       <PhotographyShowcase />
     </div>
+  );
+}
+
+/* ==========================================================================
+   ImpactBentoSection — Asymmetric 4-tone Bento Box with scroll-tracked reveal
+   Mixed weights, unique SVG icons/watermarks, and big Odometer numbers.
+   ========================================================================== */
+function ImpactBentoSection({
+  metrics,
+  label,
+  isLight,
+}: {
+  metrics: ReadonlyArray<{ value: string; label: string; sub: string }>;
+  label: string;
+  isLight: boolean;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const [entered, setEntered] = useState<boolean[]>(() => metrics.map(() => false));
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+
+    const evaluate = () => {
+      raf = 0;
+      const vh = Math.max(window.innerHeight, 1);
+      const enterRange = Math.min(200, vh * 0.28);
+      const exitRange = Math.min(130, vh * 0.18);
+
+      const nextEntered: boolean[] = [];
+      for (let i = 0; i < metrics.length; i++) {
+        const el = tileRefs.current[i];
+        if (!el) {
+          nextEntered.push(false);
+          continue;
+        }
+        const rect = el.getBoundingClientRect();
+        const isVisible = rect.top < vh * 0.96 && rect.bottom > 16;
+        nextEntered.push(isVisible);
+
+        if (!prefersReduced) {
+          const stagger = (i % 4) * 32;
+          const enterRaw = (vh - (rect.top + stagger)) / Math.max(enterRange, 1);
+          const exitRaw = (rect.bottom - 12) / Math.max(exitRange, 1);
+          const pEnter = Math.max(0, Math.min(1, enterRaw));
+          const pExit = Math.max(0, Math.min(1, exitRaw));
+          const p = Math.min(pEnter, pExit);
+          const e = 1 - Math.pow(1 - p, 3);
+          const dir = pExit < pEnter ? -1 : 1;
+
+          el.style.setProperty('--bento-op', e.toFixed(3));
+          el.style.setProperty('--bento-ty', `${((1 - e) * dir * 26).toFixed(1)}px`);
+          el.style.setProperty('--bento-sc', (0.91 + 0.09 * e).toFixed(3));
+        }
+      }
+
+      setEntered((prev) =>
+        prev.length === nextEntered.length && prev.every((v, idx) => v === nextEntered[idx])
+          ? prev
+          : nextEntered
+      );
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(evaluate);
+    };
+
+    evaluate();
+    const t1 = window.setTimeout(evaluate, 180);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [metrics.length]);
+
+  const tileConfigs = [
+    {
+      span: 'col-span-2 lg:col-span-5 lg:row-span-2 min-h-[210px] sm:min-h-[280px] p-6 sm:p-8 flex flex-col justify-between',
+      icon: (cls: string) => <Trophy className={cls} strokeWidth={1.9} />,
+      numCls: 'text-[72px] sm:text-[96px] lg:text-[108px]',
+      tilt: '-rotate-12',
+      style: isLight
+        ? {
+            bg: '#12c244',
+            text: '#060d07',
+            muted: 'rgba(6, 13, 7, 0.72)',
+            border: 'rgba(6, 13, 7, 0.14)',
+            badgeBg: 'rgba(6, 13, 7, 0.12)',
+            badgeInk: '#060d07',
+            wmOp: 0.14,
+          }
+        : {
+            bg: '#0e5f27',
+            text: '#f5f7f5',
+            muted: 'rgba(245, 247, 245, 0.74)',
+            border: 'rgba(74, 255, 119, 0.28)',
+            badgeBg: 'rgba(74, 255, 119, 0.14)',
+            badgeInk: '#4aff77',
+            wmOp: 0.14,
+          },
+    },
+    {
+      span: 'col-span-2 lg:col-span-7 min-h-[150px] sm:min-h-[168px] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4',
+      icon: (cls: string) => <Cpu className={cls} strokeWidth={1.85} />,
+      numCls: 'text-[58px] sm:text-[78px]',
+      tilt: 'rotate-6',
+      style: isLight
+        ? {
+            bg: '#f5f7f5',
+            text: '#0b110c',
+            muted: 'rgba(11, 17, 12, 0.62)',
+            border: 'rgba(11, 17, 12, 0.12)',
+            badgeBg: 'rgba(18, 194, 68, 0.14)',
+            badgeInk: '#095d22',
+            wmOp: 0.08,
+          }
+        : {
+            bg: '#f5f7f5',
+            text: '#0b110c',
+            muted: 'rgba(11, 17, 12, 0.64)',
+            border: 'rgba(255, 255, 255, 0.8)',
+            badgeBg: 'rgba(14, 95, 39, 0.12)',
+            badgeInk: '#095d22',
+            wmOp: 0.08,
+          },
+    },
+    {
+      span: 'col-span-1 lg:col-span-4 min-h-[146px] sm:min-h-[162px] p-4 sm:p-6 flex flex-col justify-between gap-3',
+      icon: (cls: string) => <Clock className={cls} strokeWidth={1.85} />,
+      numCls: 'text-[44px] sm:text-[62px]',
+      tilt: '-rotate-6',
+      style: isLight
+        ? {
+            bg: '#e8ede9',
+            text: '#0b110c',
+            muted: 'rgba(11, 17, 12, 0.62)',
+            border: 'rgba(11, 17, 12, 0.1)',
+            badgeBg: 'rgba(11, 17, 12, 0.08)',
+            badgeInk: '#0b110c',
+            wmOp: 0.08,
+          }
+        : {
+            bg: '#1c241e',
+            text: '#f5f7f5',
+            muted: 'rgba(245, 247, 245, 0.64)',
+            border: 'rgba(255, 255, 255, 0.12)',
+            badgeBg: 'rgba(255, 255, 255, 0.09)',
+            badgeInk: '#4aff77',
+            wmOp: 0.1,
+          },
+    },
+    {
+      span: 'col-span-1 lg:col-span-3 min-h-[146px] sm:min-h-[162px] p-4 sm:p-6 flex flex-col justify-between gap-3',
+      icon: (cls: string) => <HeartPulse className={cls} strokeWidth={1.85} />,
+      numCls: 'text-[44px] sm:text-[62px]',
+      tilt: 'rotate-12',
+      style: isLight
+        ? {
+            bg: '#0b110c',
+            text: '#f5f7f5',
+            muted: 'rgba(245, 247, 245, 0.68)',
+            border: 'rgba(11, 17, 12, 0.2)',
+            badgeBg: 'rgba(34, 240, 90, 0.16)',
+            badgeInk: '#22f05a',
+            wmOp: 0.12,
+          }
+        : {
+            bg: '#0b110c',
+            text: '#f5f7f5',
+            muted: 'rgba(245, 247, 245, 0.65)',
+            border: 'rgba(74, 255, 119, 0.24)',
+            badgeBg: 'rgba(74, 255, 119, 0.14)',
+            badgeInk: '#4aff77',
+            wmOp: 0.12,
+          },
+    },
+  ];
+
+  return (
+    <section ref={sectionRef} aria-label={label} className="space-y-4 sm:space-y-5">
+      <div
+        className="font-mono-tech text-[11px] uppercase tracking-[0.22em]"
+        style={{ color: 'var(--ink-muted)' }}
+      >
+        {label}
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4">
+        {metrics.map((metric, idx) => {
+          const cfg = tileConfigs[idx % tileConfigs.length];
+          const words = metric.label.trim().split(/\s+/);
+          const firstWord = words[0];
+          const restWords = words.slice(1).join(' ');
+
+          return (
+            <div
+              key={metric.label}
+              ref={(el) => {
+                tileRefs.current[idx] = el;
+              }}
+              data-bento-reveal
+              className={`group relative overflow-hidden rounded-[24px] sm:rounded-[30px] border cursor-default ${cfg.span}`}
+              style={{
+                backgroundColor: cfg.style.bg,
+                borderColor: cfg.style.border,
+                color: cfg.style.text,
+              }}
+            >
+              {/* Oversized tilted watermark SVG */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute -right-5 -bottom-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${cfg.tilt} group-hover:scale-110 group-hover:rotate-0`}
+                style={{ color: cfg.style.text, opacity: cfg.style.wmOp }}
+              >
+                {cfg.icon(idx === 0 ? 'w-44 h-44 sm:w-56 sm:h-56' : 'w-28 h-28 sm:w-36 sm:h-36')}
+              </span>
+
+              {/* Top icon badge + number */}
+              <div className="relative z-10 flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-3">
+                  <span
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"
+                    style={{
+                      backgroundColor: cfg.style.badgeBg,
+                      color: cfg.style.badgeInk,
+                    }}
+                  >
+                    {cfg.icon('w-5 h-5')}
+                  </span>
+
+                  <div
+                    className={`font-display italic font-black tracking-tight leading-[0.9] pr-2 ${cfg.numCls}`}
+                    style={{ color: cfg.style.text }}
+                  >
+                    <OdometerNumber
+                      key={`${metric.value}-${entered[idx] ? 'in' : 'out'}`}
+                      value={metric.value}
+                      replayOnHover
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Mixed bold + light editorial typography */}
+              <div className="relative z-10 flex flex-col gap-0.5 sm:text-left">
+                <div className="leading-tight tracking-tight flex flex-wrap items-baseline gap-x-1.5">
+                  <span className="font-display italic font-black uppercase text-[20px] sm:text-[26px]">
+                    {firstWord}
+                  </span>
+                  {restWords && (
+                    <span className="font-display italic font-normal uppercase text-[15px] sm:text-[20px] opacity-80">
+                      {restWords}
+                    </span>
+                  )}
+                </div>
+                <div
+                  className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.08em]"
+                  style={{ color: cfg.style.muted }}
+                >
+                  {metric.sub}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
