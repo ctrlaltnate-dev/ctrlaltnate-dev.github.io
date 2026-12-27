@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Build local liquidglass package
-        run: npm --prefix packages/liquidglass install --ignore-scripts && npm --prefix packages/liquidglass run build
+        run: npx --yes esbuild packages/liquidglass/src/index.ts --bundle --format=esm --sourcemap --outfile=packages/liquidglass/dist/index.js
 
       - name: Build production bundle
         run: npm run build
