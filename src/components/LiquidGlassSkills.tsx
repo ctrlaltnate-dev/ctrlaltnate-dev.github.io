@@ -35,6 +35,17 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   const pausedRef = useRef(false);
   const [webglActive, setWebglActive] = useState(false);
   const [glassReady, setGlassReady] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const isLight = theme === 'light';
   const glassConfig = getThemeConfig({
@@ -56,26 +67,70 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
     });
   }, [serializedConfig]);
 
-  const rowA = items.filter((_, i) => i % 2 === 0);
-  const rowB = items.filter((_, i) => i % 2 === 1);
-  const safeRowA = rowA.length > 0 ? rowA : items;
-  const safeRowB = rowB.length > 0 ? rowB : items;
-
   // Ensure enough cards to fill extra-wide root seamlessly without gaps
-  const ensureWide = (arr: SkillEntry[]) => {
+  const ensureCount = (arr: SkillEntry[], count: number) => {
+    const safe = arr.length > 0 ? arr : items;
     const out: SkillEntry[] = [];
-    while (out.length < 10) {
-      out.push(...arr);
+    while (out.length < count) {
+      out.push(...safe);
     }
-    return out.slice(0, 10);
+    return out.slice(0, count);
   };
 
-  const trackA = ensureWide(safeRowA);
-  const trackB = ensureWide(safeRowB);
-  const allCards = [
-    ...trackA.map((item, i) => ({ item, row: 0, idx: i })),
-    ...trackB.map((item, i) => ({ item, row: 1, idx: i })),
-  ];
+  interface CardMeta {
+    item: SkillEntry;
+    row: number;
+    idx: number;
+    isSquare: boolean;
+    w: number;
+    h: number;
+    xOffset: number;
+    rowTotalW: number;
+  }
+
+  const allCards: CardMeta[] = [];
+  if (isMobile) {
+    const GAP_M = 16;
+    const rowBuckets = [
+      ensureCount(items.filter((_, i) => i % 3 === 0), 12),
+      ensureCount(items.filter((_, i) => i % 3 === 1), 12),
+      ensureCount(items.filter((_, i) => i % 3 === 2), 12),
+    ];
+    rowBuckets.forEach((bucket, row) => {
+      let curX = 0;
+      const temp = bucket.map((item, idx) => {
+        const isSquare = (row + idx) % 2 === 1;
+        const w = isSquare ? 106 : 228;
+        const xOffset = curX;
+        curX += w + GAP_M;
+        return { item, row, idx, isSquare, w, h: 100, xOffset, rowTotalW: 0 };
+      });
+      temp.forEach((c) => {
+        c.rowTotalW = curX;
+        allCards.push(c);
+      });
+    });
+  } else {
+    const CARD_W = 228;
+    const STEP = CARD_W + 24;
+    const trackA = ensureCount(items.filter((_, i) => i % 2 === 0), 10);
+    const trackB = ensureCount(items.filter((_, i) => i % 2 === 1), 10);
+    [trackA, trackB].forEach((track, row) => {
+      const rowTotalW = track.length * STEP;
+      track.forEach((item, idx) => {
+        allCards.push({
+          item,
+          row,
+          idx,
+          isSquare: false,
+          w: CARD_W,
+          h: 88,
+          xOffset: idx * STEP,
+          rowTotalW,
+        });
+      });
+    });
+  }
 
   // Minimalist Swiss Editorial Backdrop (matching user's Vecteezy/iStock references):
   // Flat solid base + halftone dotted shapes + hollow-ring triangle + diagonal PCB traces
@@ -265,16 +320,11 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
     let cancelled = false;
     let raf = 0;
 
-    const CARD_W = 228;
-    const GAP = 24;
-    const STEP = CARD_W + GAP;
-    const totalW = trackA.length * STEP;
-
-    let offsetA = 0;
-    let offsetB = -STEP * 0.5;
+    const rowOffsets = [0, -140, -70];
+    const rowSpeeds = isMobile ? [-38, 32, -44] : [-40, 34, 0];
     let lastTs = performance.now();
 
-    // Keep EVERY card STRICTLY inside [32, rootW - CARD_W - 32] so sampleRect NEVER hits #ffffff!
+    // Keep EVERY card STRICTLY inside [32, rootW - cardW - 32] so sampleRect NEVER hits #ffffff!
     const positionCards = (ts: number) => {
       const dt = Math.min(48, ts - lastTs) / 1000;
       lastTs = ts;
@@ -293,24 +343,25 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
       }
 
       if (!pausedRef.current) {
-        offsetA -= dt * 40; // Row A: Right -> Left
-        offsetB += dt * 34; // Row B: Left -> Right
+        for (let r = 0; r < (isMobile ? 3 : 2); r++) {
+          rowOffsets[r] += dt * rowSpeeds[r];
+        }
       }
-
-      if (offsetA <= -totalW) offsetA += totalW;
-      if (offsetB >= 0) offsetB -= totalW;
 
       allCards.forEach((entry, i) => {
         const el = cardRefs.current.get(i);
         if (!el) return;
-        const baseOffset = entry.row === 0 ? offsetA : offsetB;
-        let x = entry.idx * STEP + baseOffset;
-        // Wrap strictly inside [32, totalW + 32] with rootW = 2840px so
-        // x + CARD_W (228) + SHADOW_PAD (20) <= 2800 < 2840 (ZERO white leak!)
+        const totalW = entry.rowTotalW;
+        if (rowOffsets[entry.row] <= -totalW) rowOffsets[entry.row] += totalW;
+        if (rowOffsets[entry.row] >= 0) rowOffsets[entry.row] -= totalW;
+
+        let x = entry.xOffset + rowOffsets[entry.row];
         while (x < 32) x += totalW;
         while (x > totalW + 32) x -= totalW;
-        // Gentle counter-depth vertical drift on the two rows (strictly inside 326px height!)
-        const y = entry.row === 0 ? 60 - curP * 11 : 178 + curP * 11;
+
+        const y = isMobile
+          ? (entry.row === 0 ? 26 - curP * 9 : entry.row === 1 ? 144 + curP * 8 : 262 - curP * 9)
+          : (entry.row === 0 ? 60 - curP * 11 : 178 + curP * 11);
         el.style.left = '0px';
         el.style.top = '0px';
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
@@ -422,7 +473,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
       setWebglActive(false);
       setGlassReady(false);
     };
-  }, [theme, items.length, items[0]?.name]);
+  }, [theme, isMobile, items.length, items[0]?.name]);
 
   return (
     <div
@@ -433,12 +484,12 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
       onMouseLeave={() => {
         pausedRef.current = false;
       }}
-      className="relative left-1/2 -translate-x-1/2 w-[100vw] h-[326px] overflow-hidden"
+      className="relative left-1/2 -translate-x-1/2 w-[100vw] h-[396px] md:h-[326px] overflow-hidden"
     >
       {/* Oversized LiquidGlass root (2840px wide!) so EVERY card + shadow pad stays 100% over opaque pixels */}
       <div
         ref={rootRef}
-        key={`${theme}-${items.length}-${items[0]?.name || 'empty'}`}
+        key={`${theme}-${isMobile ? 'mob' : 'desk'}-${items.length}-${items[0]?.name || 'empty'}`}
         className="relative left-1/2 -translate-x-1/2 h-full"
         style={{ width: '2840px' }}
       >
@@ -450,7 +501,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
           className="absolute inset-0 w-full h-full z-0 pointer-events-none"
         />
 
-        {/* Direct children 2..N: REAL WebGL @ybouane/liquidglass floating droplet skill cards */}
+        {/* Direct children 2..N: REAL WebGL @ybouane/liquidglass (desktop) / CSS frosted glass (mobile 3 rows: square + wide mix) */}
         {allCards.map((entry, i) => {
           const isDarkSvg = entry.item.name.toLowerCase() === 'vercel';
           return (
@@ -461,18 +512,24 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                 else cardRefs.current.delete(i);
               }}
               data-config={serializedConfig}
-              className={`absolute z-10 w-[228px] h-[88px] px-4 flex items-center gap-3.5 cursor-default ${
-                !webglActive && glassReady ? 'lg-skill-card' : ''
-              }`}
+              className={`absolute z-10 cursor-default flex ${
+                entry.isSquare
+                  ? 'flex-col items-center justify-center gap-1.5 px-2.5 py-2 text-center'
+                  : 'flex-row items-center gap-3.5 px-4'
+              } ${!webglActive && glassReady ? 'lg-skill-card' : ''}`}
               style={{
-                borderRadius: '24px',
+                width: `${entry.w}px`,
+                height: `${entry.h}px`,
+                borderRadius: entry.isSquare ? '22px' : '24px',
                 willChange: 'transform',
                 opacity: glassReady ? 1 : 0,
                 transition: 'opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             >
               <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 p-2.5 border"
+                className={`${
+                  entry.isSquare ? 'w-11 h-11 rounded-xl p-2' : 'w-14 h-14 rounded-2xl p-2.5'
+                } flex items-center justify-center shrink-0 border`}
                 style={{
                   borderColor: isLight ? 'rgba(11,17,12,0.08)' : 'rgba(255,255,255,0.16)',
                   backgroundColor:
@@ -489,21 +546,25 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="min-w-0">
+              <div className={entry.isSquare ? 'w-full min-w-0' : 'min-w-0'}>
                 <div
-                  className="font-display text-[23px] font-bold leading-none truncate"
+                  className={`font-display font-bold leading-none truncate ${
+                    entry.isSquare ? 'text-[15.5px]' : 'text-[22px] md:text-[23px]'
+                  }`}
                   style={{ color: isLight ? '#0b110c' : '#f6f8f6' }}
                 >
                   {entry.item.name}
                 </div>
-                <div
-                  className="font-mono-tech text-[9.5px] uppercase tracking-[0.12em] mt-1.5 truncate"
-                  style={{
-                    color: isLight ? 'rgba(11,17,12,0.62)' : 'rgba(246,248,246,0.66)',
-                  }}
-                >
-                  {entry.item.category}
-                </div>
+                {!entry.isSquare && (
+                  <div
+                    className="font-mono-tech text-[9.5px] uppercase tracking-[0.12em] mt-1.5 truncate"
+                    style={{
+                      color: isLight ? 'rgba(11,17,12,0.62)' : 'rgba(246,248,246,0.66)',
+                    }}
+                  >
+                    {entry.item.category}
+                  </div>
+                )}
               </div>
             </div>
           );
