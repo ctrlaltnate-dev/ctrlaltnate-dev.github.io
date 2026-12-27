@@ -296,7 +296,6 @@ html[data-theme="light"] .lg-dock {
 /* Individual Floating LiquidGlass Skill Card — Smoked Frost preset (glassPreset.ts)
    NO mask-image ancestor so backdrop-filter genuinely blurs the tech backdrop! */
 .lg-skill-card {
-  position: relative;
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.14) 0%,

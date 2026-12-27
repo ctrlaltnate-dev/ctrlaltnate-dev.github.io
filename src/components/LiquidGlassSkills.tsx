@@ -519,13 +519,14 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                 entry.isSquare
                   ? 'flex-col items-center justify-center gap-1.5 px-2.5 py-2 text-center'
                   : 'flex-row items-center gap-3.5 px-4'
-              } ${!webglActive && glassReady ? 'lg-skill-card' : ''}`}
+              } ${!webglActive && (isMobile || glassReady) ? 'lg-skill-card' : ''}`}
               style={{
+                position: 'absolute',
                 width: `${entry.w}px`,
                 height: `${entry.h}px`,
                 borderRadius: entry.isSquare ? '22px' : '24px',
                 willChange: 'transform',
-                opacity: glassReady ? 1 : 0,
+                opacity: isMobile || glassReady ? 1 : 0,
                 transition: 'opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             >
