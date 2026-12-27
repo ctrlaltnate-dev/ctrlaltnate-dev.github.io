@@ -104,9 +104,9 @@ export function LiquidGlassShowcase({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const isNarrow = w < 640;
-    const pSlow = parallax * 20;
-    const pMid = -parallax * 28;
-    const pFast = parallax * 36;
+    const pSlow = parallax * (isNarrow ? 30 : 56);
+    const pMid = -parallax * (isNarrow ? 42 : 76);
+    const pFast = parallax * (isNarrow ? 54 : 104);
 
     // 1. Flat solid matte base matching exact theme bg (ZERO gradient!)
     ctx.fillStyle = isLight ? '#f4f6f4' : '#050606';
@@ -239,7 +239,17 @@ export function LiquidGlassShowcase({
       const rect = rootEl.getBoundingClientRect();
       const vh = window.innerHeight || 900;
       const centerOffset = rect.top + rect.height / 2 - vh / 2;
-      return Math.max(-1, Math.min(1, centerOffset / (vh * 0.85)));
+      return Math.max(-1, Math.min(1, centerOffset / (vh * 0.62)));
+    };
+
+    const applyGlassTransform = (p: number) => {
+      if (isMobile) {
+        glassEl.style.transform = `translate3d(0, ${(-p * 18).toFixed(1)}px, 0)`;
+      } else {
+        const y = -p * 54;
+        const sc = 1 - Math.max(0, -p) * 0.022;
+        glassEl.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+      }
     };
 
     parallaxRef.current.target = reducedMotion ? 0 : computeTargetParallax();
@@ -261,11 +271,11 @@ export function LiquidGlassShowcase({
       if (Math.abs(diff) < 0.001) {
         st.cur = st.target;
       } else {
-        st.cur += diff * 0.14;
+        st.cur += diff * 0.18;
       }
 
       paintFullBleedScene(st.cur);
-      glassEl.style.transform = `translate3d(0, ${(-st.cur * 22).toFixed(1)}px, 0)`;
+      applyGlassTransform(st.cur);
       instanceRef.current?.markChanged(glassEl);
 
       if (Math.abs(st.target - st.cur) >= 0.001) {
@@ -285,7 +295,7 @@ export function LiquidGlassShowcase({
       parallaxRef.current.target = reducedMotion ? 0 : computeTargetParallax();
       parallaxRef.current.cur = parallaxRef.current.target;
       paintFullBleedScene(parallaxRef.current.cur);
-      glassEl.style.transform = `translate3d(0, ${(-parallaxRef.current.cur * 22).toFixed(1)}px, 0)`;
+      applyGlassTransform(parallaxRef.current.cur);
       instanceRef.current?.markChanged();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -329,7 +339,7 @@ export function LiquidGlassShowcase({
     raf1 = requestAnimationFrame(() => {
       if (cancelled) return;
       paintFullBleedScene(parallaxRef.current.cur);
-      glassEl.style.transform = `translate3d(0, ${(-parallaxRef.current.cur * 22).toFixed(1)}px, 0)`;
+      applyGlassTransform(parallaxRef.current.cur);
       LiquidGlass.init({
         root: rootEl,
         glassElements: [glassEl],
