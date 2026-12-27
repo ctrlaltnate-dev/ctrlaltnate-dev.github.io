@@ -85,10 +85,12 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
     const canvas = bgCanvasRef.current;
     if (!root || !canvas) return;
 
-    const dpr = window.devicePixelRatio || 1;
     const w = root.offsetWidth;
     const h = root.offsetHeight;
     if (w <= 0 || h <= 0) return;
+
+    // Keep backing store <= 4096px wide so GPU MAX_TEXTURE_SIZE is never exceeded
+    const dpr = Math.min(window.devicePixelRatio || 1, 4096 / Math.max(w, 1));
 
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
@@ -348,17 +350,26 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
 
     raf = requestAnimationFrame(positionCards);
 
+    const isMobileViewport = window.innerWidth < 768;
     const probe = document.createElement('canvas');
-    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    const gl = isMobileViewport ? null : probe.getContext('webgl2') || probe.getContext('webgl');
     let rafInit = 0;
     let rafPaint1 = 0;
     let rafPaint2 = 0;
+    let fallbackTimer = 0;
 
     if (!gl || glassEls.length === 0) {
       setWebglActive(false);
       setGlassReady(true);
     } else {
       setGlassReady(false);
+      // Safety fallback: never leave cards stuck at opacity: 0 if WebGL stalls on any GPU
+      fallbackTimer = window.setTimeout(() => {
+        if (!cancelled && !instRef.current) {
+          setWebglActive(false);
+          setGlassReady(true);
+        }
+      }, 800);
       // Boot WebGL right after first card positioning frame (no 180ms raw flash!)
       rafInit = requestAnimationFrame(() => {
         if (cancelled) return;
@@ -369,6 +380,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
           defaults: glassConfig,
         })
           .then((inst) => {
+            window.clearTimeout(fallbackTimer);
             if (cancelled) {
               inst.destroy();
               return;
@@ -384,6 +396,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
             });
           })
           .catch(() => {
+            window.clearTimeout(fallbackTimer);
             if (!cancelled) {
               setWebglActive(false);
               setGlassReady(true);
@@ -395,6 +408,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
     return () => {
       cancelled = true;
       io.disconnect();
+      window.clearTimeout(fallbackTimer);
       cancelAnimationFrame(raf);
       cancelAnimationFrame(rafInit);
       cancelAnimationFrame(rafPaint1);
@@ -473,7 +487,6 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                   src={entry.item.icon}
                   alt={entry.item.name}
                   className="w-full h-full object-contain"
-                  loading="lazy"
                 />
               </div>
               <div className="min-w-0">
