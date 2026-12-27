@@ -16,24 +16,26 @@ export function overlayBackdropStyle(isLight: boolean): React.CSSProperties {
 
 interface TypewriterTextProps {
   text: string;
-  /** Characters typed per second */
+  /** Kept for API compatibility */
   speed?: number;
-  /** Initial delay before typing starts (ms) */
+  /** Initial delay before reveal starts (ms) */
   delayMs?: number;
-  /** Changing this key restarts typing (e.g. when a modal reopens) */
+  /** Changing this key restarts reveal (e.g. when a modal reopens) */
   replayKey?: string | number;
   /** Optional custom renderer for the revealed text substring */
   render?: (visibleText: string, done: boolean) => React.ReactNode;
-  /** Called sparingly while typing so scroll containers can follow smoothly */
+  /** Called while revealing so scroll containers can follow smoothly */
   onProgress?: () => void;
-  /** Show subtle blinking cursor while typing */
+  /** Show subtle blinking cursor while revealing */
   cursor?: boolean;
   className?: string;
 }
 
+/**
+ * Snappy line-by-line text reveal (replaces slow character-by-character typing).
+ */
 export function TypewriterText({
   text,
-  speed = 72,
   delayMs = 0,
   replayKey,
   render,
@@ -45,55 +47,52 @@ export function TypewriterText({
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const [count, setCount] = useState<number>(() => (reducedMotion ? text.length : 0));
+  const lines = text.split('\n');
+  const [visibleLines, setVisibleLines] = useState<number>(() =>
+    reducedMotion ? lines.length : lines.length <= 1 ? 1 : 0
+  );
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;
 
   useEffect(() => {
     if (reducedMotion || !text) {
-      setCount(text.length);
+      setVisibleLines(lines.length);
       return;
     }
 
-    setCount(0);
-    let raf = 0;
-    let timer = 0;
-    let startTime = 0;
-    let lastReported = 0;
-    const msPerChar = 1000 / Math.max(12, speed);
-
-    const step = (now: number) => {
-      if (!startTime) startTime = now;
-      const elapsed = now - startTime;
-      const next = Math.min(text.length, Math.floor(elapsed / msPerChar) + 1);
-      if (next !== lastReported) {
-        lastReported = next;
-        setCount(next);
-        if (next % 6 === 0 || next === text.length) {
-          onProgressRef.current?.();
-        }
-      }
-      if (next < text.length) {
-        raf = requestAnimationFrame(step);
-      }
-    };
-
-    if (delayMs > 0) {
-      timer = window.setTimeout(() => {
-        raf = requestAnimationFrame(step);
+    if (lines.length <= 1) {
+      const t = window.setTimeout(() => {
+        setVisibleLines(1);
+        onProgressRef.current?.();
       }, delayMs);
-    } else {
-      raf = requestAnimationFrame(step);
+      return () => window.clearTimeout(t);
     }
 
-    return () => {
-      window.clearTimeout(timer);
-      cancelAnimationFrame(raf);
-    };
-  }, [text, speed, delayMs, replayKey, reducedMotion]);
+    setVisibleLines(0);
+    let idx = 0;
+    let intervalId = 0;
+    const startTimer = window.setTimeout(() => {
+      idx = 1;
+      setVisibleLines(1);
+      onProgressRef.current?.();
+      intervalId = window.setInterval(() => {
+        idx += 1;
+        setVisibleLines(idx);
+        onProgressRef.current?.();
+        if (idx >= lines.length) {
+          window.clearInterval(intervalId);
+        }
+      }, 45);
+    }, delayMs);
 
-  const done = count >= text.length;
-  const visible = done ? text : text.slice(0, count);
+    return () => {
+      window.clearTimeout(startTimer);
+      if (intervalId) window.clearInterval(intervalId);
+    };
+  }, [text, delayMs, replayKey, reducedMotion, lines.length]);
+
+  const done = visibleLines >= lines.length;
+  const visible = done ? text : lines.slice(0, visibleLines).join('\n');
 
   return (
     <span className={className}>
