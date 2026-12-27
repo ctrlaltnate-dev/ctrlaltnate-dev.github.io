@@ -223,9 +223,9 @@ export function AboutView() {
           className="sm:pt-[96px] md:pt-[116px] sm:pb-14"
           glassClassName="px-5 pt-6 pb-8 sm:p-8 lg:p-12"
         >
-          <div className="grid lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
-            {/* Left: Synchronized floating Emoji above + fluid headline fitting 320px–1440px */}
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6 min-w-0">
+          <div className="grid lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
+            {/* Left: Synchronized floating Emoji above + fluid headline fitting 320px–1440px (below portrait on mobile) */}
+            <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6 min-w-0">
               <div data-hero-stagger>
                 <HeroRoleStage
                   topLine={language === 'de' ? 'Software-Entwickler' : 'Software Developer'}
@@ -429,10 +429,10 @@ export function AboutView() {
               </div>
             </div>
 
-            {/* Right: Frameless Full-Height Cutout Portrait (Style: soft bottom frost, no border/bg/glow, Nate first) */}
+            {/* Right: Frameless Full-Height Cutout Portrait (compact & placed ON TOP on mobile!) */}
             <aside
               data-hero-stagger
-              className="group/portrait lg:col-span-5 relative rounded-[28px] sm:rounded-[32px] overflow-hidden lg:overflow-visible mt-1 sm:mt-0 min-h-[580px] sm:min-h-[650px] flex flex-col justify-end"
+              className="group/portrait order-1 lg:order-2 lg:col-span-5 relative rounded-[26px] sm:rounded-[32px] overflow-hidden lg:overflow-visible mt-0 min-h-[410px] sm:min-h-[490px] lg:min-h-[650px] flex flex-col justify-end"
             >
               {/* Nerdy geometric shapes & thin animated orbital fiber lines BEHIND the person */}
               <svg
@@ -487,7 +487,7 @@ export function AboutView() {
 
               {/* Full-height cutout portrait — fits 100% inside Hero height, fade applied ONLY to the person (zero black rectangle!) */}
               <div
-                className="pointer-events-none select-none absolute inset-x-0 top-0 bottom-[132px] sm:bottom-[142px] lg:left-[-26%] lg:right-[-8%] lg:top-0 lg:bottom-0 flex items-start lg:items-end justify-center overflow-visible z-[1]"
+                className="pointer-events-none select-none absolute inset-x-0 top-0 bottom-[106px] sm:bottom-[120px] lg:left-[-26%] lg:right-[-8%] lg:top-0 lg:bottom-0 flex items-start lg:items-end justify-center overflow-visible z-[1]"
                 style={{
                   maskImage: 'linear-gradient(to bottom, #000 48%, rgba(0,0,0,0.38) 72%, rgba(0,0,0,0.06) 92%, transparent 100%)',
                   WebkitMaskImage: 'linear-gradient(to bottom, #000 48%, rgba(0,0,0,0.38) 72%, rgba(0,0,0,0.06) 92%, transparent 100%)',
@@ -535,34 +535,36 @@ export function AboutView() {
               />
 
               {/* Bottom Content: Nate -> Ekkaluck -> Doungmusik + Role + Info + Lampang + Dock Socials */}
-              <div className="relative z-20 p-4 sm:p-5 lg:px-2 lg:pb-4 pt-12 space-y-3.5">
+              <div className="relative z-20 px-3 pb-3 pt-8 sm:p-5 lg:px-2 lg:pb-4 lg:pt-12 space-y-2.5 lg:space-y-3.5">
                 <div>
                   <h2 className="font-display italic m-0 uppercase leading-[0.88] tracking-tight cursor-default">
-                    <span className="flex flex-nowrap items-center gap-x-2.5">
-                      <AnimatedNateBadge theme={theme} />
+                    <span className="flex flex-nowrap items-center gap-x-2 lg:gap-x-2.5">
+                      <span className="inline-flex origin-left scale-[0.86] sm:scale-[0.94] lg:scale-100 -mr-3 sm:-mr-1 lg:mr-0">
+                        <AnimatedNateBadge theme={theme} />
+                      </span>
                       <span
-                        className="font-light italic text-[42px] sm:text-[50px] lg:text-[52px] leading-none whitespace-nowrap"
+                        className="font-light italic text-[34px] sm:text-[44px] lg:text-[52px] leading-none whitespace-nowrap"
                         style={{ color: 'var(--ink)' }}
                       >
                         Ekkaluck
                       </span>
                     </span>
                     <span
-                      className="block font-black italic text-[38px] sm:text-[44px] lg:text-[46px] leading-[0.94] mt-1"
+                      className="block font-black italic text-[30px] sm:text-[40px] lg:text-[46px] leading-[0.94] mt-0.5 lg:mt-1"
                       style={{ color: 'var(--accent)' }}
                     >
                       Doungmusik
                     </span>
                   </h2>
                   <p
-                    className="text-[14px] sm:text-[15.5px] font-semibold m-0 mt-2 tracking-wide"
+                    className="text-[12.5px] sm:text-[14.5px] lg:text-[15.5px] font-semibold m-0 mt-1.5 lg:mt-2 tracking-wide"
                     style={{ color: 'var(--ink-secondary)' }}
                   >
                     {data.personalInfo.title}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2 pt-3 border-t text-[13px] sm:text-[14px]" style={{ borderColor: 'var(--border)' }}>
+                <div className="grid grid-cols-1 gap-1.5 lg:gap-2 pt-2 lg:pt-3 border-t text-[11.5px] sm:text-[13px] lg:text-[14px]" style={{ borderColor: 'var(--border)' }}>
                   <a
                     href={`mailto:${data.personalInfo.email}`}
                     className="btn-tactile flex items-center gap-2.5 hover:text-[var(--accent)] min-w-0"
