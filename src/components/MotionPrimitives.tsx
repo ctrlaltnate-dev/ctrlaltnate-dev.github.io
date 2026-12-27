@@ -360,6 +360,7 @@ export function HeroRoleStage({
   }, [keySig, intervalMs, roles.length, inView]);
 
   const active = roles[idx] || roles[0];
+  const topWords = topLine.trim().split(/\s+/);
 
   return (
     <div
@@ -367,24 +368,39 @@ export function HeroRoleStage({
       className="relative w-full min-w-0 overflow-visible"
       style={{ containerType: 'inline-size' }}
     >
-      {/* Big Sculptural 2-Line Headline — container-query clamp keeps BOTH lines strictly single-line at any screen width */}
+      {/* Big Sculptural Headline — Desktop stacks Software / Engineer (huge!), Mobile stays 1 crisp line */}
       <h1
-        className="font-display font-black uppercase leading-[0.98] tracking-[-0.02em] m-0 text-center lg:text-left"
-        style={{ fontSize: 'clamp(1.65rem, 9.4cqi, 4.5rem)' }}
+        className="font-display font-black uppercase leading-[0.9] tracking-[-0.02em] m-0 text-center lg:text-left"
+        style={{ fontSize: 'clamp(1.75rem, 11.2cqi, 6.2rem)' }}
       >
         <span
-          className="block italic whitespace-nowrap origin-center lg:origin-left px-1 lg:pl-0 lg:pr-3"
+          className="block italic origin-center lg:origin-left px-1 lg:pl-0 lg:pr-3"
           style={{
             color: 'var(--ink)',
             transform: 'rotate(-0.8deg)',
           }}
         >
-          {topLine}
+          {topWords.length >= 2 ? (
+            <>
+              <span className="lg:hidden whitespace-nowrap">{topLine}</span>
+              <span className="hidden lg:block leading-[0.86] whitespace-nowrap">
+                {topWords[0]}
+              </span>
+              <span className="hidden lg:block leading-[0.88] whitespace-nowrap">
+                {topWords.slice(1).join(' ')}
+              </span>
+            </>
+          ) : (
+            <span className="whitespace-nowrap">{topLine}</span>
+          )}
         </span>
 
         <span
-          className="relative flex flex-nowrap items-baseline justify-center lg:justify-start gap-x-2 sm:gap-x-3 mt-1 sm:mt-1.5 origin-center lg:origin-left overflow-visible"
-          style={{ transform: 'rotate(0.5deg)' }}
+          className="relative flex flex-nowrap items-baseline justify-center lg:justify-start gap-x-2 sm:gap-x-3 mt-1.5 sm:mt-2 origin-center lg:origin-left overflow-visible"
+          style={{
+            transform: 'rotate(0.5deg)',
+            fontSize: 'clamp(1.5rem, 8.8cqi, 4.15rem)',
+          }}
         >
           <span className="italic accent-text shrink-0 relative z-10">&amp;</span>
           <span className="relative inline-block overflow-visible min-w-0">

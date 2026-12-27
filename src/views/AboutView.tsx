@@ -228,7 +228,7 @@ export function AboutView() {
             <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-center items-center text-center lg:items-start lg:text-left space-y-5 sm:space-y-6 min-w-0">
               <div data-hero-stagger className="w-full min-w-0">
                 <HeroRoleStage
-                  topLine={language === 'de' ? 'Software-Entwickler' : 'Software Developer'}
+                  topLine={language === 'de' ? 'Software Ingenieur' : 'Software Engineer'}
                   roles={
                     language === 'de'
                       ? [
