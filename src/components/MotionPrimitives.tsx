@@ -365,11 +365,11 @@ export function HeroRoleStage({
     <div ref={rootRef} className="relative overflow-visible">
       {/* Big Sculptural 2-Line Headline — fluid clamp scales cleanly from 320px phone to 1440px desktop */}
       <h1
-        className="font-display font-black uppercase leading-[0.98] tracking-[-0.02em] m-0"
+        className="font-display font-black uppercase leading-[0.98] tracking-[-0.02em] m-0 text-center lg:text-left"
         style={{ fontSize: 'clamp(2.1rem, 9.2vw, 4.7rem)' }}
       >
         <span
-          className="block italic origin-left pr-2 sm:pr-3"
+          className="block italic origin-center lg:origin-left px-1 lg:pl-0 lg:pr-3"
           style={{
             color: 'var(--ink)',
             transform: 'rotate(-0.8deg)',
@@ -379,7 +379,7 @@ export function HeroRoleStage({
         </span>
 
         <span
-          className="relative flex flex-wrap items-baseline gap-x-2 sm:gap-x-3 mt-1 sm:mt-1.5 origin-left overflow-visible"
+          className="relative flex flex-wrap items-baseline justify-center lg:justify-start gap-x-2 sm:gap-x-3 mt-1 sm:mt-1.5 origin-center lg:origin-left overflow-visible"
           style={{ transform: 'rotate(0.5deg)' }}
         >
           <span className="italic accent-text shrink-0 relative z-10">&amp;</span>

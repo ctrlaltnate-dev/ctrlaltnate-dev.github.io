@@ -224,8 +224,8 @@ export function AboutView() {
           glassClassName="px-5 pt-6 pb-8 sm:p-8 lg:p-12"
         >
           <div className="grid lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
-            {/* Left: Synchronized floating Emoji above + fluid headline fitting 320px–1440px (below portrait on mobile) */}
-            <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6 min-w-0">
+            {/* Left: Synchronized floating Emoji above + fluid headline fitting 320px–1440px (below portrait & centered on mobile) */}
+            <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-center items-center text-center lg:items-start lg:text-left space-y-5 sm:space-y-6 min-w-0">
               <div data-hero-stagger>
                 <HeroRoleStage
                   topLine={language === 'de' ? 'Software-Entwickler' : 'Software Developer'}
@@ -251,9 +251,9 @@ export function AboutView() {
               </div>
 
               {/* Bold, expressive, color-highlighted bilingual bio statement */}
-              <div data-hero-stagger className="space-y-4">
+              <div data-hero-stagger className="space-y-4 w-full flex flex-col items-center lg:items-start">
                 <div
-                  className="space-y-1.5 text-[15.5px] sm:text-[19px] lg:text-[21px] leading-[1.54] max-w-[50ch]"
+                  className="space-y-1.5 text-[15.5px] sm:text-[19px] lg:text-[21px] leading-[1.54] max-w-[50ch] mx-auto lg:mx-0"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   {language === 'de' ? (
@@ -307,7 +307,7 @@ export function AboutView() {
 
                 {/* Editorial quote — NO left green bar; calm secondary hierarchy */}
                 <p
-                  className="m-0 pt-1 text-[14px] sm:text-[17px] font-light leading-[1.64] max-w-[50ch]"
+                  className="m-0 pt-1 text-[14px] sm:text-[17px] font-light leading-[1.64] max-w-[50ch] mx-auto lg:mx-0"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   {language === 'de' ? (
@@ -356,7 +356,7 @@ export function AboutView() {
                 </p>
 
                 <div
-                  className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-tech text-[14px] sm:text-[15px] font-semibold pt-1"
+                  className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 font-mono-tech text-[14px] sm:text-[15px] font-semibold pt-1"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   <span className="inline-flex items-center gap-2">
