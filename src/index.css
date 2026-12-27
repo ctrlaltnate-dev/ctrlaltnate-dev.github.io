@@ -901,6 +901,24 @@ html[data-theme="light"] .hl-swipe--contrast:hover .hl-swipe-bg {
   transform: scale(1.06);
 }
 
+/* Dynamic scroll-tracked Bento tile reveal (reversible, zero hover conflict) */
+[data-bento-reveal] {
+  opacity: var(--bento-op, 1);
+  transform: translate3d(0, var(--bento-ty, 0px), 0) scale(var(--bento-sc, 1));
+  will-change: opacity, transform;
+}
+
+[data-bento-reveal]:hover {
+  transform: translate3d(0, var(--bento-ty, 0px), 0) scale(calc(var(--bento-sc, 1) * 1.02));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-bento-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   *,

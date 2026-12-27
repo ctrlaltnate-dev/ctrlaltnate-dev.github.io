@@ -1115,7 +1115,6 @@ function renderRichSections(blocks: RichContentBlock[], isLight: boolean, langua
       nodes.push(
         <div
           key={i}
-          data-modal-stagger
           className="grid grid-cols-1 sm:grid-cols-6 sm:grid-flow-dense gap-2.5 mb-4"
         >
           {block.items.map((item, idx) => {
@@ -1138,7 +1137,9 @@ function renderRichSections(blocks: RichContentBlock[], isLight: boolean, langua
             return (
               <div
                 key={idx}
-                className={`group relative overflow-hidden rounded-[24px] border transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.018] ${bentoColClass(slot.col, slot.row)} ${
+                data-bento-reveal
+                data-bento-idx={idx}
+                className={`group relative overflow-hidden rounded-[24px] border ${bentoColClass(slot.col, slot.row)} ${
                   isTall
                     ? 'p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[186px]'
                     : isWide
@@ -1475,6 +1476,86 @@ export function ProjectViewer() {
     return () => window.removeEventListener('keydown', onKey);
   }, [selectedProject, lightboxIdx, smoothClose]);
 
+  // Dynamic scroll-tracked Bento tile reveal (works on mobile outer scroll + desktop split panes)
+  useEffect(() => {
+    if (!selectedProject || !cardRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const root = cardRef.current;
+    const outer = root.querySelector<HTMLElement>('[data-bento-scroller="outer"]');
+    const leftPane = root.querySelector<HTMLElement>('[data-bento-scroller="left"]');
+    const rightPane = root.querySelector<HTMLElement>('[data-bento-scroller="right"]');
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('[data-bento-reveal]'));
+    if (!tiles.length || !outer) return;
+
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const isDesktop = window.innerWidth >= 1024;
+      const outerRect = outer.getBoundingClientRect();
+      const leftRect = leftPane ? leftPane.getBoundingClientRect() : outerRect;
+      const rightRect = rightPane ? rightPane.getBoundingClientRect() : outerRect;
+
+      for (const tile of tiles) {
+        const pane = !isDesktop
+          ? 'outer'
+          : leftPane?.contains(tile)
+          ? 'left'
+          : rightPane?.contains(tile)
+          ? 'right'
+          : 'outer';
+        const vr = pane === 'left' ? leftRect : pane === 'right' ? rightRect : outerRect;
+        const viewH = Math.max(vr.height, 1);
+        const r = tile.getBoundingClientRect();
+        const idx = Number(tile.dataset.bentoIdx || '0');
+        const stagger = (idx % 4) * 28;
+
+        // Smooth bottom entry (staggered one by one) + smooth top exit
+        const enterRange = Math.min(180, viewH * 0.34);
+        const exitRange = Math.min(115, viewH * 0.22);
+
+        const enterRaw = (vr.bottom - (r.top + stagger)) / Math.max(enterRange, 1);
+        const exitRaw = (r.bottom - (vr.top + 8)) / Math.max(exitRange, 1);
+
+        const pEnter = Math.max(0, Math.min(1, enterRaw));
+        const pExit = Math.max(0, Math.min(1, exitRaw));
+
+        const p = Math.min(pEnter, pExit);
+        const e = 1 - Math.pow(1 - p, 3);
+        const dir = pExit < pEnter ? -1 : 1;
+
+        tile.style.setProperty('--bento-op', e.toFixed(3));
+        tile.style.setProperty('--bento-ty', `${((1 - e) * dir * 24).toFixed(1)}px`);
+        tile.style.setProperty('--bento-sc', (0.91 + 0.09 * e).toFixed(3));
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    const scrollers = [outer, leftPane, rightPane].filter((el): el is HTMLElement => Boolean(el));
+    for (const sc of scrollers) {
+      sc.addEventListener('scroll', schedule, { passive: true });
+    }
+    window.addEventListener('resize', schedule, { passive: true });
+
+    update();
+    const t1 = window.setTimeout(update, 180);
+    const t2 = window.setTimeout(update, 560);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      for (const sc of scrollers) {
+        sc.removeEventListener('scroll', schedule);
+      }
+      window.removeEventListener('resize', schedule);
+    };
+  }, [selectedProject?.id, language]);
+
   if (!selectedProject) return null;
 
   const gallery = [selectedProject.image, ...(selectedProject.extraImages || [])];
@@ -1553,11 +1634,13 @@ export function ProjectViewer() {
           {/* ZERO-WASTE BENTO GRID: Flush Media + Frameless Stack | Editorial Headline + Compact Workflow */}
           <div
             data-lenis-prevent
+            data-bento-scroller="outer"
             className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 overflow-y-auto lg:overflow-hidden"
           >
             {/* LEFT BENTO PANE — Flush Edge-to-Edge Carousel + Zero-Box Tech Stack Grid */}
             <div
               data-lenis-prevent
+              data-bento-scroller="left"
               className="lg:col-span-5 flex flex-col lg:border-r lg:overflow-y-auto overscroll-contain"
               style={{ borderColor: 'var(--border)' }}
             >
@@ -1576,7 +1659,7 @@ export function ProjectViewer() {
 
               {/* Frameless Architectural Bento Tech Stack — matches right-side Barlow Condensed italic heading, zero empty gap */}
               {stackSpec && (
-                <div data-modal-stagger className="p-4 sm:p-5 flex flex-col justify-start gap-4">
+                <div className="p-4 sm:p-5 flex flex-col justify-start gap-4">
                   <div className="flex items-center gap-2.5">
                     <Layers className="w-5 h-5 accent-text shrink-0" strokeWidth={2.2} />
                     <h3 className="font-display italic text-[22px] sm:text-[25px] font-black uppercase tracking-tight leading-none m-0 accent-text">
@@ -1672,7 +1755,9 @@ export function ProjectViewer() {
                               return (
                                 <div
                                   key={tech.name}
-                                  className={`group rounded-[18px] border transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] h-full ${shape.cls} ${layoutCls}`}
+                                  data-bento-reveal
+                                  data-bento-idx={gIdx * 6 + tIdx}
+                                  className={`group rounded-[18px] border h-full ${shape.cls} ${layoutCls}`}
                                   style={{
                                     borderColor: toneStyle.border,
                                     backgroundColor: toneStyle.bg,
@@ -1758,6 +1843,7 @@ export function ProjectViewer() {
             {/* RIGHT BENTO PANE — Editorial Headline + Calm Prose + Compact Interactive Workflow */}
             <div
               data-lenis-prevent
+              data-bento-scroller="right"
               className="lg:col-span-7 p-4 sm:p-5 lg:p-6 lg:overflow-y-auto overscroll-contain flex flex-col"
             >
               {/* Frameless Editorial Headline Lead */}
