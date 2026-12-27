@@ -27,18 +27,41 @@ function SteppedTimeline<T>({
 }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const cardWrapRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
     const evaluate = () => {
       raf = 0;
-      const threshold = window.innerHeight * 0.68;
+      const vh = Math.max(window.innerHeight, 1);
+      const threshold = vh * 0.68;
+      const enterRange = Math.min(200, vh * 0.28);
+      const exitRange = Math.min(130, vh * 0.18);
       let next = 0;
+
       for (let i = 0; i < items.length; i++) {
         const el = itemRefs.current[i];
         if (!el) continue;
-        if (el.getBoundingClientRect().top <= threshold) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= threshold) {
           next = i;
+        }
+
+        const cardEl = cardWrapRefs.current[i];
+        if (cardEl && !prefersReduced) {
+          const stagger = (i % 3) * 28;
+          const enterRaw = (vh - (rect.top + stagger)) / Math.max(enterRange, 1);
+          const exitRaw = (rect.bottom - 12) / Math.max(exitRange, 1);
+          const pEnter = Math.max(0, Math.min(1, enterRaw));
+          const pExit = Math.max(0, Math.min(1, exitRaw));
+          const p = Math.min(pEnter, pExit);
+          const e = 1 - Math.pow(1 - p, 3);
+          const dir = pExit < pEnter ? -1 : 1;
+
+          cardEl.style.setProperty('--bento-op', e.toFixed(3));
+          cardEl.style.setProperty('--bento-ty', `${((1 - e) * dir * 24).toFixed(1)}px`);
+          cardEl.style.setProperty('--bento-sc', (0.93 + 0.07 * e).toFixed(3));
         }
       }
       setActiveIdx((prev) => (prev === next ? prev : next));
@@ -49,10 +72,12 @@ function SteppedTimeline<T>({
     };
 
     evaluate();
+    const t1 = window.setTimeout(evaluate, 160);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       if (raf) cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
@@ -111,8 +136,16 @@ function SteppedTimeline<T>({
               )}
             </div>
 
-            {/* Column 3 (Mobile Col 2): Timeline Card */}
-            <div className="min-w-0">{renderCard(item, idx, isReached)}</div>
+            {/* Column 3 (Mobile Col 2): Timeline Card with dynamic scroll-tracked reveal/exit */}
+            <div
+              ref={(el) => {
+                cardWrapRefs.current[idx] = el;
+              }}
+              data-bento-reveal="card"
+              className="min-w-0"
+            >
+              {renderCard(item, idx, isReached)}
+            </div>
           </div>
         );
       })}

@@ -912,6 +912,10 @@ html[data-theme="light"] .hl-swipe--contrast:hover .hl-swipe-bg {
   transform: translate3d(0, var(--bento-ty, 0px), 0) scale(calc(var(--bento-sc, 1) * 1.02));
 }
 
+[data-bento-reveal="card"]:hover {
+  transform: translate3d(0, var(--bento-ty, 0px), 0) scale(var(--bento-sc, 1));
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-bento-reveal] {
     opacity: 1 !important;
