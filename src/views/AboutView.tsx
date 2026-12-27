@@ -356,16 +356,16 @@ export function AboutView() {
                 </p>
 
                 <div
-                  className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono-tech text-[12.5px] font-semibold pt-0.5"
+                  className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-tech text-[14px] sm:text-[15px] font-semibold pt-1"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="text-[16px] leading-none" aria-hidden="true">🏳️‍🌈</span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="text-[22px] leading-none" aria-hidden="true">🏳️‍🌈</span>
                     <span className="relative">
                       <span>Proudly LGBTQ+</span>
                       <span
                         aria-hidden="true"
-                        className="block h-[2px] w-full rounded-full mt-0.5 opacity-85"
+                        className="block h-[2.5px] w-full rounded-full mt-0.5 opacity-90"
                         style={{
                           background: 'linear-gradient(90deg, #ff4d4f, #fa8c16, #fadb14, #52c41a, #1890ff, #722ed1)',
                         }}
@@ -373,7 +373,7 @@ export function AboutView() {
                     </span>
                   </span>
                   <span aria-hidden="true" className="opacity-45">·</span>
-                  <span className="inline-flex items-center gap-2.5">
+                  <span className="inline-flex items-center gap-3">
                     {[
                       { flag: '🇹🇭', code: 'TH', label: 'Thai' },
                       { flag: '🇬🇧', code: 'EN', label: 'English' },
@@ -383,13 +383,13 @@ export function AboutView() {
                         key={langItem.code}
                         title={langItem.label}
                         aria-label={langItem.label}
-                        className="group relative inline-flex h-[22px] w-[26px] overflow-hidden cursor-default select-none items-center justify-center"
+                        className="group relative inline-flex h-[30px] w-[36px] overflow-hidden cursor-default select-none items-center justify-center"
                       >
-                        <span className="flex flex-col items-center w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] translate-y-[11px] group-hover:-translate-y-[11px]">
-                          <span className="h-[22px] flex items-center justify-center text-[17px] leading-none">
+                        <span className="flex flex-col items-center w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] translate-y-[15px] group-hover:-translate-y-[15px]">
+                          <span className="h-[30px] flex items-center justify-center text-[25px] leading-none">
                             {langItem.flag}
                           </span>
-                          <span className="h-[22px] flex items-center justify-center font-mono-tech text-[11px] font-bold tracking-[0.06em] accent-text leading-none">
+                          <span className="h-[30px] flex items-center justify-center font-mono-tech text-[13px] font-bold tracking-[0.06em] accent-text leading-none">
                             {langItem.code}
                           </span>
                         </span>
