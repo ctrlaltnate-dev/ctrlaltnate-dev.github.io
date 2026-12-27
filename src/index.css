@@ -302,8 +302,8 @@ html[data-theme="light"] .lg-dock {
     rgba(18, 24, 20, 0.24) 48%,
     rgba(8, 12, 9, 0.34) 100%
   );
-  backdrop-filter: blur(14px) saturate(95%) brightness(0.84);
-  -webkit-backdrop-filter: blur(14px) saturate(95%) brightness(0.84);
+  backdrop-filter: blur(26px) saturate(115%) brightness(0.86);
+  -webkit-backdrop-filter: blur(26px) saturate(115%) brightness(0.86);
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
     0 2px 18px rgba(0, 0, 0, 0.42),
@@ -333,8 +333,8 @@ html[data-theme="light"] .lg-skill-card {
     rgba(244, 250, 246, 0.38) 55%,
     rgba(232, 244, 236, 0.34) 100%
   );
-  backdrop-filter: blur(14px) saturate(95%) brightness(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(95%) brightness(1.1);
+  backdrop-filter: blur(26px) saturate(115%) brightness(1.1);
+  -webkit-backdrop-filter: blur(26px) saturate(115%) brightness(1.1);
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
     0 2px 18px rgba(0, 0, 0, 0.16),
