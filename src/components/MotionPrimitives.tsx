@@ -362,14 +362,18 @@ export function HeroRoleStage({
   const active = roles[idx] || roles[0];
 
   return (
-    <div ref={rootRef} className="relative overflow-visible">
-      {/* Big Sculptural 2-Line Headline — fluid clamp scales cleanly from 320px phone to 1440px desktop */}
+    <div
+      ref={rootRef}
+      className="relative w-full min-w-0 overflow-visible"
+      style={{ containerType: 'inline-size' }}
+    >
+      {/* Big Sculptural 2-Line Headline — container-query clamp keeps BOTH lines strictly single-line at any screen width */}
       <h1
         className="font-display font-black uppercase leading-[0.98] tracking-[-0.02em] m-0 text-center lg:text-left"
-        style={{ fontSize: 'clamp(2.1rem, 9.2vw, 4.7rem)' }}
+        style={{ fontSize: 'clamp(1.65rem, 9.4cqi, 4.5rem)' }}
       >
         <span
-          className="block italic origin-center lg:origin-left px-1 lg:pl-0 lg:pr-3"
+          className="block italic whitespace-nowrap origin-center lg:origin-left px-1 lg:pl-0 lg:pr-3"
           style={{
             color: 'var(--ink)',
             transform: 'rotate(-0.8deg)',
@@ -379,11 +383,11 @@ export function HeroRoleStage({
         </span>
 
         <span
-          className="relative flex flex-wrap items-baseline justify-center lg:justify-start gap-x-2 sm:gap-x-3 mt-1 sm:mt-1.5 origin-center lg:origin-left overflow-visible"
+          className="relative flex flex-nowrap items-baseline justify-center lg:justify-start gap-x-2 sm:gap-x-3 mt-1 sm:mt-1.5 origin-center lg:origin-left overflow-visible"
           style={{ transform: 'rotate(0.5deg)' }}
         >
           <span className="italic accent-text shrink-0 relative z-10">&amp;</span>
-          <span className="relative inline-block overflow-visible max-w-full">
+          <span className="relative inline-block overflow-visible min-w-0">
             {/* Huge soft watermark Emoji tucked behind the rolling slot line */}
             <span
               ref={emojiRef}
@@ -398,12 +402,12 @@ export function HeroRoleStage({
               {active.emoji}
             </span>
 
-            {/* Slot Machine clip window — rolls the ENTIRE phrase up together */}
-            <span className="relative z-10 inline-block overflow-hidden align-bottom max-w-full pr-3 sm:pr-5">
+            {/* Slot Machine clip window — rolls the ENTIRE phrase up together on ONE line */}
+            <span className="relative z-10 inline-block overflow-hidden align-bottom pr-2 sm:pr-4">
               <span
                 ref={charsWrapRef}
                 aria-label={active.label}
-                className="inline-block italic accent-text sm:whitespace-nowrap will-change-transform"
+                className="inline-block italic accent-text whitespace-nowrap will-change-transform"
               >
                 {active.label}
               </span>
