@@ -34,7 +34,7 @@ export const translations = {
         { value: '5+', label: 'Innovation Awards', sub: 'National & International' },
         { value: '10+', label: 'IoT & Web Projects', sub: 'Hardware to Cloud' },
         { value: '5,000+', label: 'Tour & Tech Hours', sub: 'EGAT · Museums · Events' },
-        { value: '≥90%', label: 'AI Infarction Accuracy', sub: 'PTB Single-Lead ECG' },
+        { value: '3', label: 'Languages Spoken', sub: 'Thai · English · German' },
       ],
       serviceFilters: [
         { id: 'ALL', label: 'All' },
@@ -195,7 +195,7 @@ export const translations = {
         { value: '5+', label: 'Innovationspreise', sub: 'National & International' },
         { value: '10+', label: 'IoT- & Webprojekte', sub: 'Hardware bis Cloud' },
         { value: '5.000+', label: 'Tour- & Tech-Stunden', sub: 'EGAT · Museen · Events' },
-        { value: '≥90%', label: 'KI-Infarkt-Genauigkeit', sub: 'PTB Single-Lead-EKG' },
+        { value: '3', label: 'Sprachen Aktiv', sub: 'Thai · Englisch · Deutsch' },
       ],
       serviceFilters: [
         { id: 'ALL', label: 'Alle' },

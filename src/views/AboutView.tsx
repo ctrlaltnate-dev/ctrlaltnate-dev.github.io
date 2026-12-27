@@ -980,7 +980,7 @@ function ImpactBentoSection({
     },
     {
       span: 'col-span-1 lg:col-span-3 min-h-[146px] sm:min-h-[162px] p-4 sm:p-6 flex flex-col justify-between gap-3',
-      icon: (cls: string) => <HeartPulse className={cls} strokeWidth={1.85} />,
+      icon: (cls: string) => <Globe className={cls} strokeWidth={1.85} />,
       numCls: 'text-[44px] sm:text-[62px]',
       tilt: 'rotate-12',
       style: isLight
