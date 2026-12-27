@@ -543,15 +543,35 @@ export function AboutView() {
                         <AnimatedNateBadge theme={theme} />
                       </span>
                       <span
-                        className="font-light italic text-[34px] sm:text-[44px] lg:text-[52px] leading-none whitespace-nowrap"
-                        style={{ color: 'var(--ink)' }}
+                        className={`font-light italic text-[34px] sm:text-[44px] lg:text-[52px] leading-none whitespace-nowrap ${
+                          theme === 'light' ? 'px-2 py-0.5' : ''
+                        }`}
+                        style={
+                          theme === 'light'
+                            ? {
+                                backgroundColor: '#f5f7f5',
+                                color: '#0b110c',
+                                boxShadow: '0 4px 14px rgba(11, 17, 12, 0.14)',
+                              }
+                            : { color: 'var(--ink)' }
+                        }
                       >
                         Ekkaluck
                       </span>
                     </span>
                     <span
-                      className="block font-black italic text-[30px] sm:text-[40px] lg:text-[46px] leading-[0.94] mt-0.5 lg:mt-1"
-                      style={{ color: 'var(--accent)' }}
+                      className={`inline-block font-black italic text-[30px] sm:text-[40px] lg:text-[46px] leading-[0.94] mt-1 lg:mt-1.5 ${
+                        theme === 'light' ? 'px-2.5 py-1' : 'block'
+                      }`}
+                      style={
+                        theme === 'light'
+                          ? {
+                              backgroundColor: '#0b110c',
+                              color: '#22f05a',
+                              boxShadow: '0 6px 18px rgba(11, 17, 12, 0.2)',
+                            }
+                          : { color: 'var(--accent)' }
+                      }
                     >
                       Doungmusik
                     </span>
