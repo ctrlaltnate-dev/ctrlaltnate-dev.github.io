@@ -562,6 +562,55 @@ export function AboutView() {
                   >
                     {data.personalInfo.title}
                   </p>
+
+                  {/* Mobile-only individual circular social buttons above the divider */}
+                  <div className="flex lg:hidden items-center gap-2.5 pt-3">
+                    {[
+                      {
+                        href: data.personalInfo.socials.github,
+                        icon: <Github className="w-4 h-4" strokeWidth={2} />,
+                        label: 'GitHub',
+                        handle: '@ctrlaltnate-dev',
+                      },
+                      {
+                        href: data.personalInfo.socials.linkedin,
+                        icon: <Linkedin className="w-4 h-4" strokeWidth={2} />,
+                        label: 'LinkedIn',
+                        handle: 'ekkaluck-d',
+                      },
+                      {
+                        href: data.personalInfo.socials.facebook,
+                        icon: <Facebook className="w-4 h-4" strokeWidth={2} />,
+                        label: 'Facebook',
+                        handle: '@ctrlaltnate.dev',
+                      },
+                      {
+                        href: data.personalInfo.socials.instagram,
+                        icon: <Instagram className="w-4 h-4" strokeWidth={2} />,
+                        label: 'Instagram',
+                        handle: '@ctrlaltnate_',
+                      },
+                    ].map((s) => (
+                      <a
+                        key={`mob-${s.label}`}
+                        href={s.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={`${s.label} (${s.handle})`}
+                        aria-label={`${s.label} ${s.handle}`}
+                        className="btn-tactile w-9 h-9 rounded-full border inline-flex items-center justify-center shrink-0 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        style={{
+                          borderColor: 'var(--border-strong)',
+                          backgroundColor: theme === 'light' ? 'rgba(255,255,255,0.72)' : 'rgba(11,17,12,0.58)',
+                          color: 'var(--ink-secondary)',
+                          backdropFilter: 'blur(10px)',
+                          WebkitBackdropFilter: 'blur(10px)',
+                        }}
+                      >
+                        {s.icon}
+                      </a>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-1.5 lg:gap-2 pt-2 lg:pt-3 border-t text-[11.5px] sm:text-[13px] lg:text-[14px]" style={{ borderColor: 'var(--border)' }}>
@@ -599,10 +648,10 @@ export function AboutView() {
                   </div>
                 </div>
 
-                {/* Dock-style floating pill social links: hover smoothly expands handle/username */}
+                {/* Dock-style floating pill social links (desktop only; mobile uses circular buttons above divider) */}
                 <div
                   data-hero-socials
-                  className="pt-2.5 border-t flex items-center justify-center"
+                  className="hidden lg:flex pt-2.5 border-t items-center justify-center"
                   style={{ borderColor: 'var(--border)' }}
                 >
                   <div
