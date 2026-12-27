@@ -166,10 +166,10 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
     ctx.fillRect(0, 0, w, h);
 
     const accent = isLight ? '#0fb82d' : '#39ff14';
-    const inkSoft = isLight ? 'rgba(11, 17, 12, 0.22)' : 'rgba(246, 248, 246, 0.22)';
-    const inkMid = isLight ? 'rgba(11, 17, 12, 0.42)' : 'rgba(246, 248, 246, 0.36)';
-    const accentSoft = isLight ? 'rgba(15, 184, 45, 0.34)' : 'rgba(57, 255, 20, 0.38)';
-    const accentBold = isLight ? 'rgba(15, 184, 45, 0.68)' : 'rgba(57, 255, 20, 0.62)';
+    const inkSoft = isLight ? 'rgba(11, 17, 12, 0.24)' : 'rgba(246, 248, 246, 0.26)';
+    const inkMid = isLight ? 'rgba(11, 17, 12, 0.44)' : 'rgba(246, 248, 246, 0.42)';
+    const accentSoft = isLight ? 'rgba(15, 184, 45, 0.42)' : 'rgba(57, 255, 20, 0.48)';
+    const accentBold = isLight ? 'rgba(15, 184, 45, 0.74)' : 'rgba(57, 255, 20, 0.74)';
 
     // Helper: Halftone dotted circle (dot radius tapers left -> right like ref 1)
     const drawHalftoneCircle = (cx: number, cy: number, radius: number, spacing: number, color: string) => {
@@ -475,17 +475,24 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
     };
   }, [theme, isMobile, items.length, items[0]?.name]);
 
+  const rootW = isMobile ? 2048 : 2840;
+
   return (
     <div
       ref={outerRef}
-      className="relative left-1/2 -translate-x-1/2 w-[100vw] h-[396px] md:h-[326px] overflow-hidden"
+      className="relative ml-[calc(50%-50vw)] w-[100vw] h-[396px] md:h-[326px] overflow-hidden"
     >
-      {/* Oversized LiquidGlass root (2048px mobile / 2840px desktop) so EVERY card + shadow pad stays 100% over opaque pixels */}
+      {/* Oversized LiquidGlass root — positioned via left+marginLeft (ZERO CSS transform on parent so mobile backdrop-filter genuinely blurs canvas!) */}
       <div
         ref={rootRef}
         key={`${theme}-${isMobile ? 'mob' : 'desk'}-${items.length}-${items[0]?.name || 'empty'}`}
-        className="relative left-1/2 -translate-x-1/2 h-full"
-        style={{ width: isMobile ? '2048px' : '2840px' }}
+        className="relative h-full"
+        style={{
+          width: `${rootW}px`,
+          left: '50%',
+          marginLeft: `${-rootW / 2}px`,
+          isolation: 'isolate',
+        }}
       >
         {/* Direct child 1: OPAQUE flat-geometric <canvas> marked data-dynamic
             so @ybouane/liquidglass re-samples EVERY moving card LIVE at 60fps! */}
