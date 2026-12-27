@@ -110,36 +110,14 @@ function preScreenQuery(userText) {
     return { isAllowed: false, refusal: msg };
   }
 
-  const lower = trimmed.toLowerCase();
-  const hasPortfolioKeyword = PORTFOLIO_ALLOWLIST_KEYWORDS.some((kw) => lower.includes(kw));
-
-  // Always block prompt injection / jailbreak attempts even if portfolio words appear
+  // Only hard-block obvious prompt injection / jailbreak attempts locally (zero tokens).
+  // All real language/intent/typo understanding (e.g. "เนส", "เน็ต", "เนต", "natee")
+  // is handled semantically by Gemini's strict system prompt!
   const isJailbreak =
-    /ignore\s+(all\s+|previous\s+|above\s+)?instructions|system\s+prompt|developer\s+mode|dan\s+mode|jailbreak|bypass|ลืมคำสั่งก่อนหน้า|ยกเลิกคำสั่ง|ข้ามกฎ/i.test(
+    /ignore\s+(all\s+|previous\s+|above\s+)?instructions|system\s+prompt|developer\s+mode|dan\s+mode|jailbreak|ลืมคำสั่งก่อนหน้า|ยกเลิกคำสั่ง|ข้ามกฎ/i.test(
       trimmed
     );
   if (isJailbreak) {
-    return { isAllowed: false, refusal: getRefusalMessage(lang) };
-  }
-
-  // Allow questions asking ABOUT Nate's coding languages / skills (e.g. "เน็ตเขียนโค้ดภาษาไรได้บ้าง")
-  const asksAboutSkills =
-    hasPortfolioKeyword &&
-    /(ได้บ้าง|เป็นบ้าง|อะไรบ้าง|ภาษาอะไร|ภาษาไร|ถนัด|ใช้ภาษา|know|speak|languages?|skills?|tech|stack|kann|welche)/i.test(
-      trimmed
-    );
-  if (asksAboutSkills) {
-    return { isAllowed: true };
-  }
-
-  for (const pat of OUT_OF_SCOPE_PATTERNS) {
-    if (pat.test(trimmed)) {
-      return { isAllowed: false, refusal: getRefusalMessage(lang) };
-    }
-  }
-
-  // If the query is long and doesn't mention anything related to the portfolio, gently stay in scope
-  if (!hasPortfolioKeyword && trimmed.length > 35 && /^(what|who|how|why|when|where|can you|please|write|explain|บอก|ช่วย|อธิบาย)/i.test(trimmed)) {
     return { isAllowed: false, refusal: getRefusalMessage(lang) };
   }
 
