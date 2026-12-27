@@ -92,9 +92,9 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   if (isMobile) {
     const GAP_M = 16;
     const rowBuckets = [
-      ensureCount(items.filter((_, i) => i % 3 === 0), 12),
-      ensureCount(items.filter((_, i) => i % 3 === 1), 12),
-      ensureCount(items.filter((_, i) => i % 3 === 2), 12),
+      ensureCount(items.filter((_, i) => i % 3 === 0), 9),
+      ensureCount(items.filter((_, i) => i % 3 === 1), 9),
+      ensureCount(items.filter((_, i) => i % 3 === 2), 9),
     ];
     rowBuckets.forEach((bucket, row) => {
       let curX = 0;
@@ -144,8 +144,11 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
     const h = root.offsetHeight;
     if (w <= 0 || h <= 0) return;
 
-    // Keep backing store <= 4096px wide so GPU MAX_TEXTURE_SIZE is never exceeded
-    const dpr = Math.min(window.devicePixelRatio || 1, 4096 / Math.max(w, 1));
+    // Lower backing-store resolution on mobile (<= 2048px @ 1x) so real WebGL LiquidGlass
+    // stays fast and well within every mobile GPU's texture limit
+    const maxTexW = isMobile ? 2048 : 4096;
+    const targetDpr = isMobile ? 1 : (window.devicePixelRatio || 1);
+    const dpr = Math.min(targetDpr, maxTexW / Math.max(w, 1));
 
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
@@ -401,9 +404,8 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
 
     raf = requestAnimationFrame(positionCards);
 
-    const isMobileViewport = window.innerWidth < 768;
     const probe = document.createElement('canvas');
-    const gl = isMobileViewport ? null : probe.getContext('webgl2') || probe.getContext('webgl');
+    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
     let rafInit = 0;
     let rafPaint1 = 0;
     let rafPaint2 = 0;
@@ -420,7 +422,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
           setWebglActive(false);
           setGlassReady(true);
         }
-      }, 800);
+      }, 1200);
       // Boot WebGL right after first card positioning frame (no 180ms raw flash!)
       rafInit = requestAnimationFrame(() => {
         if (cancelled) return;
@@ -486,12 +488,12 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
       }}
       className="relative left-1/2 -translate-x-1/2 w-[100vw] h-[396px] md:h-[326px] overflow-hidden"
     >
-      {/* Oversized LiquidGlass root (2840px wide!) so EVERY card + shadow pad stays 100% over opaque pixels */}
+      {/* Oversized LiquidGlass root (2048px mobile / 2840px desktop) so EVERY card + shadow pad stays 100% over opaque pixels */}
       <div
         ref={rootRef}
         key={`${theme}-${isMobile ? 'mob' : 'desk'}-${items.length}-${items[0]?.name || 'empty'}`}
         className="relative left-1/2 -translate-x-1/2 h-full"
-        style={{ width: '2840px' }}
+        style={{ width: isMobile ? '2048px' : '2840px' }}
       >
         {/* Direct child 1: OPAQUE flat-geometric <canvas> marked data-dynamic
             so @ybouane/liquidglass re-samples EVERY moving card LIVE at 60fps! */}
