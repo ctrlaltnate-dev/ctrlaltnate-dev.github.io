@@ -32,7 +32,6 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
   const cardRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const instRef = useRef<LiquidGlass | null>(null);
-  const pausedRef = useRef(false);
   const [webglActive, setWebglActive] = useState(false);
   const [glassReady, setGlassReady] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
@@ -345,10 +344,8 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
         instRef.current?.markChanged();
       }
 
-      if (!pausedRef.current) {
-        for (let r = 0; r < (isMobile ? 3 : 2); r++) {
-          rowOffsets[r] += dt * rowSpeeds[r];
-        }
+      for (let r = 0; r < (isMobile ? 3 : 2); r++) {
+        rowOffsets[r] += dt * rowSpeeds[r];
       }
 
       allCards.forEach((entry, i) => {
@@ -481,12 +478,6 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   return (
     <div
       ref={outerRef}
-      onMouseEnter={() => {
-        pausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        pausedRef.current = false;
-      }}
       className="relative left-1/2 -translate-x-1/2 w-[100vw] h-[396px] md:h-[326px] overflow-hidden"
     >
       {/* Oversized LiquidGlass root (2048px mobile / 2840px desktop) so EVERY card + shadow pad stays 100% over opaque pixels */}
