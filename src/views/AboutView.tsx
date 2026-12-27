@@ -663,7 +663,7 @@ export function AboutView() {
                         href: data.personalInfo.socials.github,
                         icon: <Github className="w-4 h-4" strokeWidth={2} />,
                         label: 'GitHub',
-                        handle: '@ctrlaltnate',
+                        handle: '@ctrlaltnate-dev',
                       },
                       {
                         href: data.personalInfo.socials.linkedin,
@@ -675,7 +675,7 @@ export function AboutView() {
                         href: data.personalInfo.socials.facebook,
                         icon: <Facebook className="w-4 h-4" strokeWidth={2} />,
                         label: 'Facebook',
-                        handle: '@ctrlaltnate',
+                        handle: '@ctrlaltnate.dev',
                       },
                       {
                         href: data.personalInfo.socials.instagram,

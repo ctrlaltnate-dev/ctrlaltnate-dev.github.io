@@ -9,9 +9,9 @@ Location: Lampang, Thailand 52220
 Email: ctrlaltnate.dev@gmail.com
 Phone: +66 (0) 92-538-8313
 Socials:
-- GitHub: https://github.com/ctrlaltnate
+- GitHub: https://github.com/ctrlaltnate-dev
 - LinkedIn: https://www.linkedin.com/in/ekkaluck-d
-- Facebook: https://www.facebook.com/ctrlaltnate/
+- Facebook: https://www.facebook.com/ctrlaltnate.dev/
 - Instagram: https://instagram.com/ctrlaltnate_
 
 TECHNICAL SKILLS:

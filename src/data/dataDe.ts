@@ -10,8 +10,8 @@ export const dataDe: PortfolioDataBundle = {
     location: 'Lampang, Thailand 52220',
     birthday: '17. Juni 1998',
     socials: {
-      facebook: 'https://www.facebook.com/ctrlaltnate/',
-      github: 'https://github.com/ctrlaltnate',
+      facebook: 'https://www.facebook.com/ctrlaltnate.dev/',
+      github: 'https://github.com/ctrlaltnate-dev',
       instagram: 'https://instagram.com/ctrlaltnate_',
       linkedin: 'https://www.linkedin.com/in/ekkaluck-d',
     },
