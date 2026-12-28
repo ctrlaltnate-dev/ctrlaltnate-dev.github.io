@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npx --yes esbuild packages/liquidglass/src/index.ts --bundle --format=esm --sourcemap --outfile=packages/liquidglass/dist/index.js && npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|favicon\\.|apple-touch-icon\\.).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
