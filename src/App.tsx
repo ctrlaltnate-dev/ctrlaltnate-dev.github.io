@@ -18,6 +18,7 @@ import { DevTerminal } from './components/overlays/DevTerminal';
 import { PortfolioAIAgent } from './components/overlays/PortfolioAIAgent';
 import { HireDialog } from './components/overlays/HireDialog';
 import { AwardViewer, ProjectViewer } from './components/overlays/DetailViewers';
+import { GlassTuner } from './components/GlassTuner';
 
 function PortfolioShell() {
   const {
@@ -263,6 +264,7 @@ function PortfolioShell() {
       <ProjectViewer />
       <AwardViewer />
       <LanguageSwitchLoader />
+      <GlassTuner />
     </div>
   );
 }

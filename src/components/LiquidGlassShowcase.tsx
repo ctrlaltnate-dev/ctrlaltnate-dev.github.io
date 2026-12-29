@@ -73,8 +73,10 @@ export function LiquidGlassShowcase({
   useEffect(() => {
     const inst = instanceRef.current;
     if (!inst?.setTint) return;
-    inst.setTint(isLight ? 'rgba(244, 246, 244, 0.28)' : 'rgba(8, 13, 9, 0.42)');
-  }, [isLight, serializedConfig]);
+    const baseAlpha = isLight ? 0.28 : 0.42;
+    const tintAlpha = Math.max(0.05, Math.min(0.85, baseAlpha + (glassConfig.tintStrength ?? 0) * 0.45));
+    inst.setTint(isLight ? `rgba(244, 246, 244, ${tintAlpha.toFixed(2)})` : `rgba(8, 13, 9, ${tintAlpha.toFixed(2)})`);
+  }, [isLight, glassConfig.tintStrength, serializedConfig]);
 
   // Minimalist Swiss Editorial Hero Backdrop (matching user's dotted halftone + minimal PCB references):
   // Flat solid base + halftone dotted shapes + hollow-ring triangle + sparse diagonal traces
@@ -407,7 +409,7 @@ export function LiquidGlassShowcase({
         className={`relative z-10 w-full max-w-[1280px] ${glassClassName}`}
         style={{ borderRadius: `${effectiveRadius}px` }}
       >
-        {/* Dedicated empty glass lens layer — liquidGL never hides or disables clicks on children! */}
+        {/* Dedicated empty glass lens layer — always frosted via CSS vars so GlassTuner sliders react live! */}
         <div
           aria-hidden="true"
           className={`hero-liquid-gl absolute inset-0 z-[1] pointer-events-none ${
@@ -420,15 +422,16 @@ export function LiquidGlassShowcase({
               : isLight
               ? '1px solid rgba(255, 255, 255, 0.85)'
               : '1px solid rgba(255, 255, 255, 0.16)',
-            ...(isMobile
-              ? {
-                  backdropFilter: 'blur(32px) saturate(112%)',
-                  WebkitBackdropFilter: 'blur(32px) saturate(112%)',
-                  background: isLight
-                    ? 'rgba(244, 246, 244, 0.62)'
-                    : 'rgba(6, 10, 7, 0.56)',
-                }
-              : {}),
+            backdropFilter: `blur(${Math.round((glassConfig.blurAmount ?? 0.72) * 32)}px) saturate(${Math.round((1 + (glassConfig.saturation ?? 0)) * 120)}%)`,
+            WebkitBackdropFilter: `blur(${Math.round((glassConfig.blurAmount ?? 0.72) * 32)}px) saturate(${Math.round((1 + (glassConfig.saturation ?? 0)) * 120)}%)`,
+            background: isLight
+              ? `rgba(244, 246, 244, ${(isMobile ? 0.62 : 0.24 + (glassConfig.tintStrength ?? 0) * 0.45).toFixed(2)})`
+              : `rgba(8, 13, 9, ${(isMobile ? 0.56 : 0.34 + (glassConfig.tintStrength ?? 0) * 0.45).toFixed(2)})`,
+            boxShadow: isMobile
+              ? 'none'
+              : isLight
+              ? `0 ${glassConfig.shadowOffsetY ?? 2}px ${glassConfig.shadowSpread ?? 18}px rgba(0, 0, 0, ${(glassConfig.shadowOpacity ?? 0.16).toFixed(2)}), inset 0 1px 0 rgba(255, 255, 255, 0.9)`
+              : `0 ${glassConfig.shadowOffsetY ?? 2}px ${glassConfig.shadowSpread ?? 18}px rgba(0, 0, 0, ${(glassConfig.shadowOpacity ?? 0.42).toFixed(2)}), inset 0 1px 0 rgba(255, 255, 255, ${(glassConfig.edgeHighlight ?? 0.18).toFixed(2)})`,
           }}
         />
         <div className="relative z-20">{children}</div>
