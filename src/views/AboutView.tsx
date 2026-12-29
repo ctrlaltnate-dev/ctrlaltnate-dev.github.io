@@ -917,21 +917,16 @@ function ImpactBentoSection({
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const smoothVals = metrics.map(() => 1);
-    const targetVals = metrics.map(() => 1);
-    let raf = 0;
 
-    const tick = () => {
-      raf = 0;
+    const update = () => {
       const vh = Math.max(window.innerHeight, 1);
-      const enterRange = Math.min(220, vh * 0.3);
-      const exitRange = Math.min(140, vh * 0.2);
+      const enterRange = Math.min(260, vh * 0.36);
+      const exitRange = Math.min(180, vh * 0.24);
 
       let newlyEntered = false;
-      let needsMore = false;
 
       for (let i = 0; i < metrics.length; i++) {
-        // Measure the UNTRANSFORMED grid slot wrapper — eliminates transform feedback jitter!
+        // Measure UNTRANSFORMED grid slot wrapper directly (zero feedback jitter, zero double-lerp lag!)
         const slot = slotRefs.current[i];
         const el = tileRefs.current[i];
         if (!slot || !el) continue;
@@ -945,57 +940,31 @@ function ImpactBentoSection({
         }
 
         if (!prefersReduced) {
-          const stagger = (i % 4) * 26;
+          const stagger = (i % 4) * 30;
           const enterRaw = (vh - (rect.top + stagger)) / Math.max(enterRange, 1);
           const exitRaw = (rect.bottom - 12) / Math.max(exitRange, 1);
           const pEnter = Math.max(0, Math.min(1, enterRaw));
           const pExit = Math.max(0, Math.min(1, exitRaw));
           const p = Math.min(pEnter, pExit);
-          targetVals[i] = p;
-
-          const diff = targetVals[i] - smoothVals[i];
-          if (Math.abs(diff) > 0.002) {
-            smoothVals[i] += diff * 0.24;
-            needsMore = true;
-          } else {
-            smoothVals[i] = targetVals[i];
-          }
-
-          const s = smoothVals[i];
-          const e = 1 - Math.pow(1 - s, 3);
+          const e = 1 - Math.pow(1 - p, 3);
           const dir = pExit < pEnter ? -1 : 1;
 
           el.style.opacity = e.toFixed(3);
-          el.style.transform = `translate3d(0, ${((1 - e) * dir * 24).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * e).toFixed(3)})`;
+          el.style.transform = `translate3d(0, ${((1 - e) * dir * 28).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * e).toFixed(3)})`;
         }
       }
 
       if (newlyEntered) {
         setEntered([...hasPlayedRef.current]);
       }
-      if (needsMore) {
-        raf = window.requestAnimationFrame(tick);
-      }
     };
 
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(tick);
-    };
-
-    // Snap immediately on first paint so visible tiles don't flash
-    tick();
-    for (let i = 0; i < metrics.length; i++) {
-      smoothVals[i] = targetVals[i];
-    }
-    tick();
-    const t1 = window.setTimeout(onScroll, 180);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
     return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.clearTimeout(t1);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
   }, [metrics.length]);
 
