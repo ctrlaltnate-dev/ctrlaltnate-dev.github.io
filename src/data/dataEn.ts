@@ -229,6 +229,7 @@ export const dataEn: PortfolioDataBundle = {
       category: 'Full-Stack Web Application',
       image: '/assets/images/project-that-tae.jpg',
       extraImages: [
+        'https://thattae.vercel.app/assets/logo_brown_choc-BxfZMUTg.png',
         '/assets/images/project-that-tae-2.jpg',
         '/assets/images/project-that-tae-3.jpg',
       ],
