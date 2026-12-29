@@ -18,17 +18,6 @@ export const dataEn: PortfolioDataBundle = {
   },
   experience: [
     {
-      company: 'Generation Thailand',
-      role: 'Junior Software Developer Learner (Cohort #13)',
-      period: 'Oct 2026',
-      logo: '/assets/images/logo-generation.jpg',
-      details: [
-        'Finished a 12-week software bootcamp focused on practical full-stack web engineering (Cohort #13).',
-        'Created web applications in small groups using React, Node.js, Express, and PostgreSQL/MongoDB.',
-        'Followed standard Scrum practices, including daily check-ins, sprint tasks, and GitHub code reviews.',
-      ],
-    },
-    {
       company: 'Fastwork',
       role: 'Electronics IoT & Software Developer (Freelancer)',
       period: '2022 — Present',
@@ -36,6 +25,17 @@ export const dataEn: PortfolioDataBundle = {
       details: [
         'Built web and mobile dashboards linked to Raspberry Pi and ESP32 hardware via Node.js and React.',
         'Delivered complete IoT platforms connecting physical sensors directly to web reporting tools for client project needs.',
+      ],
+    },
+    {
+      company: 'Generation Thailand',
+      role: 'Junior Software Developer Learner (Cohort #13)',
+      period: 'Jun — Oct 2026',
+      logo: '/assets/images/logo-generation.jpg',
+      details: [
+        'Finished a 12-week software bootcamp focused on practical full-stack web engineering (Cohort #13).',
+        'Created web applications in small groups using React, Node.js, Express, and PostgreSQL/MongoDB.',
+        'Followed standard Scrum practices, including daily check-ins, sprint tasks, and GitHub code reviews.',
       ],
     },
     {

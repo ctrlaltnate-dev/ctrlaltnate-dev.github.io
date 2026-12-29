@@ -18,17 +18,6 @@ export const dataDe: PortfolioDataBundle = {
   },
   experience: [
     {
-      company: 'Generation Thailand',
-      role: 'Junior Software Developer Learner (Cohort #13)',
-      period: 'Okt. 2026',
-      logo: '/assets/images/logo-generation.jpg',
-      details: [
-        'Abschluss eines intensiven 12-wöchigen Full-Stack-Web-Entwicklungs-Bootcamps (Cohort #13).',
-        'Entwicklung von Full-Stack-Webanwendungen mit React, Node.js, Express und MongoDB/PostgreSQL in cross-funktionalen Teams.',
-        'Anwendung von Agile/Scrum-Methoden durch tägliche Standups, Sprint-Planungen und Code-Reviews auf GitHub.',
-      ],
-    },
-    {
       company: 'Fastwork',
       role: 'Elektronik-, IoT- & Software-Entwickler (Freiberufler)',
       period: '2022 — Heute',
@@ -36,6 +25,17 @@ export const dataDe: PortfolioDataBundle = {
       details: [
         'Entwicklung von Full-Stack-Web/Mobile-Überwachungsanwendungen und maßgeschneiderter IoT-Firmware mit Raspberry Pi, ESP32 und React.',
         'Konzeption von Hardware-Software-Integrationslösungen für maßgeschneiderte End-to-End-IoT-Plattformen und Kunden-Dashboards.',
+      ],
+    },
+    {
+      company: 'Generation Thailand',
+      role: 'Junior Software Developer Learner (Cohort #13)',
+      period: 'Jun. — Okt. 2026',
+      logo: '/assets/images/logo-generation.jpg',
+      details: [
+        'Abschluss eines intensiven 12-wöchigen Full-Stack-Web-Entwicklungs-Bootcamps (Cohort #13).',
+        'Entwicklung von Full-Stack-Webanwendungen mit React, Node.js, Express und MongoDB/PostgreSQL in cross-funktionalen Teams.',
+        'Anwendung von Agile/Scrum-Methoden durch tägliche Standups, Sprint-Planungen und Code-Reviews auf GitHub.',
       ],
     },
     {
