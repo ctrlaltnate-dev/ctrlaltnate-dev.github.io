@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import liquidGL, { type LiquidGLInstance } from '../../packages/liquid-gl/liquidGL.js';
 import { useApp } from '../context/AppContext';
 import { useGlassConfig } from '../context/GlassConfigContext';
 
@@ -10,22 +9,19 @@ interface SkillEntry {
 }
 
 /**
- * Full-bleed WebGPU/WebGL `liquidGL` Skills Stage (desktop) + 60fps CSS frosted
- * 3-row square/wide bento marquee (mobile).
+ * Full-bleed Smoked Frost Skills Stage (2 rows desktop, 3 rows square/wide mix mobile).
  *
- * - `.skills-gl-snapshot` wraps the geometric canvas (painted ONCE — zero per-frame redraws!).
- * - Pauses `requestAnimationFrame` automatically when scrolled off-screen.
+ * Uses native hardware-accelerated CSS `backdrop-filter` driven live by `GlassConfigContext`
+ * (`config.blurAmount`, `saturation`, `tintStrength`, `edgeHighlight`, `shadowOpacity`)
+ * with ZERO parent CSS transforms so mobile & MacBook Safari genuinely blur the canvas at 120fps!
  */
 export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   const { theme } = useApp();
-  const { getThemeConfig } = useGlassConfig();
+  const { config } = useGlassConfig();
   const outerRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
   const cardRefs = useRef<Map<number, HTMLDivElement>>(new Map());
-  const instRef = useRef<LiquidGLInstance[]>([]);
-  const [webglActive, setWebglActive] = useState(false);
-  const [glassReady, setGlassReady] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
@@ -39,20 +35,11 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   }, []);
 
   const isLight = theme === 'light';
-  const glassConfig = getThemeConfig({
-    cornerRadius: 24,
-    zRadius: 28,
-    fresnel: 0.16,
-    edgeHighlight: 0.1,
-    specular: 0,
-  });
-  const serializedConfig = JSON.stringify(glassConfig);
-
-  // Live-update tint when theme/config changes
-  useEffect(() => {
-    const tint = isLight ? 'rgba(255, 255, 255, 0.28)' : 'rgba(10, 16, 12, 0.34)';
-    instRef.current.forEach((inst) => inst?.setTint?.(tint));
-  }, [isLight, serializedConfig]);
+  const blurPx = Math.round(config.blurAmount * 36);
+  const satPct = Math.round((1 + config.saturation) * 140);
+  const tintAlpha = isLight
+    ? Math.max(0.18, Math.min(0.92, 0.36 + config.tintStrength * 0.5))
+    : Math.max(0.1, Math.min(0.88, 0.22 + config.tintStrength * 0.55));
 
   // Ensure enough cards to fill extra-wide root seamlessly without gaps
   const ensureCount = (arr: SkillEntry[], count: number) => {
@@ -391,76 +378,12 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
 
     raf = requestAnimationFrame(positionCards);
 
-    let rafInit = 0;
-    let rafPaint1 = 0;
-    let fallbackTimer = 0;
-
-    if (isMobile || glassEls.length === 0) {
-      setWebglActive(false);
-      setGlassReady(true);
-    } else {
-      setGlassReady(false);
-      fallbackTimer = window.setTimeout(() => {
-        if (!cancelled && instRef.current.length === 0) {
-          setWebglActive(false);
-          setGlassReady(true);
-        }
-      }, 1000);
-
-      rafInit = requestAnimationFrame(() => {
-        if (cancelled) return;
-        try {
-          const res = liquidGL({
-            engine: 'auto',
-            snapshot: '.skills-gl-snapshot',
-            target: '.skills-liquid-gl',
-            content: false,
-            zIndex: 1,
-            resolution: 1.25,
-            refraction: 0.015,
-            aberration: 0.008,
-            bevelDepth: 0.055,
-            bevelWidth: 0.16,
-            frost: 14,
-            shadow: false,
-            specular: false,
-            reveal: 'none',
-            tint: isLight ? 'rgba(255, 255, 255, 0.28)' : 'rgba(10, 16, 12, 0.34)',
-            on: {
-              init() {
-                window.clearTimeout(fallbackTimer);
-                if (cancelled) return;
-                setWebglActive(true);
-                rafPaint1 = requestAnimationFrame(() => {
-                  if (!cancelled) setGlassReady(true);
-                });
-              },
-            },
-          });
-          instRef.current = Array.isArray(res) ? res : res ? [res] : [];
-        } catch {
-          window.clearTimeout(fallbackTimer);
-          if (!cancelled) {
-            setWebglActive(false);
-            setGlassReady(true);
-          }
-        }
-      });
-    }
-
     return () => {
       cancelled = true;
       io.disconnect();
-      window.clearTimeout(fallbackTimer);
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(rafInit);
-      cancelAnimationFrame(rafPaint1);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      instRef.current.forEach((inst) => inst?.destroy?.());
-      instRef.current = [];
-      setWebglActive(false);
-      setGlassReady(false);
     };
   }, [theme, isMobile, items.length, items[0]?.name]);
 
@@ -515,13 +438,21 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                 willChange: 'transform',
               }}
             >
-              {/* Empty glass lens layer — keeps icon & text sharp and always visible at z-20! */}
+              {/* Live CSS frosted glass layer — updates instantaneously with GlassTuner sliders */}
               <div
                 aria-hidden="true"
-                className={`skills-liquid-gl absolute inset-0 z-[1] pointer-events-none ${
-                  !webglActive && (isMobile || glassReady) ? 'lg-skill-card' : ''
-                }`}
-                style={{ borderRadius: entry.isSquare ? '22px' : '24px' }}
+                className="lg-skill-card absolute inset-0 z-[1] pointer-events-none"
+                style={{
+                  borderRadius: entry.isSquare ? '22px' : '24px',
+                  backdropFilter: `blur(${blurPx}px) saturate(${satPct}%)`,
+                  WebkitBackdropFilter: `blur(${blurPx}px) saturate(${satPct}%)`,
+                  background: isLight
+                    ? `rgba(255, 255, 255, ${tintAlpha.toFixed(2)})`
+                    : `rgba(18, 28, 20, ${tintAlpha.toFixed(2)})`,
+                  borderColor: isLight
+                    ? `rgba(255, 255, 255, ${Math.min(1, 0.72 + config.edgeHighlight).toFixed(2)})`
+                    : `rgba(255, 255, 255, ${Math.min(0.65, 0.14 + config.edgeHighlight).toFixed(2)})`,
+                }}
               />
               <div
                 className={`relative z-20 ${

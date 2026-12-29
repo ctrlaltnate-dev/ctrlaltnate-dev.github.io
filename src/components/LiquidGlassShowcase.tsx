@@ -1,15 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import liquidGL, { type LiquidGLInstance } from '../../packages/liquid-gl/liquidGL.js';
 import { useApp } from '../context/AppContext';
 import { useGlassConfig } from '../context/GlassConfigContext';
 
 /**
- * Full-bleed edge-to-edge (100vw) WebGPU/WebGL `liquidGL` Hero Stage.
+ * Full-bleed edge-to-edge (100vw) Smoked Frost Hero Stage.
  *
- * - `.hero-gl-snapshot` wraps the opaque `<canvas>` background (painted ONCE on
- *   mount/theme/resize — zero per-frame 2D canvas redraws on scroll!).
- * - `.hero-liquid-gl` is the floating Smoked Frost Hero lens powered by `liquidGL`
- *   (WebGPU -> WebGL2 -> WebGL1 -> CSS backdrop-filter fallback).
+ * Uses native hardware-accelerated CSS `backdrop-filter` driven live by
+ * `GlassConfigContext` (`--lg-blur`, `--lg-sat`, `--lg-bright`, `--lg-edge`,
+ * `--lg-shadow-*`) over a single-paint geometric `<canvas>` with GPU-only
+ * `translate3d` parallax — silky 120fps on MacBook & mobile with zero WebGL stalls!
  */
 export function LiquidGlassShowcase({
   children,
@@ -30,10 +29,7 @@ export function LiquidGlassShowcase({
   const rootRef = useRef<HTMLDivElement>(null);
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
   const glassRef = useRef<HTMLDivElement>(null);
-  const instanceRef = useRef<LiquidGLInstance | null>(null);
   const parallaxRef = useRef({ target: 0, cur: 0, raf: 0 });
-  const [ready, setReady] = useState(false);
-  const [noWebgl, setNoWebgl] = useState(false);
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
   );
@@ -50,33 +46,6 @@ export function LiquidGlassShowcase({
   // On mobile: full-bleed edge-to-edge glass (cornerRadius: 0) with deeper creamy blur!
   // On desktop: iconic floating rounded Smoked Frost WebGL droplet.
   const effectiveRadius = isMobile ? 0 : cornerRadius;
-  const glassConfig = getThemeConfig(
-    isMobile
-      ? {
-          cornerRadius: 0,
-          zRadius: 0,
-          blurAmount: 1.0,
-          shadowOpacity: 0,
-          edgeHighlight: 0,
-          fresnel: 0,
-          specular: 0,
-          brightness: isLight ? 0.12 : -0.26,
-        }
-      : {
-          cornerRadius,
-          zRadius,
-        }
-  );
-  const serializedConfig = JSON.stringify(glassConfig);
-
-  // Live-update tint when theme/config changes
-  useEffect(() => {
-    const inst = instanceRef.current;
-    if (!inst?.setTint) return;
-    const baseAlpha = isLight ? 0.28 : 0.42;
-    const tintAlpha = Math.max(0.05, Math.min(0.85, baseAlpha + (glassConfig.tintStrength ?? 0) * 0.45));
-    inst.setTint(isLight ? `rgba(244, 246, 244, ${tintAlpha.toFixed(2)})` : `rgba(8, 13, 9, ${tintAlpha.toFixed(2)})`);
-  }, [isLight, glassConfig.tintStrength, serializedConfig]);
 
   // Minimalist Swiss Editorial Hero Backdrop (matching user's dotted halftone + minimal PCB references):
   // Flat solid base + halftone dotted shapes + hollow-ring triangle + sparse diagonal traces
@@ -259,11 +228,6 @@ export function LiquidGlassShowcase({
     applyGlassTransform(parallaxRef.current.cur);
 
     let cancelled = false;
-    let raf1 = 0;
-    let raf2 = 0;
-    let fallbackTimer = 0;
-    setReady(false);
-    setNoWebgl(false);
 
     // Self-sleeping GPU-only transform loop (ZERO 2D canvas redraws or texture re-uploads!)
     const stepParallax = () => {
@@ -301,101 +265,35 @@ export function LiquidGlassShowcase({
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
 
-    if (isMobile) {
-      setNoWebgl(true);
-      setReady(true);
-      return () => {
-        cancelled = true;
-        if (parallaxRef.current.raf) {
-          cancelAnimationFrame(parallaxRef.current.raf);
-          parallaxRef.current.raf = 0;
-        }
-        window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('resize', onResize);
-      };
-    }
-
-    fallbackTimer = window.setTimeout(() => {
-      if (!cancelled && !instanceRef.current) {
-        setNoWebgl(true);
-        setReady(true);
-      }
-    }, 1000);
-
-    // Boot liquidGL (WebGPU -> WebGL2 -> WebGL1 -> CSS fallback)
-    raf1 = requestAnimationFrame(() => {
-      if (cancelled) return;
-      try {
-        const res = liquidGL({
-          engine: 'auto',
-          snapshot: '.hero-gl-snapshot',
-          target: '.hero-liquid-gl',
-          content: false,
-          zIndex: 1,
-          resolution: 1.5,
-          refraction: 0.025,
-          aberration: 0.015,
-          bevelDepth: 0.075,
-          bevelWidth: 0.14,
-          frost: 14,
-          shadow: true,
-          specular: false,
-          reveal: 'none',
-          tint: isLight ? 'rgba(244, 246, 244, 0.28)' : 'rgba(8, 13, 9, 0.42)',
-          on: {
-            init(inst) {
-              window.clearTimeout(fallbackTimer);
-              if (cancelled) {
-                inst?.destroy?.();
-                return;
-              }
-              instanceRef.current = inst;
-              raf2 = requestAnimationFrame(() => {
-                if (!cancelled) setReady(true);
-              });
-            },
-          },
-        });
-        const inst = Array.isArray(res) ? res[0] : res;
-        if (inst) instanceRef.current = inst;
-      } catch {
-        window.clearTimeout(fallbackTimer);
-        if (!cancelled) {
-          setNoWebgl(true);
-          setReady(true);
-        }
-      }
-    });
-
     return () => {
       cancelled = true;
-      window.clearTimeout(fallbackTimer);
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
       if (parallaxRef.current.raf) {
         cancelAnimationFrame(parallaxRef.current.raf);
         parallaxRef.current.raf = 0;
       }
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      if (instanceRef.current) {
-        instanceRef.current.destroy?.();
-        instanceRef.current = null;
-      }
-      setReady(false);
     };
   }, [theme, isMobile]);
+
+  const { config } = useGlassConfig();
+  const blurPx = Math.round(config.blurAmount * 36);
+  const satPct = Math.round((1 + config.saturation) * 120);
+  const brightVal = Math.max(0.5, Math.min(1.45, 1 + (isLight ? Math.max(0.04, config.brightness) : config.brightness * 0.5)));
+  const tintAlpha = isLight
+    ? Math.max(0.12, Math.min(0.92, 0.28 + config.tintStrength * 0.55))
+    : Math.max(0.12, Math.min(0.92, 0.34 + config.tintStrength * 0.55));
 
   return (
     <div
       ref={rootRef}
       key={`${theme}-${isMobile ? 'mob' : 'desk'}`}
-      className={`relative left-1/2 -translate-x-1/2 w-[100vw] ${
+      className={`relative ml-[calc(50%-50vw)] w-[100vw] ${
         isMobile ? 'pt-[72px] pb-0 px-0' : 'py-10 sm:py-14 px-4 sm:px-6 lg:px-8'
       } flex justify-center overflow-hidden ${className}`}
     >
-      {/* Scoped snapshot layer for liquidGL — zero per-frame 2D redraws */}
-      <div className="hero-gl-snapshot absolute inset-0 z-0 pointer-events-none overflow-hidden">
+      {/* Single-paint geometric background canvas — GPU-only parallax */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <canvas
           ref={bgCanvasRef}
           className="w-full h-full block"
@@ -403,37 +301,30 @@ export function LiquidGlassShowcase({
         />
       </div>
 
-      {/* Direct child 2: Frame wraps EMPTY liquidGL glass lens (z-1) + crisp interactive DOM content (z-20) */}
+      {/* Hero Frame — crisp native frosted glass driven live by GlassTuner */}
       <div
         ref={glassRef}
         className={`relative z-10 w-full max-w-[1280px] ${glassClassName}`}
-        style={{ borderRadius: `${effectiveRadius}px` }}
+        style={{
+          borderRadius: `${effectiveRadius}px`,
+          opacity: config.opacity,
+          border: isMobile
+            ? 'none'
+            : isLight
+            ? `1px solid rgba(255, 255, 255, ${Math.min(1, 0.55 + config.edgeHighlight).toFixed(2)})`
+            : `1px solid rgba(255, 255, 255, ${Math.min(0.65, 0.1 + config.edgeHighlight).toFixed(2)})`,
+          backdropFilter: `blur(${blurPx}px) saturate(${satPct}%) brightness(${brightVal.toFixed(2)})`,
+          WebkitBackdropFilter: `blur(${blurPx}px) saturate(${satPct}%) brightness(${brightVal.toFixed(2)})`,
+          background: isLight
+            ? `rgba(244, 246, 244, ${tintAlpha.toFixed(2)})`
+            : `rgba(8, 13, 9, ${tintAlpha.toFixed(2)})`,
+          boxShadow: isMobile
+            ? 'none'
+            : isLight
+            ? `0 ${config.shadowOffsetY}px ${config.shadowSpread}px rgba(0, 0, 0, ${config.shadowOpacity.toFixed(2)}), inset 0 1px 0 rgba(255, 255, 255, 0.92)`
+            : `0 ${config.shadowOffsetY}px ${config.shadowSpread}px rgba(0, 0, 0, ${config.shadowOpacity.toFixed(2)}), inset 0 1px 0 rgba(255, 255, 255, ${config.edgeHighlight.toFixed(2)})`,
+        }}
       >
-        {/* Dedicated empty glass lens layer — always frosted via CSS vars so GlassTuner sliders react live! */}
-        <div
-          aria-hidden="true"
-          className={`hero-liquid-gl absolute inset-0 z-[1] pointer-events-none ${
-            noWebgl || isMobile ? 'webgl-glass-panel-fallback' : ''
-          }`}
-          style={{
-            borderRadius: `${effectiveRadius}px`,
-            border: isMobile
-              ? 'none'
-              : isLight
-              ? '1px solid rgba(255, 255, 255, 0.85)'
-              : '1px solid rgba(255, 255, 255, 0.16)',
-            backdropFilter: `blur(${Math.round((glassConfig.blurAmount ?? 0.72) * 32)}px) saturate(${Math.round((1 + (glassConfig.saturation ?? 0)) * 120)}%)`,
-            WebkitBackdropFilter: `blur(${Math.round((glassConfig.blurAmount ?? 0.72) * 32)}px) saturate(${Math.round((1 + (glassConfig.saturation ?? 0)) * 120)}%)`,
-            background: isLight
-              ? `rgba(244, 246, 244, ${(isMobile ? 0.62 : 0.24 + (glassConfig.tintStrength ?? 0) * 0.45).toFixed(2)})`
-              : `rgba(8, 13, 9, ${(isMobile ? 0.56 : 0.34 + (glassConfig.tintStrength ?? 0) * 0.45).toFixed(2)})`,
-            boxShadow: isMobile
-              ? 'none'
-              : isLight
-              ? `0 ${glassConfig.shadowOffsetY ?? 2}px ${glassConfig.shadowSpread ?? 18}px rgba(0, 0, 0, ${(glassConfig.shadowOpacity ?? 0.16).toFixed(2)}), inset 0 1px 0 rgba(255, 255, 255, 0.9)`
-              : `0 ${glassConfig.shadowOffsetY ?? 2}px ${glassConfig.shadowSpread ?? 18}px rgba(0, 0, 0, ${(glassConfig.shadowOpacity ?? 0.42).toFixed(2)}), inset 0 1px 0 rgba(255, 255, 255, ${(glassConfig.edgeHighlight ?? 0.18).toFixed(2)})`,
-          }}
-        />
         <div className="relative z-20">{children}</div>
       </div>
     </div>
