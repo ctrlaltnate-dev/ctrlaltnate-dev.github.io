@@ -54,6 +54,7 @@ function PortfolioShell() {
       touchMultiplier: 1.4,
     });
     lenisRef.current = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
 
     let raf = 0;
     const loop = (time: number) => {
@@ -64,6 +65,7 @@ function PortfolioShell() {
 
     return () => {
       cancelAnimationFrame(raf);
+      lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
       lenisRef.current = null;
     };

@@ -917,65 +917,43 @@ function ImpactBentoSection({
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const maxProgress = metrics.map(() => 0);
+    if (prefersReduced) {
+      setEntered(metrics.map(() => true));
+      return;
+    }
 
-    const update = () => {
-      const vh = Math.max(window.innerHeight, 1);
-      const enterRange = Math.min(240, vh * 0.34);
-
-      let newlyEntered = false;
-      let allDone = true;
-
-      for (let i = 0; i < metrics.length; i++) {
+    const ctx = gsap.context(() => {
+      tileRefs.current.forEach((el, i) => {
         const slot = slotRefs.current[i];
-        const el = tileRefs.current[i];
-        if (!slot || !el) continue;
+        if (!slot || !el) return;
+        const offsetPx = (i % 4) * 28;
 
-        if (maxProgress[i] >= 1) continue;
-
-        const rect = slot.getBoundingClientRect();
-        const isVisible = rect.top < vh * 0.94 && rect.bottom > 16;
-
-        if (isVisible && !hasPlayedRef.current[i]) {
-          hasPlayedRef.current[i] = true;
-          newlyEntered = true;
-        }
-
-        if (!prefersReduced) {
-          const stagger = (i % 4) * 32;
-          const enterRaw = (vh - (rect.top + stagger)) / Math.max(enterRange, 1);
-          const pEnter = Math.max(0, Math.min(1, enterRaw));
-          // One-way progress: smoothly tracks scroll IN and stays cleanly locked at 1
-          if (pEnter > maxProgress[i]) {
-            maxProgress[i] = pEnter;
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 36, scale: 0.92 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: slot,
+              start: `top+=${offsetPx} 98%`,
+              end: `top+=${offsetPx} 62%`,
+              scrub: true,
+              onEnter: () => {
+                if (!hasPlayedRef.current[i]) {
+                  hasPlayedRef.current[i] = true;
+                  setEntered([...hasPlayedRef.current]);
+                }
+              },
+            },
           }
-          const e = 1 - Math.pow(1 - maxProgress[i], 3);
-          el.style.opacity = e.toFixed(3);
-          el.style.transform = `translate3d(0, ${((1 - e) * 26).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * e).toFixed(3)})`;
-          if (maxProgress[i] < 1) allDone = false;
-        } else {
-          maxProgress[i] = 1;
-          el.style.opacity = '1';
-          el.style.transform = 'none';
-        }
-      }
+        );
+      });
+    }, sectionRef);
 
-      if (newlyEntered) {
-        setEntered([...hasPlayedRef.current]);
-      }
-      if (allDone) {
-        window.removeEventListener('scroll', update);
-        window.removeEventListener('resize', update);
-      }
-    };
-
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
+    return () => ctx.revert();
   }, [metrics.length]);
 
   const tileConfigs = [
