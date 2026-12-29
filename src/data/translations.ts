@@ -31,7 +31,7 @@ export const translations = {
       profileLabel: 'IDENTITY & TELEMETRY',
       metricsLabel: 'IMPACT SNAPSHOT',
       metrics: [
-        { value: '5+', label: 'Innovation Awards', sub: 'National & International' },
+        { value: '6+', label: 'Innovation Awards', sub: 'National & International' },
         { value: '10+', label: 'IoT & Web Projects', sub: 'Hardware to Cloud' },
         { value: '5,000+', label: 'Tour & Tech Hours', sub: 'EGAT · Museums · Events' },
         { value: '3', label: 'Languages Spoken', sub: 'Thai · English · German' },
@@ -192,7 +192,7 @@ export const translations = {
       profileLabel: 'IDENTITÄT & TELEMETRIE',
       metricsLabel: 'KENNZAHLEN',
       metrics: [
-        { value: '5+', label: 'Innovationspreise', sub: 'National & International' },
+        { value: '6+', label: 'Innovationspreise', sub: 'National & International' },
         { value: '10+', label: 'IoT- & Webprojekte', sub: 'Hardware bis Cloud' },
         { value: '5.000+', label: 'Tour- & Tech-Stunden', sub: 'EGAT · Museen · Events' },
         { value: '3', label: 'Sprachen Aktiv', sub: 'Thai · Englisch · Deutsch' },

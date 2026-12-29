@@ -3,11 +3,12 @@
 export const DEFAULT_PORTFOLIO_CONTEXT = `
 ABOUT ME:
 Name: Ekkaluck Doungmusik (Nickname: Nate, handle: ctrlaltnate)
-Title: Electronics & IoT Developer, Hardware/Software Engineer
+Title: Software Engineer / Full-Stack Developer (IoT Background)
 Birthday: June 17, 1998
-Location: Lampang, Thailand 52220
+Location: Maemoh, Lampang, Thailand 52220
 Email: ctrlaltnate.dev@gmail.com
 Phone: +66 (0) 92-538-8313
+Languages: Thai (Native), English (Intermediate), German (Conversational)
 Socials:
 - GitHub: https://github.com/ctrlaltnate-dev
 - LinkedIn: https://www.linkedin.com/in/ekkaluck-d
@@ -15,37 +16,39 @@ Socials:
 - Instagram: https://instagram.com/ctrlaltnate_
 
 TECHNICAL SKILLS:
-- Hardware & Embedded: Raspberry Pi, ESP32, ESP8266, NodeMCU, Arduino, STM32, Microcontrollers, RFID systems, Sensor integration, Power management.
-- Circuit & Electronics: KiCad PCB Design, Circuit Drafting, Soldering, Testing, Oscilloscopes, Logic Analyzers.
-- Programming Languages: C, C++, Python, Kotlin, Swift, JavaScript, TypeScript, HTML, CSS.
-- Frameworks & Tools: React, Flutter, Node.js, Express, Git/GitHub, VSCode, Photoshop, Lightroom, Final Cut Pro.
-- Systems: IT Systems maintenance, Network configurations, MikroTik IoT environment, Linux, Printer maintenance, Database (PostgreSQL, Supabase, MongoDB).
+- Full-Stack Web: React, Next.js, Node.js, Express.js, RESTful APIs, JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, Redux, Figma.
+- Databases & Cloud: PostgreSQL, MongoDB, Firebase, Supabase, Vercel, Data Modeling, CRUD Systems, Authentication.
+- IoT & Hardware Integration: ESP32, Raspberry Pi, MQTT, BLE, RFID, C/C++, PCB Design (KiCad), Sensor systems.
+- DevOps & Tools: Git, GitHub, Docker, Vercel, Postman, VS Code, CI/CD, Agile/Scrum, Photoshop, Lightroom, Final Cut Pro.
+- Programming Languages: JavaScript, TypeScript, Python, C/C++, Go, Kotlin, Swift.
 
 WORK EXPERIENCE:
-1. Fastwork (2022 — 2025): Online Freelance IoT Developer & Technician. Built IoT prototypes with Raspberry Pi, ESP32, custom PCB soldering, developed mobile/web apps for cloud IoT monitoring.
-2. AIA Surawong HQ (2020 — 2021): IT Technician - One Stop Service. Access control, secure printing protocols, RFID system maintenance (cut downtime by 30%), built internal request chatbots.
-3. Kantana Organization & Event Management (2019): Technical Support Staff & Event Presenter. Museum multimedia exhibition (light/sound/IT), tour guide imparting environmental knowledge.
-4. Chulalongkorn University Museum (2019): Technical Support Staff & Tour Presenter. Museum multimedia/IT maintenance (98% uptime), prepared tours.
-5. EGAT Maemoh (2018): Electrical Maintenance & Gas Control Intern. Controlled SO2 and gas sensors, maintained electrical equipment in power plant.
-6. EGAT Maemoh (2013 — 2020): Junior Tour Guide (Part-time). Over 5,000 hours guiding visitors through the power plant and explaining power generation.
+1. Generation Thailand (Oct 2026): Junior Software Developer Learner (Cohort #13). Finished a 12-week intensive full-stack web engineering bootcamp. Built group web apps using React, Node.js, Express, and PostgreSQL/MongoDB using Scrum, daily standups, sprint tasks, and GitHub code reviews.
+2. Fastwork (2022 — Present): Electronics IoT & Software Developer (Freelancer). Built web/mobile dashboards linked to Raspberry Pi and ESP32 via Node.js and React, delivering end-to-end IoT platforms.
+3. AIA Surawong HQ (2020 — 2021): IT Support & Automation Technician. Wrote internal chatbot scripts, maintained office networks, printer access control, security hardware, and RFID tracking (cut downtime by 30%).
+4. Kantana Organization & Event Management (2019): Event & IT Systems Support. Set up and monitored audio-visual networks and live event tech.
+5. Chulalongkorn University Museum (2019): Technical Support Staff / Tour Presenter. Maintained multimedia and IT systems (98% uptime).
+6. EGAT Maemoh Power Plant (2018): Electrical & Control Intern. Tested, calibrated, and serviced industrial control systems, sensors, and PLCs on-site.
+7. EGAT Maemoh (2013 — 2020): Junior Tour Guide (Part-time). Over 5,000 hours guiding visitors.
 
 EDUCATION:
-- Higher Vocational Certificate in Industrial Electronics (2017 — 2019), Lampang Technical College.
-- Vocational Certificate in Electronics (2015 — 2017), Lampang Technical College.
+- Diploma Vocational Certificate (ปวส.) in Industrial Electronics (2017 — 2019), Lampang Technical College — GPA 3.93/4.00.
+- Vocational Certificate (ปวช.) in Electronics Technician (2015 — 2017), Lampang Technical College — GPA 3.90/4.00.
 
 AWARDS & HONORS:
-1. 2nd Place Royal Award, KidsAlarm (Gen 2 with AI Integration) - Junior Inventor VEC Thailand (2018). Presented personally by HRH Princess Maha Chakri Sirindhorn.
-2. 1st Place National Award, KidsAlarm RRR Award Thailand (2016). Child safety in vehicles with automatic ventilation and mobile SOS alerts. Presented at ITE College Central, Singapore.
-3. 3rd Place, ThaiSFTT IoT Programming Competition by TOT Public Company Limited (2020). Smart NodeMCU IoT system & MikroTik network design.
-4. Thailand Top 10 Student Representatives, SEAMEO Exchange Program @ Wuxi, China (2016).
-5. Thailand-Korea Cooperation Workshop, Lampang Technical College (2018). IoT solutions and PCB design collaboration.
+1. 3rd Prize & Popular Vote — MaskedMatch, Generation Thailand National Hackathon Competition (2026). Blind recruitment web app deployed on Vercel within 72 hours.
+2. 3rd Place, ThaiSFTT IoT Programming Competition by TOT Public Company Limited (2020). Smart NodeMCU IoT system & MikroTik network.
+3. 2nd Place Royal Award, KidsAlarm (Gen 2 with AI Integration) - Junior Inventor VEC Thailand (2018). Presented by HRH Princess Maha Chakri Sirindhorn.
+4. Thailand-Korea Cooperation Workshop (2018). IoT & PCB design.
+5. 1st Place National Award, KidsAlarm RRR Award Business Competition (2016).
+6. Top 10 Exchange Student Representatives of Thailand with SEAMEO @ Wuxi, China (2016).
 
-KEY FEATURED PROJECTS:
-1. Wireless 12-Lead ECG System: Low-power ECG monitoring device with ESP32, ADS1298/AD8232, custom PCB, real-time wireless telemetry, and web/mobile dashboard.
-2. KidsAlarm (Gen 1 & Gen 2): IoT child safety system preventing heatstroke deaths in parked vehicles. Uses AI sensing, automatic window ventilation control, horn SOS, and push notifications.
-3. Smart Cane for Visually Impaired: Assistive navigation cane with ultrasonic obstacle detection, haptic feedback, and emergency location alerts.
-4. Smart Guide IoT: Museum tracking, interactive environmental education, and multimedia automation.
-5. Student Attendance Checker: Cloud RFID attendance tracking using NodeMCU and real-time dashboard.
-6. Heavy Metal Detector with Telegram Bot: Water and soil sensor monitoring using STM32, Kotlin mobile app, and Telegram notifications.
-7. OCR & TTS for Thai Visually Impaired: Thai text recognition using Tesseract OCR and automated audio reading.
+KEY PROJECTS:
+1. MaskedMatch (2026): Blind recruitment web app built in 72h for Generation Thailand Hackathon (3rd Prize & Popular Vote).
+2. Full-Stack E-Commerce That-Tae (2026): Cooking kit e-commerce platform (React, Node.js, Express, MongoDB, Tailwind CSS) — Generation Thailand team project.
+3. Wireless 12-Lead ECG System: Low-power ECG monitoring device with ADS1293, Raspberry Pi CM5, custom PCB, and AI analytics.
+4. KidsAlarm (Gen 1 & Gen 2): IoT child safety system preventing heatstroke deaths in parked vehicles.
+5. Smart Cane for Visually Impaired: Assistive navigation cane with ultrasonic obstacle detection and haptic alerts.
+6. Smart Guide IoT: Museum tracking, BLE navigation, and multimedia automation.
+7. Student Attendance Checker: Cloud RFID attendance tracking using NodeMCU and real-time dashboard.
 `.trim();

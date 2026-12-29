@@ -18,14 +18,24 @@ export const dataDe: PortfolioDataBundle = {
   },
   experience: [
     {
+      company: 'Generation Thailand',
+      role: 'Junior Software Developer Learner (Cohort #13)',
+      period: 'Okt. 2026',
+      logo: '/assets/images/logo-generation.svg',
+      details: [
+        'Abschluss eines intensiven 12-wöchigen Full-Stack-Web-Entwicklungs-Bootcamps (Cohort #13).',
+        'Entwicklung von Full-Stack-Webanwendungen mit React, Node.js, Express und MongoDB/PostgreSQL in cross-funktionalen Teams.',
+        'Anwendung von Agile/Scrum-Methoden durch tägliche Standups, Sprint-Planungen und Code-Reviews auf GitHub.',
+      ],
+    },
+    {
       company: 'Fastwork',
-      role: 'Online-Techniker (Freelancer) / IoT-Entwickler',
-      period: '2022 — 2025',
+      role: 'Elektronik-, IoT- & Software-Entwickler (Freiberufler)',
+      period: '2022 — Heute',
       logo: '/assets/images/logo-fastwork.png',
       details: [
-        'Erstellung von IoT-Prototypen mit Raspberry Pi, ESP32 und Mikrocontrollern.',
-        'Löten von Leiterplatten zur Beschleunigung von Produkttests.',
-        'Programmierung von Mobil- und Webanwendungen zur Überwachung von IoT-Systemen über die Cloud.',
+        'Entwicklung von Full-Stack-Web/Mobile-Überwachungsanwendungen und maßgeschneiderter IoT-Firmware mit Raspberry Pi, ESP32 und React.',
+        'Konzeption von Hardware-Software-Integrationslösungen für maßgeschneiderte End-to-End-IoT-Plattformen und Kunden-Dashboards.',
       ],
     },
     {
@@ -83,19 +93,28 @@ export const dataDe: PortfolioDataBundle = {
   ],
   education: [
     {
-      degree: 'Diplom in Industrieelektronik',
+      degree: 'Höheres Fachdiplom in Industrieelektronik — GPA 3.93/4.00',
       school: 'Lampang Technical College',
       year: '2017 — 2019',
       logo: '/assets/images/logo-lampang-tech.png',
     },
     {
-      degree: 'Berufsfachzertifikat in Elektronik',
+      degree: 'Berufsabschluss in Elektroniktechnik — GPA 3.90/4.00',
       school: 'Lampang Technical College',
       year: '2015 — 2017',
       logo: '/assets/images/logo-lampang-tech.png',
     },
   ],
   awards: [
+    {
+      title: '3. Preis & Publikumspreis — MaskedMatch, Generation Thailand National Hackathon Competition',
+      year: '2026',
+      image: '/assets/images/logo-generation.svg',
+      details: [
+        'Architektur und Bereitstellung einer Blind-Recruiting-Webanwendung auf Vercel innerhalb von 72 Stunden.',
+        'Entwicklung des Kern-Recruiter-Portals und dynamischer Dashboard-Abläufe gegen Voreingenommenheit im Recruiting.',
+      ],
+    },
     {
       title: '3. Platz, ThaiSFTT IoT Programmierwettbewerb, ToT Public Company Limited',
       year: '2020',
@@ -450,13 +469,26 @@ export const dataDe: PortfolioDataBundle = {
     {
       category: 'Programmierung',
       items: [
+        { name: 'JavaScript', icon: '/assets/images/logo-tech-javascript.svg' },
+        { name: 'TypeScript', icon: '/assets/images/logo-tech-typescript.svg' },
         { name: 'Python', icon: '/assets/images/icon-python.png' },
         { name: 'C++', icon: '/assets/images/icon-c.png' },
-        { name: 'HTML', icon: '/assets/images/icon-html.png' },
-        { name: 'CSS', icon: '/assets/images/icon-css.png' },
-        { name: 'React', icon: '/assets/images/logo-tech-react.svg' },
-        { name: 'Swift', icon: '/assets/images/icon-swift.png' },
+        { name: 'Go', icon: '/assets/images/logo-tech-go.svg' },
         { name: 'Kotlin', icon: '/assets/images/icon-kotlin.png' },
+        { name: 'Swift', icon: '/assets/images/icon-swift.png' },
+      ],
+    },
+    {
+      category: 'Full-Stack Web',
+      items: [
+        { name: 'React', icon: '/assets/images/logo-tech-react.svg' },
+        { name: 'Next.js', icon: '/assets/images/logo-tech-nextjs.svg' },
+        { name: 'Node.js', icon: '/assets/images/logo-tech-nodejs.svg' },
+        { name: 'Express.js', icon: '/assets/images/logo-tech-express.svg' },
+        { name: 'Tailwind CSS', icon: '/assets/images/logo-tech-tailwind.svg' },
+        { name: 'Redux', icon: '/assets/images/logo-tech-redux.svg' },
+        { name: 'HTML5', icon: '/assets/images/icon-html.png' },
+        { name: 'CSS3', icon: '/assets/images/icon-css.png' },
       ],
     },
     {
@@ -464,6 +496,7 @@ export const dataDe: PortfolioDataBundle = {
       items: [
         { name: 'Raspberry Pi', icon: '/assets/images/icon-raspberry-pi.png' },
         { name: 'ESP32', icon: '/assets/images/icon-nodemcu.png' },
+        { name: 'MQTT', icon: '/assets/images/logo-tech-mqtt.svg' },
         { name: 'IoT Device', icon: '/assets/images/icon-microcontroller.png' },
         { name: 'PCB Design', icon: '/assets/images/icon-pcb.png' },
       ],
@@ -471,8 +504,9 @@ export const dataDe: PortfolioDataBundle = {
     {
       category: 'Datenbanken & Cloud',
       items: [
-        { name: 'MongoDB', icon: '/assets/images/logo-tech-mongodb.svg' },
         { name: 'PostgreSQL', icon: '/assets/images/logo-tech-postgresql.svg' },
+        { name: 'MongoDB', icon: '/assets/images/logo-tech-mongodb.svg' },
+        { name: 'Firebase', icon: '/assets/images/logo-tech-firebase.svg' },
         { name: 'Supabase', icon: '/assets/images/logo-tech-supabase.svg' },
         { name: 'Vercel', icon: '/assets/images/logo-tech-vercel.svg' },
       ],
@@ -486,14 +520,19 @@ export const dataDe: PortfolioDataBundle = {
       ],
     },
     {
-      category: 'Software-Tools',
+      category: 'DevOps & Werkzeuge',
       items: [
+        { name: 'Git', icon: '/assets/images/logo-tech-git.svg' },
+        { name: 'GitHub', icon: '/assets/images/logo-tech-github.svg' },
+        { name: 'Docker', icon: '/assets/images/logo-tech-docker.svg' },
+        { name: 'Postman', icon: '/assets/images/logo-tech-postman.svg' },
+        { name: 'Figma', icon: '/assets/images/logo-tech-figma.svg' },
         { name: 'VS Code', icon: '/assets/images/icon-vscode.png' },
-        { name: 'MS Office', icon: '/assets/images/icon-office.png' },
         { name: 'KiCad', icon: '/assets/images/icon-kicad.png' },
         { name: 'Photoshop', icon: '/assets/images/icon-photoshop.png' },
         { name: 'Lightroom', icon: '/assets/images/icon-lightroom.png' },
         { name: 'Final Cut Pro', icon: '/assets/images/icon-finalcut.png' },
+        { name: 'MS Office', icon: '/assets/images/icon-office.png' },
       ],
     },
   ],
