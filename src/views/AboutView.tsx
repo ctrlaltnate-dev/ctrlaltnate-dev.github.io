@@ -910,25 +910,33 @@ function ImpactBentoSection({
   isLight: boolean;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const slotRefs = useRef<Array<HTMLDivElement | null>>([]);
   const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
   const hasPlayedRef = useRef<boolean[]>(metrics.map(() => false));
   const [entered, setEntered] = useState<boolean[]>(() => metrics.map(() => false));
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const smoothVals = metrics.map(() => 1);
+    const targetVals = metrics.map(() => 1);
     let raf = 0;
 
-    const evaluate = () => {
+    const tick = () => {
       raf = 0;
       const vh = Math.max(window.innerHeight, 1);
-      const enterRange = Math.min(200, vh * 0.28);
-      const exitRange = Math.min(130, vh * 0.18);
+      const enterRange = Math.min(220, vh * 0.3);
+      const exitRange = Math.min(140, vh * 0.2);
 
       let newlyEntered = false;
+      let needsMore = false;
+
       for (let i = 0; i < metrics.length; i++) {
+        // Measure the UNTRANSFORMED grid slot wrapper — eliminates transform feedback jitter!
+        const slot = slotRefs.current[i];
         const el = tileRefs.current[i];
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
+        if (!slot || !el) continue;
+
+        const rect = slot.getBoundingClientRect();
         const isVisible = rect.top < vh * 0.94 && rect.bottom > 16;
 
         if (isVisible && !hasPlayedRef.current[i]) {
@@ -937,13 +945,24 @@ function ImpactBentoSection({
         }
 
         if (!prefersReduced) {
-          const stagger = (i % 4) * 28;
+          const stagger = (i % 4) * 26;
           const enterRaw = (vh - (rect.top + stagger)) / Math.max(enterRange, 1);
           const exitRaw = (rect.bottom - 12) / Math.max(exitRange, 1);
           const pEnter = Math.max(0, Math.min(1, enterRaw));
           const pExit = Math.max(0, Math.min(1, exitRaw));
           const p = Math.min(pEnter, pExit);
-          const e = 1 - Math.pow(1 - p, 3);
+          targetVals[i] = p;
+
+          const diff = targetVals[i] - smoothVals[i];
+          if (Math.abs(diff) > 0.002) {
+            smoothVals[i] += diff * 0.24;
+            needsMore = true;
+          } else {
+            smoothVals[i] = targetVals[i];
+          }
+
+          const s = smoothVals[i];
+          const e = 1 - Math.pow(1 - s, 3);
           const dir = pExit < pEnter ? -1 : 1;
 
           el.style.opacity = e.toFixed(3);
@@ -954,14 +973,22 @@ function ImpactBentoSection({
       if (newlyEntered) {
         setEntered([...hasPlayedRef.current]);
       }
+      if (needsMore) {
+        raf = window.requestAnimationFrame(tick);
+      }
     };
 
     const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(evaluate);
+      if (!raf) raf = window.requestAnimationFrame(tick);
     };
 
-    evaluate();
-    const t1 = window.setTimeout(evaluate, 180);
+    // Snap immediately on first paint so visible tiles don't flash
+    tick();
+    for (let i = 0; i < metrics.length; i++) {
+      smoothVals[i] = targetVals[i];
+    }
+    tick();
+    const t1 = window.setTimeout(onScroll, 180);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
@@ -1095,54 +1122,69 @@ function ImpactBentoSection({
             <div
               key={metric.label}
               ref={(el) => {
-                tileRefs.current[idx] = el;
+                slotRefs.current[idx] = el;
               }}
-              className={`group relative overflow-hidden rounded-[24px] sm:rounded-[30px] border cursor-default ${cfg.span}`}
-              style={{
-                backgroundColor: cfg.style.bg,
-                borderColor: cfg.style.border,
-                color: cfg.style.text,
-                willChange: 'opacity, transform',
-              }}
+              className={
+                idx === 0
+                  ? 'col-span-2 lg:col-span-5 lg:row-span-2 flex'
+                  : idx === 1
+                  ? 'col-span-2 lg:col-span-7 flex'
+                  : idx === 2
+                  ? 'col-span-1 lg:col-span-4 flex'
+                  : 'col-span-1 lg:col-span-3 flex'
+              }
             >
-              {/* Single oversized tilted watermark SVG (no duplicate corner badge!) */}
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${cfg.wmCls} ${cfg.tilt} group-hover:scale-110 group-hover:rotate-0`}
-                style={{ color: cfg.style.text, opacity: cfg.style.wmOp }}
-              >
-                {cfg.icon('w-full h-full')}
-              </span>
-
-              {/* Hero Odometer number */}
               <div
-                className={`relative z-10 font-display italic font-black tracking-tight leading-[0.84] pr-2 ${cfg.numCls}`}
-                style={{ color: cfg.style.text }}
+                ref={(el) => {
+                  tileRefs.current[idx] = el;
+                }}
+                className={`group relative w-full overflow-hidden rounded-[24px] sm:rounded-[30px] border cursor-default ${cfg.span}`}
+                style={{
+                  backgroundColor: cfg.style.bg,
+                  borderColor: cfg.style.border,
+                  color: cfg.style.text,
+                  willChange: 'opacity, transform',
+                }}
               >
-                <OdometerNumber
-                  key={`${metric.value}-${entered[idx] ? 'in' : 'out'}`}
-                  value={metric.value}
-                  replayOnHover
-                />
-              </div>
-
-              {/* Mixed bold + light editorial typography */}
-              <div className={`relative z-10 flex flex-col gap-0.5 ${idx === 1 ? 'sm:items-end sm:text-right sm:pb-1.5 sm:pr-6' : ''}`}>
-                <div className="leading-[0.98] tracking-tight flex flex-wrap items-baseline gap-x-1.5">
-                  <span className={`font-display italic font-black uppercase ${cfg.firstCls}`}>
-                    {firstWord}
-                  </span>
-                  {restWords && (
-                    <span className={`font-display italic font-normal uppercase opacity-80 ${cfg.restCls}`}>
-                      {restWords}
-                    </span>
-                  )}
-                </div>
-                <div
-                  className={`font-mono-tech uppercase tracking-[0.09em] ${cfg.subCls}`}
-                  style={{ color: cfg.style.muted }}
+                {/* Single oversized tilted watermark SVG (no duplicate corner badge!) */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${cfg.wmCls} ${cfg.tilt} group-hover:scale-110 group-hover:rotate-0`}
+                  style={{ color: cfg.style.text, opacity: cfg.style.wmOp }}
                 >
-                  {metric.sub}
+                  {cfg.icon('w-full h-full')}
+                </span>
+
+                {/* Hero Odometer number */}
+                <div
+                  className={`relative z-10 font-display italic font-black tracking-tight leading-[0.84] pr-2 ${cfg.numCls}`}
+                  style={{ color: cfg.style.text }}
+                >
+                  <OdometerNumber
+                    key={`${metric.value}-${entered[idx] ? 'in' : 'out'}`}
+                    value={metric.value}
+                    replayOnHover
+                  />
+                </div>
+
+                {/* Mixed bold + light editorial typography */}
+                <div className={`relative z-10 flex flex-col gap-0.5 ${idx === 1 ? 'sm:items-end sm:text-right sm:pb-1.5 sm:pr-6' : ''}`}>
+                  <div className="leading-[0.98] tracking-tight flex flex-wrap items-baseline gap-x-1.5">
+                    <span className={`font-display italic font-black uppercase ${cfg.firstCls}`}>
+                      {firstWord}
+                    </span>
+                    {restWords && (
+                      <span className={`font-display italic font-normal uppercase opacity-80 ${cfg.restCls}`}>
+                        {restWords}
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    className={`font-mono-tech uppercase tracking-[0.09em] ${cfg.subCls}`}
+                    style={{ color: cfg.style.muted }}
+                  >
+                    {metric.sub}
+                  </div>
                 </div>
               </div>
             </div>
