@@ -272,7 +272,6 @@ export const dataEn: PortfolioDataBundle = {
       category: 'IoT & AI Embedded System',
       image: '/assets/images/project/ecg/cardia-logo.svg',
       extraImages: [
-        '/assets/images/project/ecg/applogo.jpg',
         '/assets/images/project/ecg/app0.jpg',
         '/assets/images/project/ecg/app1.jpg',
         '/assets/images/project/ecg/app2.jpg',
