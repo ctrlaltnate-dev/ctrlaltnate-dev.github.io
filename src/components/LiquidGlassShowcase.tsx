@@ -328,6 +328,8 @@ export function LiquidGlassShowcase({
           engine: 'auto',
           snapshot: '.hero-gl-snapshot',
           target: '.hero-liquid-gl',
+          content: false,
+          zIndex: 1,
           resolution: 1.5,
           refraction: 0.025,
           aberration: 0.015,
@@ -336,7 +338,7 @@ export function LiquidGlassShowcase({
           frost: 14,
           shadow: true,
           specular: false,
-          reveal: 'fade',
+          reveal: 'none',
           tint: isLight ? 'rgba(244, 246, 244, 0.28)' : 'rgba(8, 13, 9, 0.42)',
           on: {
             init(inst) {
@@ -399,31 +401,37 @@ export function LiquidGlassShowcase({
         />
       </div>
 
-      {/* Direct child 2: Full-bleed frosted glass on mobile, liquidGL WebGPU/WebGL lens on desktop */}
+      {/* Direct child 2: Frame wraps EMPTY liquidGL glass lens (z-1) + crisp interactive DOM content (z-20) */}
       <div
         ref={glassRef}
-        className={`hero-liquid-gl relative z-10 w-full max-w-[1280px] ${
-          noWebgl || isMobile ? 'webgl-glass-panel-fallback' : ''
-        } ${glassClassName}`}
-        style={{
-          borderRadius: `${effectiveRadius}px`,
-          border: isMobile
-            ? 'none'
-            : isLight
-            ? '1px solid rgba(255, 255, 255, 0.85)'
-            : '1px solid rgba(255, 255, 255, 0.16)',
-          ...(isMobile
-            ? {
-                backdropFilter: 'blur(32px) saturate(112%)',
-                WebkitBackdropFilter: 'blur(32px) saturate(112%)',
-                background: isLight
-                  ? 'rgba(244, 246, 244, 0.62)'
-                  : 'rgba(6, 10, 7, 0.56)',
-              }
-            : {}),
-        }}
+        className={`relative z-10 w-full max-w-[1280px] ${glassClassName}`}
+        style={{ borderRadius: `${effectiveRadius}px` }}
       >
-        <div className="relative z-10">{children}</div>
+        {/* Dedicated empty glass lens layer — liquidGL never hides or disables clicks on children! */}
+        <div
+          aria-hidden="true"
+          className={`hero-liquid-gl absolute inset-0 z-[1] pointer-events-none ${
+            noWebgl || isMobile ? 'webgl-glass-panel-fallback' : ''
+          }`}
+          style={{
+            borderRadius: `${effectiveRadius}px`,
+            border: isMobile
+              ? 'none'
+              : isLight
+              ? '1px solid rgba(255, 255, 255, 0.85)'
+              : '1px solid rgba(255, 255, 255, 0.16)',
+            ...(isMobile
+              ? {
+                  backdropFilter: 'blur(32px) saturate(112%)',
+                  WebkitBackdropFilter: 'blur(32px) saturate(112%)',
+                  background: isLight
+                    ? 'rgba(244, 246, 244, 0.62)'
+                    : 'rgba(6, 10, 7, 0.56)',
+                }
+              : {}),
+          }}
+        />
+        <div className="relative z-20">{children}</div>
       </div>
     </div>
   );

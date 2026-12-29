@@ -414,6 +414,8 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
             engine: 'auto',
             snapshot: '.skills-gl-snapshot',
             target: '.skills-liquid-gl',
+            content: false,
+            zIndex: 1,
             resolution: 1.25,
             refraction: 0.015,
             aberration: 0.008,
@@ -500,11 +502,11 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                 if (el) cardRefs.current.set(i, el);
                 else cardRefs.current.delete(i);
               }}
-              className={`skills-liquid-gl absolute z-10 cursor-default flex ${
+              className={`absolute z-10 cursor-default flex ${
                 entry.isSquare
                   ? 'flex-col items-center justify-center gap-1.5 px-2.5 py-2 text-center'
                   : 'flex-row items-center gap-3.5 px-4'
-              } ${!webglActive && (isMobile || glassReady) ? 'lg-skill-card' : ''}`}
+              }`}
               style={{
                 position: 'absolute',
                 width: `${entry.w}px`,
@@ -513,8 +515,16 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                 willChange: 'transform',
               }}
             >
+              {/* Empty glass lens layer — keeps icon & text sharp and always visible at z-20! */}
               <div
-                className={`${
+                aria-hidden="true"
+                className={`skills-liquid-gl absolute inset-0 z-[1] pointer-events-none ${
+                  !webglActive && (isMobile || glassReady) ? 'lg-skill-card' : ''
+                }`}
+                style={{ borderRadius: entry.isSquare ? '22px' : '24px' }}
+              />
+              <div
+                className={`relative z-20 ${
                   entry.isSquare ? 'w-11 h-11 rounded-xl p-2' : 'w-14 h-14 rounded-2xl p-2.5'
                 } flex items-center justify-center shrink-0 border`}
                 style={{
@@ -533,7 +543,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className={entry.isSquare ? 'w-full min-w-0' : 'min-w-0'}>
+              <div className={`relative z-20 ${entry.isSquare ? 'w-full min-w-0' : 'min-w-0'}`}>
                 <div
                   className={`font-display font-bold leading-none truncate ${
                     entry.isSquare ? 'text-[15.5px]' : 'text-[22px] md:text-[23px]'
