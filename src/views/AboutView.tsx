@@ -917,19 +917,21 @@ function ImpactBentoSection({
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const maxProgress = metrics.map(() => 0);
 
     const update = () => {
       const vh = Math.max(window.innerHeight, 1);
-      const enterRange = Math.min(260, vh * 0.36);
-      const exitRange = Math.min(180, vh * 0.24);
+      const enterRange = Math.min(240, vh * 0.34);
 
       let newlyEntered = false;
+      let allDone = true;
 
       for (let i = 0; i < metrics.length; i++) {
-        // Measure UNTRANSFORMED grid slot wrapper directly (zero feedback jitter, zero double-lerp lag!)
         const slot = slotRefs.current[i];
         const el = tileRefs.current[i];
         if (!slot || !el) continue;
+
+        if (maxProgress[i] >= 1) continue;
 
         const rect = slot.getBoundingClientRect();
         const isVisible = rect.top < vh * 0.94 && rect.bottom > 16;
@@ -940,22 +942,30 @@ function ImpactBentoSection({
         }
 
         if (!prefersReduced) {
-          const stagger = (i % 4) * 30;
+          const stagger = (i % 4) * 32;
           const enterRaw = (vh - (rect.top + stagger)) / Math.max(enterRange, 1);
-          const exitRaw = (rect.bottom - 12) / Math.max(exitRange, 1);
           const pEnter = Math.max(0, Math.min(1, enterRaw));
-          const pExit = Math.max(0, Math.min(1, exitRaw));
-          const p = Math.min(pEnter, pExit);
-          const e = 1 - Math.pow(1 - p, 3);
-          const dir = pExit < pEnter ? -1 : 1;
-
+          // One-way progress: smoothly tracks scroll IN and stays cleanly locked at 1
+          if (pEnter > maxProgress[i]) {
+            maxProgress[i] = pEnter;
+          }
+          const e = 1 - Math.pow(1 - maxProgress[i], 3);
           el.style.opacity = e.toFixed(3);
-          el.style.transform = `translate3d(0, ${((1 - e) * dir * 28).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * e).toFixed(3)})`;
+          el.style.transform = `translate3d(0, ${((1 - e) * 26).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * e).toFixed(3)})`;
+          if (maxProgress[i] < 1) allDone = false;
+        } else {
+          maxProgress[i] = 1;
+          el.style.opacity = '1';
+          el.style.transform = 'none';
         }
       }
 
       if (newlyEntered) {
         setEntered([...hasPlayedRef.current]);
+      }
+      if (allDone) {
+        window.removeEventListener('scroll', update);
+        window.removeEventListener('resize', update);
       }
     };
 
