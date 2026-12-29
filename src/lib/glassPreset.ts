@@ -22,18 +22,18 @@ export interface GlassConfig {
 
 export const GLASS_DEFAULTS: GlassConfig = {
   refraction: 0.9,
-  blurAmount: 0.72,
+  blurAmount: 0.12,
   chromAberration: 0.08,
-  specular: 0.0,
-  edgeHighlight: 0.18,
-  fresnel: 1.0,
-  distortion: 0.0,
-  opacity: 1.0,
-  saturation: -0.05,
-  tintStrength: 0.0,
-  brightness: -0.22,
-  shadowOpacity: 0.42,
-  shadowSpread: 18,
+  specular: 0.22,
+  edgeHighlight: 0.02,
+  fresnel: 1,
+  distortion: 0.24,
+  opacity: 1,
+  saturation: -0.01,
+  tintStrength: 0,
+  brightness: -0.01,
+  shadowOpacity: 0.1,
+  shadowSpread: 32,
   shadowOffsetY: 2,
   cornerRadius: 28,
   zRadius: 28,
@@ -41,24 +41,22 @@ export const GLASS_DEFAULTS: GlassConfig = {
 };
 
 /**
- * Exact "Smoked Frost" preset tuned by the user:
- * - Refraction 0.90, Blur 0.72, Chromatic Aberration 0.08, Specular 0.00
- * - Smoked Frost surface: edgeHighlight 0.18, fresnel 1.0, brightness -0.22
+ * Exact user-locked CSS Frosted Glass preset (Dec 29, 2026)
  */
 export const SMOKED_FROST_DEFAULTS: Partial<GlassConfig> = {
   refraction: 0.9,
-  blurAmount: 0.72,
+  blurAmount: 0.12,
   chromAberration: 0.08,
-  specular: 0.0,
-  edgeHighlight: 0.18,
-  fresnel: 1.0,
-  distortion: 0.0,
-  opacity: 1.0,
-  saturation: -0.05,
-  tintStrength: 0.0,
-  brightness: -0.22,
-  shadowOpacity: 0.42,
-  shadowSpread: 18,
+  specular: 0.22,
+  edgeHighlight: 0.02,
+  fresnel: 1,
+  distortion: 0.24,
+  opacity: 1,
+  saturation: -0.01,
+  tintStrength: 0,
+  brightness: -0.01,
+  shadowOpacity: 0.1,
+  shadowSpread: 32,
   shadowOffsetY: 2,
 };
 
