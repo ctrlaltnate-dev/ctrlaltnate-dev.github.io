@@ -45,7 +45,7 @@ AWARDS & HONORS:
 
 KEY PROJECTS:
 1. MaskedMatch (2026): Blind recruitment web app built in 72h for Generation Thailand Hackathon (3rd Prize & Popular Vote).
-2. Full-Stack E-Commerce That-Tae (2026): Cooking kit e-commerce platform (React, Node.js, Express, MongoDB, Tailwind CSS) — Generation Thailand team project.
+2. Full-Stack E-Commerce That-Tae (2026): Thai elemental cooking kit e-commerce platform (React, Node.js, Express, MongoDB, Tailwind CSS) — Generation Thailand team project. Live: https://thattae.vercel.app/
 3. Wireless 12-Lead ECG System: Low-power ECG monitoring device with ADS1293, Raspberry Pi CM5, custom PCB, and AI analytics.
 4. KidsAlarm (Gen 1 & Gen 2): IoT child safety system preventing heatstroke deaths in parked vehicles.
 5. Smart Cane for Visually Impaired: Assistive navigation cane with ultrasonic obstacle detection and haptic alerts.

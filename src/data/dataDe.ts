@@ -214,14 +214,18 @@ export const dataDe: PortfolioDataBundle = {
       id: 'that-tae',
       title: 'That-Tae — Full-Stack E-Commerce',
       category: 'Full-Stack-Webanwendung',
-      image: '/assets/images/project-that-tae.svg',
+      image: '/assets/images/project-that-tae.jpg',
+      extraImages: [
+        '/assets/images/project-that-tae-2.jpg',
+        '/assets/images/project-that-tae-3.jpg',
+      ],
       description:
-        'Responsive Kochset-E-Commerce-Plattform mit React, Node.js, Express, MongoDB und Tailwind CSS — Generation Thailand Cohort #13 Team-Projekt 2026.',
+        'Responsive Thai-Kochset-E-Commerce-Plattform mit React, Node.js, Express, MongoDB und Tailwind CSS — Generation Thailand Cohort #13 Team-Projekt 2026. Live: https://thattae.vercel.app/',
       richContent: [
         { type: 'h3', text: 'Zielsetzung' },
         {
           type: 'p',
-          text: 'Entwicklung einer vollständigen Full-Stack-E-Commerce-Plattform für Thai-Kochsets mit Authentifizierung, Produktkatalog, Warenkorbverwaltung und Checkout.',
+          text: 'Entwicklung einer vollständigen Full-Stack-E-Commerce-Plattform für Thai-Kochsets nach Elementenlehre mit Authentifizierung, Element-Quiz & Identity Pass, Produktkatalog, Warenkorbverwaltung und Checkout. Live-Demo: https://thattae.vercel.app/',
         },
         { type: 'h3', text: 'Wichtige Merkmale' },
         {
