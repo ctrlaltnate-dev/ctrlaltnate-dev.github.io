@@ -186,12 +186,15 @@ export const dataDe: PortfolioDataBundle = {
       category: 'Full-Stack-Webanwendung',
       image: '/assets/images/project-maskedmatch.jpg',
       extraImages: [
+        '/assets/images/project-maskedmatch-logo.svg',
         '/assets/images/project-maskedmatch-2.jpg',
         '/assets/images/project-maskedmatch-3.jpg',
         '/assets/images/project-maskedmatch-4.jpg',
         '/assets/images/project-maskedmatch-5.jpg',
         '/assets/images/project-maskedmatch-6.jpg',
         '/assets/images/project-maskedmatch-7.jpg',
+        '/assets/images/project-maskedmatch-8.jpg',
+        '/assets/images/project-maskedmatch-9.jpg',
       ],
       description:
         '3. Preis & Publikumspreis — Generation Thailand Hackathon 2026 (Team „แหกกระท้อน“ / Haek Kra-thon). Als Tech Lead in 72 Stunden entwickelt und auf Vercel veröffentlicht. Live-Demo: https://lnkd.in/gXdisc8U',
