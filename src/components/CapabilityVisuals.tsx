@@ -655,14 +655,16 @@ const TOOL_ICONS = [
 ];
 
 export function ToolsRadialGraph() {
-  const loop = [...TOOL_ICONS, ...TOOL_ICONS];
+  const rowTop = [...TOOL_ICONS, ...TOOL_ICONS];
+  const rotated = [...TOOL_ICONS.slice(3), ...TOOL_ICONS.slice(0, 3)];
+  const rowBottom = [...rotated, ...rotated];
   const toolsRef = useRef<HTMLDivElement>(null);
   const inView = useInViewport(toolsRef, '120px 0px', false);
 
   return (
     <div
       ref={toolsRef}
-      className="relative w-full flex items-center overflow-hidden group"
+      className="relative w-full flex flex-col justify-center gap-5 sm:gap-6 overflow-hidden group py-2"
       style={{ contain: 'layout paint style' }}
     >
       <div
@@ -675,19 +677,46 @@ export function ToolsRadialGraph() {
         className="pointer-events-none absolute inset-y-0 right-0 w-10 z-10"
         style={{ background: 'linear-gradient(to left, var(--bg-elevated, var(--bg)) 0%, transparent 100%)' }}
       />
+
+      {/* Row 1 — glides Left */}
       <div
-        className="flex items-center gap-9 sm:gap-12 w-max py-2 group-hover:[animation-play-state:paused]"
+        className="flex items-center gap-8 sm:gap-10 w-max group-hover:[animation-play-state:paused]"
         style={{
-          animation: 'tool-marquee 10s linear infinite',
+          animation: 'photo-marquee-left 14s linear infinite',
           animationPlayState: inView ? 'running' : 'paused',
           willChange: inView ? 'transform' : 'auto',
         }}
       >
-        {loop.map((tool, i) => (
+        {rowTop.map((tool, i) => (
           <div
-            key={`${tool.id}-${i}`}
+            key={`t-${tool.id}-${i}`}
             title={tool.alt}
-            className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110"
+            className="w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110"
+          >
+            <img
+              src={tool.src}
+              alt={tool.alt}
+              className="w-full h-full object-contain drop-shadow-md"
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Row 2 — glides Right (offset icon order for balanced variety) */}
+      <div
+        className="flex items-center gap-8 sm:gap-10 w-max group-hover:[animation-play-state:paused]"
+        style={{
+          animation: 'photo-marquee-right 16s linear infinite',
+          animationPlayState: inView ? 'running' : 'paused',
+          willChange: inView ? 'transform' : 'auto',
+        }}
+      >
+        {rowBottom.map((tool, i) => (
+          <div
+            key={`b-${tool.id}-${i}`}
+            title={tool.alt}
+            className="w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110"
           >
             <img
               src={tool.src}
