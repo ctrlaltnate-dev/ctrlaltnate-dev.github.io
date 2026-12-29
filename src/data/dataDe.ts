@@ -187,6 +187,7 @@ export const dataDe: PortfolioDataBundle = {
       image: '/assets/images/project-maskedmatch-logo.svg',
       extraImages: [
         '/assets/images/project-maskedmatch.jpg',
+        '/assets/images/project-maskedmatch.jpg',
         '/assets/images/project-maskedmatch-2.jpg',
         '/assets/images/project-maskedmatch-3.jpg',
         '/assets/images/project-maskedmatch-4.jpg',
@@ -542,7 +543,7 @@ export const dataDe: PortfolioDataBundle = {
     },
     {
       title: 'Programmierung',
-      description: 'Ich beherrsche Python, C, HTML/CSS und habe Erfahrung in der mobilen und Web-App-Entwicklung.',
+      description: 'Full-Stack- & Embedded-Entwicklung mit JavaScript, TypeScript, Go, Python, C/C++, HTML/CSS sowie Mobile-Apps.',
       icon: 'programming',
     },
     {

@@ -227,6 +227,46 @@ function LanguageLineSvg({ id, svgRef }: { id: string; svgRef: React.RefObject<S
     );
   }
 
+  if (id === 'ts') {
+    return (
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+        <rect {...common} x="16" y="16" width="88" height="88" rx="14" />
+        <path {...common} d="M36 52 H66 M51 52 V88" />
+        <path {...common} d="M90 56 C86 51 74 51 72 60 C70 68 88 68 88 78 C88 86 76 88 70 82" />
+      </svg>
+    );
+  }
+
+  if (id === 'nodejs') {
+    return (
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+        <polygon {...common} points="60,12 102,36 102,84 60,108 18,84 18,36" />
+        <path {...common} d="M40 76 V44 L66 76 V44" />
+        <path {...common} d="M84 52 C80 46 72 48 72 54 C72 60 84 60 84 68 C84 74 75 76 70 72" />
+      </svg>
+    );
+  }
+
+  if (id === 'nextjs') {
+    return (
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+        <circle {...common} cx="60" cy="60" r="44" />
+        <path {...common} d="M42 82 V40 L86 96" />
+        <line {...common} x1="76" y1="40" x2="76" y2="70" />
+      </svg>
+    );
+  }
+
+  if (id === 'go') {
+    return (
+      <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
+        <path {...common} d="M18 52 H34 M12 64 H30 M20 76 H34" />
+        <path {...common} d="M68 48 C62 40 44 42 42 60 C40 78 58 84 68 74 V62 H56" />
+        <ellipse {...common} cx="90" cy="60" rx="14" ry="18" />
+      </svg>
+    );
+  }
+
   return (
     <svg ref={svgRef} viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
       <polygon {...common} points="20,20 100,20 60,60 100,100 20,100" />
@@ -358,6 +398,38 @@ export function ProgrammingBarGraph() {
 
   const items: LangShowcaseItem[] = [
     {
+      id: 'ts',
+      name: 'JS / TS',
+      roleEn: 'Full-Stack Languages',
+      roleDe: 'Full-Stack-Sprachen',
+      en: 'Type-safe frontends, RESTful APIs & interactive web apps.',
+      de: 'Typsichere Frontends, RESTful APIs & interaktive Web-Apps.',
+    },
+    {
+      id: 'nextjs',
+      name: 'Next.js / React',
+      roleEn: 'Modern Web UI',
+      roleDe: 'Modernes Web-UI',
+      en: 'Responsive dashboards, e-commerce & hackathon portals on Vercel.',
+      de: 'Responsive Dashboards, E-Commerce & Portale auf Vercel.',
+    },
+    {
+      id: 'nodejs',
+      name: 'Node / Express',
+      roleEn: 'Backend & Databases',
+      roleDe: 'Backend & Datenbanken',
+      en: 'REST APIs, auth flows & CRUD services with PostgreSQL / MongoDB.',
+      de: 'REST-APIs, Auth & CRUD-Services mit PostgreSQL / MongoDB.',
+    },
+    {
+      id: 'go',
+      name: 'Go',
+      roleEn: 'Systems & APIs',
+      roleDe: 'Systeme & APIs',
+      en: 'Lightweight concurrent services & fast backend tooling.',
+      de: 'Leichtgewichtige, performante Backend-Services.',
+    },
+    {
       id: 'python',
       name: 'Python',
       roleEn: 'AI & Signal Processing',
@@ -372,14 +444,6 @@ export function ProgrammingBarGraph() {
       roleDe: 'Embedded-Firmware',
       en: 'Low-latency ESP32 & Arduino drivers, sensors & custom PCB logic.',
       de: 'ESP32- & Arduino-Treiber, Sensoren & Echtzeit-Steuerlogik.',
-    },
-    {
-      id: 'react',
-      name: 'React / Web',
-      roleEn: 'Full-Stack Dashboards',
-      roleDe: 'Full-Stack-Dashboards',
-      en: 'Responsive web apps, live telemetry UIs & TypeScript frontends.',
-      de: 'Responsive Web-Apps, Live-Telemetrie & TypeScript-Frontends.',
     },
     {
       id: 'swift',

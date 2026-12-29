@@ -542,7 +542,7 @@ export const dataEn: PortfolioDataBundle = {
     },
     {
       title: 'Programming',
-      description: 'I am proficient in Python, C, HTML/CSS, and have experience with mobile and web app development.',
+      description: 'Full-stack & embedded coding across JavaScript, TypeScript, Go, Python, C/C++, HTML/CSS, and mobile development.',
       icon: 'programming',
     },
     {

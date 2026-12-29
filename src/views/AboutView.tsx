@@ -198,8 +198,8 @@ export function AboutView() {
       de: 'Integration von Sensoren und Elektronikbauteilen, Entwurf eigener Leiterplatten (PCB), Programmierung von Mikrocontrollern und Dev-Boards sowie zuverlässige Embedded-IoT-Systeme.',
     },
     programming: {
-      en: 'End-to-end engineering across Python DSP/AI models, C/C++ embedded drivers, React/TypeScript web apps, and native Swift/Kotlin mobile clients.',
-      de: 'Durchgängige Entwicklung von Python-KI-/DSP-Modellen, C/C++-Embedded-Treibern, React/TypeScript-Webapps sowie Swift-/Kotlin-Mobilapps.',
+      en: 'Full-stack engineering across JavaScript/TypeScript, React, Next.js, Node.js/Express, PostgreSQL/MongoDB, Go, Python AI/DSP, C/C++ firmware, and Swift/Kotlin mobile apps.',
+      de: 'Full-Stack-Entwicklung mit JavaScript/TypeScript, React, Next.js, Node.js/Express, PostgreSQL/MongoDB, Go, Python-KI/DSP, C/C++-Firmware und Swift-/Kotlin-Apps.',
     },
     'it-systems': {
       en: 'Also experienced in electronics servicing, clean Windows OS imaging/rebuilds, and flashing firmware updates on mobile & handheld devices.',
