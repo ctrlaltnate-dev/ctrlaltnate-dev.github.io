@@ -479,153 +479,163 @@ export function ProgrammingBarGraph() {
    Distinct terminal-command style showing real verified ops metrics!
    ========================================================================== */
 export function ITSystemsTrendGraph() {
-  const { language } = useApp();
-  const [activeIdx, setActiveIdx] = useState(2);
-
-  const checks = [
-    {
-      cmd: 'egat.sensors',
-      metric: '-15%',
-      labelEn: 'Lower sensor error',
-      labelDe: 'Weniger Fehler',
-    },
-    {
-      cmd: 'chula.uptime',
-      metric: '98%',
-      labelEn: 'Lab system uptime',
-      labelDe: 'System-Verfügbarkeit',
-    },
-    {
-      cmd: 'aia.rfid',
-      metric: '-30%',
-      labelEn: 'Less RFID downtime',
-      labelDe: 'Weniger Ausfallzeit',
-    },
-    {
-      cmd: 'mikrotik.net',
-      metric: '24/7',
-      labelEn: 'Network & access ops',
-      labelDe: 'Netzwerk & Zugriff',
-    },
-  ];
-
-  const [tick, setTick] = useState(0);
-  const [phase, setPhase] = useState<'spin' | 'blink' | 'ok'>('ok');
-  const [spinFrame, setSpinFrame] = useState(0);
   const opsRef = useRef<HTMLDivElement>(null);
   const opsInView = useInViewport(opsRef, '120px 0px', false);
+  const [tick, setTick] = useState(0);
+
   const SPIN_FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧'];
+  const BLOCKS = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+
+  const SERVICES = [
+    { name: 'rfid-authd', proto: 'ISO-14443A', msg: 'badge_uid=A4:9F auth=grant rtt=11ms', tag: 'OK' },
+    { name: 'vlan-router', proto: '802.1Q', msg: 'trunk=eth0.20 gw=10.0.1.1 loss=0.0%', tag: 'UP' },
+    { name: 'cups-spoold', proto: 'IPP/TLS', msg: 'queue=0 jobs=48/48 tls=1.3', tag: 'OK' },
+    { name: 'mqtt-broker', proto: 'TCP:1883', msg: 'clients=14 pub=240/s qos=1', tag: 'RX' },
+    { name: 'snmp-watch', proto: 'UDP:161', msg: 'temp=38C mem=41% load=0.34', tag: 'OK' },
+    { name: 'av-matrixd', proto: 'OSC/UDP', msg: 'ch=1..8 sync=locked drift=0.2ms', tag: 'SYNC' },
+  ];
 
   useEffect(() => {
     if (!opsInView) return;
     const id = window.setInterval(() => {
-      setTick((t) => t + 1);
-      setActiveIdx((i) => (i + 1) % checks.length);
-    }, 1000);
+      setTick((t) => (t + 1) % 10000);
+    }, 320);
     return () => window.clearInterval(id);
-  }, [checks.length, opsInView]);
+  }, [opsInView]);
 
-  // Alternate playful spinner / blink states whenever the active row advances
-  useEffect(() => {
-    if (!opsInView || tick === 0) return;
-    const mode: 'spin' | 'blink' | 'ok' =
-      tick % 3 === 1 ? 'spin' : tick % 3 === 2 ? 'blink' : 'ok';
-    setPhase(mode);
-    if (mode !== 'ok') {
-      const reset = window.setTimeout(() => setPhase('ok'), 460);
-      return () => window.clearTimeout(reset);
-    }
-  }, [tick, opsInView]);
+  // Animated ASCII sparkline (28 live bars scrolling continuously)
+  const sparkline = Array.from({ length: 28 }, (_, i) => {
+    const wave =
+      Math.sin((i + tick) * 0.48) * 0.42 +
+      Math.cos((i + tick * 0.7) * 0.25) * 0.3 +
+      0.55;
+    const idx = Math.max(0, Math.min(BLOCKS.length - 1, Math.round(wave * (BLOCKS.length - 1))));
+    return BLOCKS[idx];
+  }).join('');
 
-  // Fast smooth Braille spinner frames only while spinning & visible
-  useEffect(() => {
-    if (!opsInView || phase !== 'spin') return;
-    const id = window.setInterval(() => {
-      setSpinFrame((f) => (f + 1) % SPIN_FRAMES.length);
-    }, 60);
-    return () => window.clearInterval(id);
-  }, [phase, opsInView]);
+  // Live ASCII progress bar for link/CPU telemetry
+  const loadPct = Math.round(34 + (Math.sin(tick * 0.22) * 0.5 + 0.5) * 28);
+  const filled = Math.round(loadPct / 10);
+  const asciiBar = `${'█'.repeat(filled)}${'░'.repeat(10 - filled)}`;
 
-  const current = checks[activeIdx];
+  // Rolling live timestamp & visible log stream (4 lines at a time)
+  const baseSec = (tick * 2) % 60;
+  const baseMin = (24 + Math.floor((tick * 2) / 60)) % 60;
+  const fmtTime = (offset: number) => {
+    const total = baseMin * 60 + baseSec + offset;
+    const mm = String(Math.floor(total / 60) % 60).padStart(2, '0');
+    const ss = String(total % 60).padStart(2, '0');
+    return `08:${mm}:${ss}`;
+  };
+
+  const headIdx = Math.floor(tick / 3) % SERVICES.length;
+  const visibleLogs = [0, 1, 2, 3].map((offset) => {
+    const svc = SERVICES[(headIdx + offset) % SERVICES.length];
+    return { svc, time: fmtTime(offset - 3), active: offset === 3 };
+  });
+
+  const spinner = SPIN_FRAMES[tick % SPIN_FRAMES.length];
+  const rttMs = 9 + ((tick * 3) % 7);
 
   return (
     <div
       ref={opsRef}
-      className="rounded-2xl border p-4 space-y-2.5 font-mono-tech"
+      className="relative rounded-2xl border overflow-hidden font-mono-tech select-none"
       style={{
-        backgroundColor: '#070c08',
-        borderColor: 'rgba(255, 255, 255, 0.12)',
+        backgroundColor: '#050a06',
+        borderColor: 'rgba(57, 255, 20, 0.2)',
+        boxShadow: 'inset 0 0 28px rgba(57, 255, 20, 0.04)',
       }}
     >
-      <div className="flex items-center justify-between text-[10px] pb-2 border-b border-white/10 text-[#9ec4a2]">
-        <span className="inline-flex items-center gap-1.5">
-          <TerminalIcon className="w-3.5 h-3.5 text-[#39ff14]" />
-          <span className="text-[#f4f9f4] font-semibold">ops@ctrlaltnate:~$</span>
-          <span>
-            status
-            <span className="text-[#39ff14] animate-underscore-blink" aria-hidden="true">_</span>
+      {/* Subtle CRT scanline texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(0deg, #39ff14 0px, #39ff14 1px, transparent 1px, transparent 3px)',
+        }}
+      />
+
+      {/* Authentic terminal title bar */}
+      <div className="relative z-20 flex items-center justify-between gap-2 px-3.5 py-2 border-b border-white/10 bg-[#0b130c] text-[10px]">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]/85 shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]/85 shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]/85 shrink-0" />
+          <span className="ml-2 text-[#9ec4a2] truncate">
+            <TerminalIcon className="w-3 h-3 inline -mt-0.5 mr-1 text-[#39ff14]" />
+            sysops@ctrlaltnate: ~ — tty0
           </span>
-        </span>
-        <span className="text-[#39ff14] font-bold">
-          <OdometerNumber key={current.cmd} value={current.metric} />
+        </div>
+        <span className="shrink-0 text-[#39ff14] font-semibold tabular-nums">
+          {spinner} {rttMs}ms
         </span>
       </div>
 
-      <div className="space-y-1.5">
-        {checks.map((row, idx) => {
-          const isAct = idx === activeIdx;
-          const isSpinning = isAct && phase === 'spin';
-          const isBlinking = isAct && phase === 'blink';
+      {/* Live ASCII canvas telemetry strip */}
+      <div className="relative z-20 px-3.5 pt-2.5 pb-2 border-b border-white/10 text-[10px] space-y-1.5 bg-[#071008]">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[#8cb390] tracking-wider">┌─ NET_TX/RX ────────────</span>
+          <span className="text-[#39ff14] tabular-nums tracking-[0.04em] overflow-hidden whitespace-nowrap">
+            {sparkline}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[#8cb390] tracking-wider">└─ SYS_LOAD [{asciiBar}]</span>
+          <span className="text-[#d6f5d8] tabular-nums font-semibold">
+            {loadPct}% · UP 99.98%
+          </span>
+        </div>
+      </div>
 
-          return (
-            <button
-              key={row.cmd}
-              type="button"
-              onClick={() => {
-                setActiveIdx(idx);
-                setPhase('spin');
-                window.setTimeout(() => setPhase('ok'), 420);
-              }}
-              className="w-full flex items-center justify-between gap-2 px-2 py-1 rounded-md text-left text-[11px] cursor-pointer transition-all duration-200"
+      {/* Rolling live daemon log stream */}
+      <div className="relative z-20 px-3.5 py-2.5 space-y-1 text-[10.5px] leading-[1.45]">
+        <div className="text-[#9ec4a2] flex items-center gap-1.5 pb-0.5">
+          <span className="text-[#39ff14] font-bold">$</span>
+          <span className="text-[#f4f9f4]">journalctl -f --unit=infra.*</span>
+        </div>
+
+        {visibleLogs.map(({ svc, time, active }, i) => (
+          <div
+            key={`${svc.name}-${i}`}
+            className="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded transition-colors duration-200"
+            style={{
+              backgroundColor: active ? 'rgba(57, 255, 20, 0.1)' : 'transparent',
+              color: active ? '#f4f9f4' : `rgba(214, 245, 216, ${0.38 + i * 0.12})`,
+            }}
+          >
+            <div className="min-w-0 truncate flex items-center gap-1.5">
+              <span className="text-[#69916d] tabular-nums shrink-0">{time}</span>
+              <span
+                className="font-bold shrink-0"
+                style={{ color: active ? '#39ff14' : '#8cb390' }}
+              >
+                {svc.name}
+              </span>
+              <span className="hidden sm:inline opacity-65 truncate">
+                [{svc.proto}] {svc.msg}
+              </span>
+            </div>
+            <span
+              className="shrink-0 text-[9px] px-1.5 py-[1px] rounded font-bold tracking-wider"
               style={{
-                backgroundColor: isAct ? 'rgba(57, 255, 20, 0.14)' : 'transparent',
-                color: isAct ? '#f4f9f4' : 'rgba(244, 249, 244, 0.5)',
+                backgroundColor: active
+                  ? 'rgba(57, 255, 20, 0.22)'
+                  : 'rgba(255, 255, 255, 0.06)',
+                color: active ? '#4aff77' : 'rgba(214, 245, 216, 0.55)',
               }}
             >
-              <span className="truncate">
-                <span className={`text-[#39ff14] mr-1.5 ${isBlinking ? 'animate-pulse' : ''}`}>
-                  {isSpinning ? SPIN_FRAMES[spinFrame] : isAct ? '>' : '·'}
-                </span>
-                <span className={isAct ? 'font-bold' : ''}>{row.cmd}</span>
-                <span className="hidden sm:inline opacity-65 ml-2">
-                  {language === 'de' ? row.labelDe : row.labelEn}
-                </span>
-              </span>
-              <span className="shrink-0 flex items-center gap-1.5">
-                <span className={isAct ? 'text-[#39ff14] font-bold' : ''}>{row.metric}</span>
-                <span
-                  className={`text-[9px] px-1.5 py-0.5 rounded font-bold min-w-[26px] text-center ${
-                    isBlinking ? 'animate-pulse' : ''
-                  }`}
-                  style={{
-                    backgroundColor: isSpinning
-                      ? 'rgba(255, 190, 40, 0.2)'
-                      : isAct
-                      ? 'rgba(57, 255, 20, 0.2)'
-                      : 'rgba(255,255,255,0.06)',
-                    color: isSpinning
-                      ? '#ffc94a'
-                      : isAct
-                      ? '#39ff14'
-                      : 'rgba(244,249,244,0.45)',
-                  }}
-                >
-                  {isSpinning ? SPIN_FRAMES[spinFrame] : 'OK'}
-                </span>
-              </span>
-            </button>
-          );
-        })}
+              {active ? `${spinner} ${svc.tag}` : svc.tag}
+            </span>
+          </div>
+        ))}
+
+        <div className="pt-0.5 text-[10px] text-[#69916d] flex items-center gap-1">
+          <span className="text-[#39ff14]">&gt;</span>
+          <span>awaiting frames</span>
+          <span className="inline-block w-1.5 h-3 bg-[#39ff14] animate-underscore-blink" aria-hidden="true" />
+        </div>
       </div>
     </div>
   );
