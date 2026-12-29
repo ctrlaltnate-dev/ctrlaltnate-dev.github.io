@@ -642,90 +642,139 @@ export function ITSystemsTrendGraph() {
 }
 
 /* ==========================================================================
-   4. Software Tools — Pure Icon-Only Infinite Marquee (Zero text labels!)
-   Silky continuous loop using real software icons with soft edge fade mask.
+   4. Software Tools — Architectural Workbench Bento Dock (Cohesive & Balanced)
+   Framed app tiles matching IT Systems terminal height, zero floating clutter.
    ========================================================================== */
 const TOOL_ICONS = [
-  { id: 'vscode', alt: 'VS Code', src: '/assets/images/icon-vscode.png' },
-  { id: 'kicad', alt: 'KiCad', src: '/assets/images/icon-kicad.png' },
-  { id: 'photoshop', alt: 'Adobe Photoshop', src: '/assets/images/icon-photoshop.png' },
-  { id: 'lightroom', alt: 'Adobe Lightroom', src: '/assets/images/icon-lightroom.png' },
-  { id: 'finalcut', alt: 'Final Cut Pro', src: '/assets/images/icon-finalcut.png' },
-  { id: 'office', alt: 'Microsoft Office', src: '/assets/images/icon-office.png' },
+  { id: 'vscode', alt: 'VS Code', role: 'Code & Debug', src: '/assets/images/icon-vscode.png', glow: '#22a7f0' },
+  { id: 'kicad', alt: 'KiCad', role: 'PCB & Schematic', src: '/assets/images/icon-kicad.png', glow: '#ff8a3d' },
+  { id: 'photoshop', alt: 'Photoshop', role: 'Graphics & UI', src: '/assets/images/icon-photoshop.png', glow: '#31a8ff' },
+  { id: 'lightroom', alt: 'Lightroom', role: 'Color Grading', src: '/assets/images/icon-lightroom.png', glow: '#5cc8ff' },
+  { id: 'finalcut', alt: 'Final Cut', role: 'Video Post', src: '/assets/images/icon-finalcut.png', glow: '#b26bff' },
+  { id: 'office', alt: 'MS Office', role: 'Docs & Sheets', src: '/assets/images/icon-office.png', glow: '#ff6438' },
 ];
 
 export function ToolsRadialGraph() {
-  const rowTop = [...TOOL_ICONS, ...TOOL_ICONS];
-  const rotated = [...TOOL_ICONS.slice(3), ...TOOL_ICONS.slice(0, 3)];
-  const rowBottom = [...rotated, ...rotated];
+  const { theme } = useApp();
+  const isLight = theme === 'light';
   const toolsRef = useRef<HTMLDivElement>(null);
   const inView = useInViewport(toolsRef, '120px 0px', false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!inView || hoveredIdx !== null) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((p) => (p + 1) % TOOL_ICONS.length);
+    }, 1800);
+    return () => window.clearInterval(id);
+  }, [inView, hoveredIdx]);
+
+  const currentIdx = hoveredIdx !== null ? hoveredIdx : activeIdx;
+  const activeTool = TOOL_ICONS[currentIdx];
 
   return (
     <div
       ref={toolsRef}
-      className="relative w-full flex flex-col justify-center gap-5 sm:gap-6 overflow-hidden group py-2"
-      style={{ contain: 'layout paint style' }}
+      className="rounded-2xl border p-3.5 sm:p-4 space-y-3"
+      style={{
+        backgroundColor: isLight ? 'rgba(11, 17, 12, 0.03)' : 'rgba(6, 11, 7, 0.68)',
+        borderColor: isLight ? 'rgba(11, 17, 12, 0.1)' : 'rgba(255, 255, 255, 0.1)',
+      }}
     >
+      {/* Clean header bar mirroring IT Systems terminal rhythm */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-10 z-10"
-        style={{ background: 'linear-gradient(to right, var(--bg-elevated, var(--bg)) 0%, transparent 100%)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-10 z-10"
-        style={{ background: 'linear-gradient(to left, var(--bg-elevated, var(--bg)) 0%, transparent 100%)' }}
-      />
-
-      {/* Row 1 — glides Left */}
-      <div
-        className="flex items-center gap-8 sm:gap-10 w-max group-hover:[animation-play-state:paused]"
-        style={{
-          animation: 'photo-marquee-left 14s linear infinite',
-          animationPlayState: inView ? 'running' : 'paused',
-          willChange: inView ? 'transform' : 'auto',
-        }}
+        className="flex items-center justify-between gap-2 pb-2 border-b font-mono-tech text-[10px] uppercase tracking-[0.16em]"
+        style={{ borderColor: 'var(--border)', color: 'var(--ink-muted)' }}
       >
-        {rowTop.map((tool, i) => (
-          <div
-            key={`t-${tool.id}-${i}`}
-            title={tool.alt}
-            className="w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110"
-          >
-            <img
-              src={tool.src}
-              alt={tool.alt}
-              className="w-full h-full object-contain drop-shadow-md"
-              loading="lazy"
-            />
-          </div>
-        ))}
+        <span>WORKBENCH · {TOOL_ICONS.length} TOOLS</span>
+        <span
+          className="inline-flex items-center gap-1.5 font-semibold"
+          style={{ color: isLight ? 'var(--ink)' : '#f5f7f5' }}
+        >
+          <span
+            className="w-1.5 h-1.5 rounded-full shrink-0"
+            style={{
+              backgroundColor: activeTool.glow,
+              boxShadow: `0 0 8px ${activeTool.glow}`,
+            }}
+          />
+          <span>{activeTool.alt}</span>
+        </span>
       </div>
 
-      {/* Row 2 — glides Right (offset icon order for balanced variety) */}
-      <div
-        className="flex items-center gap-8 sm:gap-10 w-max group-hover:[animation-play-state:paused]"
-        style={{
-          animation: 'photo-marquee-right 16s linear infinite',
-          animationPlayState: inView ? 'running' : 'paused',
-          willChange: inView ? 'transform' : 'auto',
-        }}
-      >
-        {rowBottom.map((tool, i) => (
-          <div
-            key={`b-${tool.id}-${i}`}
-            title={tool.alt}
-            className="w-16 h-16 sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110"
-          >
-            <img
-              src={tool.src}
-              alt={tool.alt}
-              className="w-full h-full object-contain drop-shadow-md"
-              loading="lazy"
-            />
-          </div>
-        ))}
+      {/* Unified 3×2 Bento app grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        {TOOL_ICONS.map((tool, idx) => {
+          const isAct = idx === currentIdx;
+          return (
+            <div
+              key={tool.id}
+              onMouseEnter={() => setHoveredIdx(idx)}
+              onMouseLeave={() => setHoveredIdx(null)}
+              className="group relative rounded-xl border p-2.5 sm:p-3 flex flex-col items-start gap-2.5 cursor-default transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                backgroundColor: isAct
+                  ? isLight
+                    ? '#ffffff'
+                    : 'rgba(255, 255, 255, 0.065)'
+                  : isLight
+                  ? 'rgba(255, 255, 255, 0.52)'
+                  : 'rgba(255, 255, 255, 0.025)',
+                borderColor: isAct
+                  ? `${tool.glow}66`
+                  : isLight
+                  ? 'rgba(11, 17, 12, 0.08)'
+                  : 'rgba(255, 255, 255, 0.08)',
+                boxShadow: isAct
+                  ? `0 10px 24px -14px ${tool.glow}aa, inset 0 1px 0 rgba(255,255,255,${isLight ? 0.9 : 0.16})`
+                  : 'none',
+                transform: isAct ? 'translateY(-2px)' : 'none',
+              }}
+            >
+              {/* Uniform rounded icon well */}
+              <div className="w-full flex items-center justify-between gap-2">
+                <div
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-[12px] p-1.5 flex items-center justify-center shrink-0 border transition-transform duration-300 group-hover:scale-105"
+                  style={{
+                    backgroundColor: isLight ? 'rgba(11, 17, 12, 0.04)' : 'rgba(0, 0, 0, 0.36)',
+                    borderColor: isAct ? `${tool.glow}4d` : isLight ? 'rgba(11,17,12,0.06)' : 'rgba(255,255,255,0.08)',
+                  }}
+                >
+                  <img
+                    src={tool.src}
+                    alt={tool.alt}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full transition-opacity duration-300"
+                  style={{
+                    backgroundColor: tool.glow,
+                    opacity: isAct ? 1 : 0.22,
+                    boxShadow: isAct ? `0 0 8px ${tool.glow}` : 'none',
+                  }}
+                />
+              </div>
+
+              <div className="min-w-0 w-full">
+                <div
+                  className="font-display italic font-black uppercase text-[17px] sm:text-[18px] leading-none truncate tracking-tight"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  {tool.alt}
+                </div>
+                <div
+                  className="font-mono-tech text-[9px] uppercase tracking-[0.08em] mt-1 truncate"
+                  style={{ color: 'var(--ink-muted)' }}
+                >
+                  {tool.role}
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
