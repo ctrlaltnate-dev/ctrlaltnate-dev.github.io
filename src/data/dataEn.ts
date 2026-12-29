@@ -270,8 +270,9 @@ export const dataEn: PortfolioDataBundle = {
       id: 'ecg-ai',
       title: 'Myocardial Infarction AI Prediction',
       category: 'IoT & AI Embedded System',
-      image: '/assets/images/project/ecg/applogo.jpg',
+      image: '/assets/images/project/ecg/cardia-logo.svg',
       extraImages: [
+        '/assets/images/project/ecg/applogo.jpg',
         '/assets/images/project/ecg/app0.jpg',
         '/assets/images/project/ecg/app1.jpg',
         '/assets/images/project/ecg/app2.jpg',

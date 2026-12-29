@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="cardia-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff2617"/>
+      <stop offset="55%" stop-color="#ef170b"/>
+      <stop offset="100%" stop-color="#c90f06"/>
+    </linearGradient>
+    <radialGradient id="cardia-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ff5a4d" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c90f06" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#cardia-red)"/>
+  <rect width="800" height="600" fill="url(#cardia-glow)"/>
+
+  <!-- Subtle ECG grid background -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800 M0 500 H800"/>
+    <path d="M100 0 V600 M200 0 V600 M300 0 V600 M400 0 V600 M500 0 V600 M600 0 V600 M700 0 V600"/>
+  </g>
+
+  <!-- Crisp vector wordmark: C + ECG waveform bridge + ARDIA -->
+  <g transform="translate(400, 300)">
+    <!-- Bold condensed white C -->
+    <text
+      x="-228"
+      y="56"
+      fill="#ffffff"
+      font-family="'Barlow Condensed', 'Impact', 'Arial Narrow', system-ui, sans-serif"
+      font-size="198"
+      font-weight="900"
+      text-anchor="middle"
+      letter-spacing="-2"
+    >C</text>
+
+    <!-- Crisp white ECG / PQRST heartbeat wave bridging C -> A -->
+    <path
+      d="M -258 6
+         L -238 6
+         Q -230 -6 -222 6
+         L -210 6
+         L -201 20
+         L -188 -26
+         L -174 36
+         L -163 6
+         L -150 6
+         Q -141 -10 -132 6
+         L -108 6"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="8.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- ARDIA bold condensed white -->
+    <text
+      x="68"
+      y="56"
+      fill="#ffffff"
+      font-family="'Barlow Condensed', 'Impact', 'Arial Narrow', system-ui, sans-serif"
+      font-size="198"
+      font-weight="900"
+      text-anchor="middle"
+      letter-spacing="4"
+    >ARDIA</text>
+  </g>
+
+  <!-- Clean subtle subtitle -->
+  <text
+    x="400"
+    y="404"
+    fill="#ffffff"
+    fill-opacity="0.72"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="15"
+    font-weight="600"
+    letter-spacing="4.5"
+    text-anchor="middle"
+  >SINGLE-LEAD ECG · AI PREDICTION</text>
+</svg>
