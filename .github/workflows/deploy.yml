@@ -30,9 +30,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build local liquidglass package
-        run: npx --yes esbuild packages/liquidglass/src/index.ts --bundle --format=esm --sourcemap --outfile=packages/liquidglass/dist/index.js
-
       - name: Build production bundle
         run: npm run build
         env:

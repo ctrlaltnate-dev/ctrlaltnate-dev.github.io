@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LiquidGlass } from '@ybouane/liquidglass';
+import liquidGL, { type LiquidGLInstance } from '../../packages/liquid-gl/liquidGL.js';
 import { useApp } from '../context/AppContext';
 import { useGlassConfig } from '../context/GlassConfigContext';
 
@@ -10,19 +10,11 @@ interface SkillEntry {
 }
 
 /**
- * Full-bleed REAL WebGL @ybouane/liquidglass Skills Stage!
+ * Full-bleed WebGPU/WebGL `liquidGL` Skills Stage (desktop) + 60fps CSS frosted
+ * 3-row square/wide bento marquee (mobile).
  *
- * CRITICAL BUG FIX (Zero white half-cards forever!):
- * `@ybouane/liquidglass`'s `_prepareSceneCanvas()` fills anything outside `root`
- * children with `#ffffff`. Previously, gliding cards clipped past `bgCanvasRef`
- * at `x < 0` / `x + w > rootW`, turning off-edge cards bright white!
- *
- * Solution:
- *  - Make the OPAQUE `<canvas>` and `root` 640px WIDER than the viewport
- *    (`left: 50%; transform: translateX(-50%); width: calc(100vw + 640px)`)!
- *  - Every card wraps smoothly strictly inside `[40px, rootW - CARD_W - 40px]`,
- *    so its entire `sampleRect` (+ SHADOW_PAD) ALWAYS sits 100% over opaque
- *    emerald Tech/PCB pixels — zero white leaks on ANY card, ever!
+ * - `.skills-gl-snapshot` wraps the geometric canvas (painted ONCE — zero per-frame redraws!).
+ * - Pauses `requestAnimationFrame` automatically when scrolled off-screen.
  */
 export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   const { theme } = useApp();
@@ -31,7 +23,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
   const cardRefs = useRef<Map<number, HTMLDivElement>>(new Map());
-  const instRef = useRef<LiquidGlass | null>(null);
+  const instRef = useRef<LiquidGLInstance[]>([]);
   const [webglActive, setWebglActive] = useState(false);
   const [glassReady, setGlassReady] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
@@ -56,15 +48,11 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
   });
   const serializedConfig = JSON.stringify(glassConfig);
 
-  // Live-update ALL skill droplets when dragging any slider in GlassTuner!
+  // Live-update tint when theme/config changes
   useEffect(() => {
-    const inst = instRef.current;
-    if (!inst) return;
-    cardRefs.current.forEach((el) => {
-      el.dataset.config = serializedConfig;
-      inst.markChanged(el);
-    });
-  }, [serializedConfig]);
+    const tint = isLight ? 'rgba(255, 255, 255, 0.28)' : 'rgba(10, 16, 12, 0.34)';
+    instRef.current.forEach((inst) => inst?.setTint?.(tint));
+  }, [isLight, serializedConfig]);
 
   // Ensure enough cards to fill extra-wide root seamlessly without gaps
   const ensureCount = (arr: SkillEntry[], count: number) => {
@@ -321,27 +309,29 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
 
     let cancelled = false;
     let raf = 0;
+    let inView = true;
 
     const rowOffsets = [0, -140, -70];
     const rowSpeeds = isMobile ? [-38, 32, -44] : [-40, 34, 0];
     let lastTs = performance.now();
 
-    // Keep EVERY card STRICTLY inside [32, rootW - cardW - 32] so sampleRect NEVER hits #ffffff!
+    // Self-sleeping rAF loop: pauses completely when scrolled off-screen!
     const positionCards = (ts: number) => {
+      raf = 0;
+      if (cancelled || !inView) return;
+
       const dt = Math.min(48, ts - lastTs) / 1000;
       lastTs = ts;
 
-      // Smoothly track vertical scroll parallax inside existing rAF loop
       const diff = targetP - curP;
       if (Math.abs(diff) > 0.001) {
         curP += diff * 0.14;
       } else {
         curP = targetP;
       }
-      if (Math.abs(curP - lastPaintedP) > 0.002) {
-        paintTechCanvas(curP);
+      if (bgCanvasRef.current && Math.abs(curP - lastPaintedP) > 0.002) {
+        bgCanvasRef.current.style.transform = `translate3d(0, ${(curP * 14).toFixed(1)}px, 0)`;
         lastPaintedP = curP;
-        instRef.current?.markChanged();
       }
 
       for (let r = 0; r < (isMobile ? 3 : 2); r++) {
@@ -367,20 +357,21 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       });
 
-      raf = requestAnimationFrame(positionCards);
+      if (inView && !cancelled) {
+        raf = requestAnimationFrame(positionCards);
+      }
     };
 
-    let inView = true;
     const io = new IntersectionObserver(
       (entries) => {
-        inView = Boolean(entries[0]?.isIntersecting);
-        const bg = bgCanvasRef.current;
-        if (bg) {
-          if (inView) bg.setAttribute('data-dynamic', 'true');
-          else bg.removeAttribute('data-dynamic');
+        const nextInView = Boolean(entries[0]?.isIntersecting);
+        inView = nextInView;
+        if (inView && !raf && !cancelled) {
+          lastTs = performance.now();
+          raf = requestAnimationFrame(positionCards);
         }
       },
-      { rootMargin: '160px 0px', threshold: 0 }
+      { rootMargin: '180px 0px', threshold: 0 }
     );
     io.observe(rootEl);
 
@@ -393,66 +384,65 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
       targetP = computeParallax();
       curP = targetP;
       lastPaintedP = curP;
-      paintTechCanvas(curP);
-      instRef.current?.markChanged();
+      paintTechCanvas(0);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
 
     raf = requestAnimationFrame(positionCards);
 
-    const probe = document.createElement('canvas');
-    // On mobile (< 768px), skip WebGL for 27 moving cards and use crisp 60fps CSS frosted `.lg-skill-card`
-    const gl = isMobile ? null : probe.getContext('webgl2') || probe.getContext('webgl');
     let rafInit = 0;
     let rafPaint1 = 0;
-    let rafPaint2 = 0;
     let fallbackTimer = 0;
 
-    if (!gl || glassEls.length === 0) {
+    if (isMobile || glassEls.length === 0) {
       setWebglActive(false);
       setGlassReady(true);
     } else {
       setGlassReady(false);
-      // Safety fallback: never leave cards stuck at opacity: 0 if WebGL stalls on any GPU
       fallbackTimer = window.setTimeout(() => {
-        if (!cancelled && !instRef.current) {
+        if (!cancelled && instRef.current.length === 0) {
           setWebglActive(false);
           setGlassReady(true);
         }
-      }, 1200);
-      // Boot WebGL right after first card positioning frame (no 180ms raw flash!)
+      }, 1000);
+
       rafInit = requestAnimationFrame(() => {
         if (cancelled) return;
-        paintTechCanvas(curP);
-        LiquidGlass.init({
-          root: rootEl,
-          glassElements: glassEls,
-          defaults: glassConfig,
-        })
-          .then((inst) => {
-            window.clearTimeout(fallbackTimer);
-            if (cancelled) {
-              inst.destroy();
-              return;
-            }
-            instRef.current = inst;
-            inst.markChanged();
-            setWebglActive(true);
-            // Wait 2 painted frames before fading cards in already as real LiquidGlass
-            rafPaint1 = requestAnimationFrame(() => {
-              rafPaint2 = requestAnimationFrame(() => {
-                if (!cancelled) setGlassReady(true);
-              });
-            });
-          })
-          .catch(() => {
-            window.clearTimeout(fallbackTimer);
-            if (!cancelled) {
-              setWebglActive(false);
-              setGlassReady(true);
-            }
+        try {
+          const res = liquidGL({
+            engine: 'auto',
+            snapshot: '.skills-gl-snapshot',
+            target: '.skills-liquid-gl',
+            resolution: 1.25,
+            refraction: 0.015,
+            aberration: 0.008,
+            bevelDepth: 0.055,
+            bevelWidth: 0.16,
+            frost: 14,
+            shadow: false,
+            specular: false,
+            reveal: 'none',
+            tint: isLight ? 'rgba(255, 255, 255, 0.28)' : 'rgba(10, 16, 12, 0.34)',
+            on: {
+              init() {
+                window.clearTimeout(fallbackTimer);
+                if (cancelled) return;
+                setWebglActive(true);
+                rafPaint1 = requestAnimationFrame(() => {
+                  if (!cancelled) setGlassReady(true);
+                });
+              },
+            },
           });
+          instRef.current = Array.isArray(res) ? res : res ? [res] : [];
+        } catch {
+          window.clearTimeout(fallbackTimer);
+          if (!cancelled) {
+            setWebglActive(false);
+            setGlassReady(true);
+          }
+        }
       });
     }
 
@@ -463,13 +453,10 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
       cancelAnimationFrame(raf);
       cancelAnimationFrame(rafInit);
       cancelAnimationFrame(rafPaint1);
-      cancelAnimationFrame(rafPaint2);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      if (instRef.current) {
-        instRef.current.destroy();
-        instRef.current = null;
-      }
+      instRef.current.forEach((inst) => inst?.destroy?.());
+      instRef.current = [];
       setWebglActive(false);
       setGlassReady(false);
     };
@@ -494,15 +481,16 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
           isolation: 'isolate',
         }}
       >
-        {/* Direct child 1: OPAQUE flat-geometric <canvas> marked data-dynamic
-            so @ybouane/liquidglass re-samples EVERY moving card LIVE at 60fps! */}
-        <canvas
-          ref={bgCanvasRef}
-          data-dynamic="true"
-          className="absolute inset-0 w-full h-full z-0 pointer-events-none"
-        />
+        {/* Scoped snapshot layer for liquidGL — zero per-frame 2D redraws */}
+        <div className="skills-gl-snapshot absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <canvas
+            ref={bgCanvasRef}
+            className="w-full h-full block"
+            style={{ willChange: 'transform' }}
+          />
+        </div>
 
-        {/* Direct children 2..N: REAL WebGL @ybouane/liquidglass (desktop) / CSS frosted glass (mobile 3 rows: square + wide mix) */}
+        {/* Direct children 2..N: liquidGL WebGPU/WebGL (desktop) / CSS frosted glass (mobile 3 rows) */}
         {allCards.map((entry, i) => {
           const isDarkSvg = entry.item.name.toLowerCase() === 'vercel';
           return (
@@ -512,8 +500,7 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                 if (el) cardRefs.current.set(i, el);
                 else cardRefs.current.delete(i);
               }}
-              data-config={serializedConfig}
-              className={`absolute z-10 cursor-default flex ${
+              className={`skills-liquid-gl absolute z-10 cursor-default flex ${
                 entry.isSquare
                   ? 'flex-col items-center justify-center gap-1.5 px-2.5 py-2 text-center'
                   : 'flex-row items-center gap-3.5 px-4'

@@ -1,7 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
-import type { GlassConfig } from '@ybouane/liquidglass';
-import { DEFAULTS } from '@ybouane/liquidglass';
-import { SMOKED_FROST_DEFAULTS } from '../lib/glassPreset';
+import { GLASS_DEFAULTS, SMOKED_FROST_DEFAULTS, type GlassConfig } from '../lib/glassPreset';
 import { useApp } from './AppContext';
 
 export type TunableGlassConfig = Pick<
@@ -26,7 +24,7 @@ export type TunableGlassConfig = Pick<
 >;
 
 export const BASE_TUNABLE: TunableGlassConfig = {
-  ...DEFAULTS,
+  ...GLASS_DEFAULTS,
   ...SMOKED_FROST_DEFAULTS,
 } as TunableGlassConfig;
 

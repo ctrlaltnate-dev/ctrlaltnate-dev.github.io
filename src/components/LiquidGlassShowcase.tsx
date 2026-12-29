@@ -1,18 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LiquidGlass } from '@ybouane/liquidglass';
+import liquidGL, { type LiquidGLInstance } from '../../packages/liquid-gl/liquidGL.js';
 import { useApp } from '../context/AppContext';
 import { useGlassConfig } from '../context/GlassConfigContext';
 
 /**
- * Full-bleed edge-to-edge (100vw) REAL WebGL @ybouane/liquidglass Hero Stage.
+ * Full-bleed edge-to-edge (100vw) WebGPU/WebGL `liquidGL` Hero Stage.
  *
- * - Direct child #1 is an OPAQUE 100vw `<canvas>` matching the exact theme bg
- *   (#050606 dark / #f4f6f4 light) filled with clean geometric ribbons, tech lines,
- *   concentric arcs, and subtle minimal dev glyphs ({ }, < >, </>, $_, [ ]).
- * - Direct child #2 is the floating Smoked Frost Hero droplet powered by the REAL
- *   WebGL refraction shader using `SMOKED_FROST_DEFAULTS` from `glassPreset.ts`.
- * - Because the opaque canvas extends 100vw beyond all 4 sides of the Hero card
- *   (including SHADOW_PAD), there is ZERO #ffffff white-sheet leak!
+ * - `.hero-gl-snapshot` wraps the opaque `<canvas>` background (painted ONCE on
+ *   mount/theme/resize — zero per-frame 2D canvas redraws on scroll!).
+ * - `.hero-liquid-gl` is the floating Smoked Frost Hero lens powered by `liquidGL`
+ *   (WebGPU -> WebGL2 -> WebGL1 -> CSS backdrop-filter fallback).
  */
 export function LiquidGlassShowcase({
   children,
@@ -33,7 +30,7 @@ export function LiquidGlassShowcase({
   const rootRef = useRef<HTMLDivElement>(null);
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
   const glassRef = useRef<HTMLDivElement>(null);
-  const instanceRef = useRef<LiquidGlass | null>(null);
+  const instanceRef = useRef<LiquidGLInstance | null>(null);
   const parallaxRef = useRef({ target: 0, cur: 0, raf: 0 });
   const [ready, setReady] = useState(false);
   const [noWebgl, setNoWebgl] = useState(false);
@@ -72,14 +69,12 @@ export function LiquidGlassShowcase({
   );
   const serializedConfig = JSON.stringify(glassConfig);
 
-  // Live-update WebGL uniforms instantly when user drags any slider in GlassTuner!
+  // Live-update tint when theme/config changes
   useEffect(() => {
-    const glassEl = glassRef.current;
     const inst = instanceRef.current;
-    if (!glassEl || !inst) return;
-    glassEl.dataset.config = serializedConfig;
-    inst.markChanged(glassEl);
-  }, [serializedConfig]);
+    if (!inst?.setTint) return;
+    inst.setTint(isLight ? 'rgba(244, 246, 244, 0.28)' : 'rgba(8, 13, 9, 0.42)');
+  }, [isLight, serializedConfig]);
 
   // Minimalist Swiss Editorial Hero Backdrop (matching user's dotted halftone + minimal PCB references):
   // Flat solid base + halftone dotted shapes + hollow-ring triangle + sparse diagonal traces
@@ -89,11 +84,11 @@ export function LiquidGlassShowcase({
     const canvas = bgCanvasRef.current;
     if (!root || !canvas) return;
 
-    const dpr = window.devicePixelRatio || 1;
     const w = root.offsetWidth;
     const h = root.offsetHeight;
     if (w <= 0 || h <= 0) return;
 
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -243,6 +238,10 @@ export function LiquidGlassShowcase({
     };
 
     const applyGlassTransform = (p: number) => {
+      if (bgCanvasRef.current) {
+        const bgY = p * 44;
+        bgCanvasRef.current.style.transform = `translate3d(0, ${bgY.toFixed(1)}px, 0) scale(1.06)`;
+      }
       if (isMobile) {
         glassEl.style.transform = `translate3d(0, ${(-p * 18).toFixed(1)}px, 0)`;
       } else {
@@ -254,15 +253,17 @@ export function LiquidGlassShowcase({
 
     parallaxRef.current.target = reducedMotion ? 0 : computeTargetParallax();
     parallaxRef.current.cur = parallaxRef.current.target;
-    paintFullBleedScene(parallaxRef.current.cur);
+    paintFullBleedScene(0);
+    applyGlassTransform(parallaxRef.current.cur);
 
     let cancelled = false;
     let raf1 = 0;
     let raf2 = 0;
+    let fallbackTimer = 0;
     setReady(false);
     setNoWebgl(false);
 
-    // Self-sleeping smooth lerp loop: repaints parallax canvas & subtly drifts glass frame
+    // Self-sleeping GPU-only transform loop (ZERO 2D canvas redraws or texture re-uploads!)
     const stepParallax = () => {
       parallaxRef.current.raf = 0;
       if (cancelled) return;
@@ -274,9 +275,7 @@ export function LiquidGlassShowcase({
         st.cur += diff * 0.18;
       }
 
-      paintFullBleedScene(st.cur);
       applyGlassTransform(st.cur);
-      instanceRef.current?.markChanged(glassEl);
 
       if (Math.abs(st.target - st.cur) >= 0.001) {
         parallaxRef.current.raf = requestAnimationFrame(stepParallax);
@@ -294,38 +293,17 @@ export function LiquidGlassShowcase({
     const onResize = () => {
       parallaxRef.current.target = reducedMotion ? 0 : computeTargetParallax();
       parallaxRef.current.cur = parallaxRef.current.target;
-      paintFullBleedScene(parallaxRef.current.cur);
+      paintFullBleedScene(0);
       applyGlassTransform(parallaxRef.current.cur);
-      instanceRef.current?.markChanged();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
 
-    // Pause WebGL dynamic re-sampling whenever the Hero is scrolled off-screen
-    let inView = true;
-    const io = new IntersectionObserver(
-      (entries) => {
-        inView = Boolean(entries[0]?.isIntersecting);
-        const bg = bgCanvasRef.current;
-        if (bg) {
-          if (inView) bg.setAttribute('data-dynamic', 'true');
-          else bg.removeAttribute('data-dynamic');
-        }
-      },
-      { rootMargin: '120px 0px', threshold: 0 }
-    );
-    io.observe(rootEl);
-
-    const probe = document.createElement('canvas');
-    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
-    // On mobile full-bleed Hero, skip WebGL bevel pass so SHADOW_PAD never leaks
-    // #ffffff around the left/right edges of the 100vw canvas; use crisp pure CSS blur!
-    if (isMobile || !gl) {
+    if (isMobile) {
       setNoWebgl(true);
       setReady(true);
       return () => {
         cancelled = true;
-        io.disconnect();
         if (parallaxRef.current.raf) {
           cancelAnimationFrame(parallaxRef.current.raf);
           parallaxRef.current.raf = 0;
@@ -335,42 +313,59 @@ export function LiquidGlassShowcase({
       };
     }
 
-    // Boot WebGL immediately on the very next paint tick (no 120ms transparent gap!)
+    fallbackTimer = window.setTimeout(() => {
+      if (!cancelled && !instanceRef.current) {
+        setNoWebgl(true);
+        setReady(true);
+      }
+    }, 1000);
+
+    // Boot liquidGL (WebGPU -> WebGL2 -> WebGL1 -> CSS fallback)
     raf1 = requestAnimationFrame(() => {
       if (cancelled) return;
-      paintFullBleedScene(parallaxRef.current.cur);
-      applyGlassTransform(parallaxRef.current.cur);
-      LiquidGlass.init({
-        root: rootEl,
-        glassElements: [glassEl],
-        defaults: glassConfig,
-      })
-        .then((inst) => {
-          if (cancelled) {
-            inst.destroy();
-            return;
-          }
-          instanceRef.current = inst;
-          inst.markChanged();
-          // Wait 2 painted frames so WebGL refraction canvas is actually on screen
-          // before fading the Hero droplet in — ZERO transparent flash or snap!
-          raf1 = requestAnimationFrame(() => {
-            raf2 = requestAnimationFrame(() => {
-              if (!cancelled) setReady(true);
-            });
-          });
-        })
-        .catch(() => {
-          if (!cancelled) {
-            setNoWebgl(true);
-            setReady(true);
-          }
+      try {
+        const res = liquidGL({
+          engine: 'auto',
+          snapshot: '.hero-gl-snapshot',
+          target: '.hero-liquid-gl',
+          resolution: 1.5,
+          refraction: 0.025,
+          aberration: 0.015,
+          bevelDepth: 0.075,
+          bevelWidth: 0.14,
+          frost: 14,
+          shadow: true,
+          specular: false,
+          reveal: 'fade',
+          tint: isLight ? 'rgba(244, 246, 244, 0.28)' : 'rgba(8, 13, 9, 0.42)',
+          on: {
+            init(inst) {
+              window.clearTimeout(fallbackTimer);
+              if (cancelled) {
+                inst?.destroy?.();
+                return;
+              }
+              instanceRef.current = inst;
+              raf2 = requestAnimationFrame(() => {
+                if (!cancelled) setReady(true);
+              });
+            },
+          },
         });
+        const inst = Array.isArray(res) ? res[0] : res;
+        if (inst) instanceRef.current = inst;
+      } catch {
+        window.clearTimeout(fallbackTimer);
+        if (!cancelled) {
+          setNoWebgl(true);
+          setReady(true);
+        }
+      }
     });
 
     return () => {
       cancelled = true;
-      io.disconnect();
+      window.clearTimeout(fallbackTimer);
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
       if (parallaxRef.current.raf) {
@@ -380,7 +375,7 @@ export function LiquidGlassShowcase({
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       if (instanceRef.current) {
-        instanceRef.current.destroy();
+        instanceRef.current.destroy?.();
         instanceRef.current = null;
       }
       setReady(false);
@@ -395,20 +390,19 @@ export function LiquidGlassShowcase({
         isMobile ? 'pt-[72px] pb-0 px-0' : 'py-10 sm:py-14 px-4 sm:px-6 lg:px-8'
       } flex justify-center overflow-hidden ${className}`}
     >
-      {/* Direct child 1: Full-bleed flat-geometric OPAQUE canvas marked data-dynamic
-          so WebGL LiquidGlass always re-samples live during scroll parallax! */}
-      <canvas
-        ref={bgCanvasRef}
-        data-dynamic="true"
-        className="absolute inset-0 w-full h-full z-0 pointer-events-none"
-      />
+      {/* Scoped snapshot layer for liquidGL — zero per-frame 2D redraws */}
+      <div className="hero-gl-snapshot absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <canvas
+          ref={bgCanvasRef}
+          className="w-full h-full block"
+          style={{ willChange: 'transform' }}
+        />
+      </div>
 
-      {/* Direct child 2: Full-bleed high-blur glass on mobile (zero pinched corners!),
-          centered floating Smoked Frost WebGL droplet on desktop */}
+      {/* Direct child 2: Full-bleed frosted glass on mobile, liquidGL WebGPU/WebGL lens on desktop */}
       <div
         ref={glassRef}
-        data-config={serializedConfig}
-        className={`relative z-10 w-full max-w-[1280px] ${
+        className={`hero-liquid-gl relative z-10 w-full max-w-[1280px] ${
           noWebgl || isMobile ? 'webgl-glass-panel-fallback' : ''
         } ${glassClassName}`}
         style={{
