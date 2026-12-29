@@ -107,12 +107,17 @@ export const dataDe: PortfolioDataBundle = {
   ],
   awards: [
     {
-      title: '3. Preis & Publikumspreis — MaskedMatch, Generation Thailand National Hackathon Competition',
+      title: '3. Preis (2nd Runner-Up) & Publikumspreis — MaskedMatch, Generation Thailand Hackathon',
       year: '2026',
-      image: '/assets/images/logo-generation.svg',
+      image: '/assets/images/project-maskedmatch-4.jpg',
+      extraImages: [
+        '/assets/images/project-maskedmatch-5.jpg',
+        '/assets/images/project-maskedmatch-6.jpg',
+      ],
       details: [
-        'Architektur und Bereitstellung einer Blind-Recruiting-Webanwendung auf Vercel innerhalb von 72 Stunden.',
-        'Entwicklung des Kern-Recruiter-Portals und dynamischer Dashboard-Abläufe gegen Voreingenommenheit im Recruiting.',
+        'Team „แหกกระท้อน“ (Haek Kra-thon) — Gewinn des 3. Preises (10.000 THB) & Publikumspreises im 72-Stunden-Hackathon (28.–30. Aug.).',
+        'Rolle als Lead Web Developer / Tech Lead: Architektur, Aufbau und Live-Deployment des Blind-Recruiting-Portals auf Vercel.',
+        'Unterstützt von Generation Thailand, MHESI, JobThai, ShakeSphere, MFEC, Microsoft und Canva.',
       ],
     },
     {
@@ -179,23 +184,31 @@ export const dataDe: PortfolioDataBundle = {
       id: 'maskedmatch',
       title: 'MaskedMatch — Blind-Recruiting-Plattform',
       category: 'Full-Stack-Webanwendung',
-      image: '/assets/images/project-maskedmatch.svg',
+      image: '/assets/images/project-maskedmatch.jpg',
+      extraImages: [
+        '/assets/images/project-maskedmatch-2.jpg',
+        '/assets/images/project-maskedmatch-3.jpg',
+        '/assets/images/project-maskedmatch-4.jpg',
+        '/assets/images/project-maskedmatch-5.jpg',
+        '/assets/images/project-maskedmatch-6.jpg',
+        '/assets/images/project-maskedmatch-7.jpg',
+      ],
       description:
-        '3. Preis & Publikumspreis — Generation Thailand National Hackathon 2026. Innerhalb von 72 Stunden entwickelte und auf Vercel bereitgestellte Blind-Recruiting-Webanwendung gegen Voreingenommenheit.',
+        '3. Preis & Publikumspreis — Generation Thailand Hackathon 2026 (Team „แหกกระท้อน“ / Haek Kra-thon). Als Tech Lead in 72 Stunden entwickelt und auf Vercel veröffentlicht. Live-Demo: https://lnkd.in/gXdisc8U',
       richContent: [
         { type: 'h3', text: 'Zielsetzung' },
         {
           type: 'p',
-          text: 'Konzeption und Live-Bereitstellung einer Skill-First Blind-Recruiting-Plattform innerhalb von 72 Stunden beim Generation Thailand National Hackathon 2026 zur fairen Förderung von Berufseinsteigern.',
+          text: 'Während des 3-tägigen Hackathons (28.–30. Aug.) entwickelte Team „แหกกระท้อน“ (Haek Kra-thon) MaskedMatch, um Vorurteile im Recruiting abzubauen und Berufseinsteiger über Skill-First Blind Matching zu fördern. Live-Recruiter-Demo: https://lnkd.in/gXdisc8U',
         },
         { type: 'h3', text: 'Wichtige Merkmale' },
         {
           type: 'ul',
           items: [
-            'Auszeichnung: 3. Preis und Publikumspreis beim Generation Thailand National Hackathon Competition 2026.',
-            '72-Stunden-Release: End-to-End-Architektur und Deployment auf Vercel unter Zeitdruck.',
-            'Vorurteilsfreies Screening: Das Recruiter-Portal blendet persönliche Daten im Erstscreening aus.',
-            'Dynamische Dashboards: Übersichtliche Matching-Flows und schnelle Bewertungs-Pipelines.',
+            'Doppel-Auszeichnung: 3. Preis (10.000 THB) und Publikumspreis beim Generation Thailand Hackathon 2026.',
+            'Lead Web Dev / Tech Lead: Responsive Next.js- & React-App von Grund auf entwickelt und in 72 Std. auf Vercel deployed.',
+            'Two-Sided Swipe & KI-Assessment: CV-zu-JD-Vergleich, 11 KI-Szenariofragen und vorurteilsfreies Swipe-Matching.',
+            'Starkes Partner-Netzwerk: Vorgestellt vor Generation Thailand, MHESI, JobThai, ShakeSphere, MFEC, Microsoft und Canva.',
           ],
         },
         { type: 'h3', text: 'Ablauf' },

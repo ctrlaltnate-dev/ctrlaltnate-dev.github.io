@@ -107,12 +107,17 @@ export const dataEn: PortfolioDataBundle = {
   ],
   awards: [
     {
-      title: '3rd Prize & Popular Vote — MaskedMatch, Generation Thailand National Hackathon Competition',
+      title: '2nd Runner-Up (3rd Place) & Popular Vote — MaskedMatch, Generation Thailand Hackathon',
       year: '2026',
-      image: '/assets/images/logo-generation.svg',
+      image: '/assets/images/project-maskedmatch-4.jpg',
+      extraImages: [
+        '/assets/images/project-maskedmatch-5.jpg',
+        '/assets/images/project-maskedmatch-6.jpg',
+      ],
       details: [
-        'Architected and deployed a blind recruitment web application on Vercel within 72 hours.',
-        'Built the core recruiter portal and dynamic dashboard flows to eliminate hiring bias through a skill-first approach.',
+        'Team "แหกกระท้อน" (Haek Kra-thon) — won 2nd Runner-Up (10,000 THB) & Popular Vote Award during Aug 28–30 (72-hour hackathon).',
+        'Served as Lead Web Developer / Tech Lead: architected, built, and deployed the blind recruitment recruiter portal on Vercel.',
+        'Supported by Generation Thailand, MHESI, JobThai, ShakeSphere, MFEC, Microsoft, and Canva.',
       ],
     },
     {
@@ -179,23 +184,31 @@ export const dataEn: PortfolioDataBundle = {
       id: 'maskedmatch',
       title: 'MaskedMatch — Blind Recruitment Platform',
       category: 'Full-Stack Web Application',
-      image: '/assets/images/project-maskedmatch.svg',
+      image: '/assets/images/project-maskedmatch.jpg',
+      extraImages: [
+        '/assets/images/project-maskedmatch-2.jpg',
+        '/assets/images/project-maskedmatch-3.jpg',
+        '/assets/images/project-maskedmatch-4.jpg',
+        '/assets/images/project-maskedmatch-5.jpg',
+        '/assets/images/project-maskedmatch-6.jpg',
+        '/assets/images/project-maskedmatch-7.jpg',
+      ],
       description:
-        '3rd Prize & Popular Vote — Generation Thailand National Hackathon 2026. Architected and deployed a blind recruitment web app on Vercel within 72 hours to eliminate hiring bias.',
+        '2nd Runner-Up & Popular Vote Award — Generation Thailand Hackathon 2026 (Team "แหกกระท้อน" / Haek Kra-thon). Led web architecture as Tech Lead to ship a skill-first blind recruitment portal on Vercel in 72 hours. Live demo: https://lnkd.in/gXdisc8U',
       richContent: [
         { type: 'h3', text: 'Objective' },
         {
           type: 'p',
-          text: 'Design and ship a skill-first blind recruitment platform in 72 hours during the Generation Thailand National Hackathon 2026, empowering fresh graduates by hiding personal identifiers during early screening.',
+          text: 'Over an intense 3-day hackathon (Aug 28–30), Team "แหกกระท้อน" (Haek Kra-thon) built MaskedMatch to eliminate hiring bias and empower fresh graduates through skill-first, blind matching before revealing candidate identities. Live recruiter demo: https://lnkd.in/gXdisc8U',
         },
         { type: 'h3', text: 'Key Highlights' },
         {
           type: 'ul',
           items: [
-            'Award Winner: Earned 3rd Prize and Popular Vote at Generation Thailand National Hackathon Competition 2026.',
-            '72-Hour Ship: Architected, built, and deployed end-to-end on Vercel under strict hackathon deadlines.',
-            'Bias-Free Screening: Recruiter portal masks candidate identities to prioritize verified technical skills.',
-            'Dynamic Dashboards: Streamlined matching flows and real-time review pipelines for recruiters.',
+            'Two Awards Won: Earned 2nd Runner-Up (10,000 THB) and Popular Vote Award at Generation Thailand Hackathon 2026.',
+            'Lead Web Dev / Tech Lead: Architected the responsive Next.js & React app from scratch and deployed live on Vercel in 72 hours.',
+            'Two-Sided Swipe & AI Assessment: Features CV-to-JD comparison, 11-question AI scenario assessments, and bias-free swipe matching.',
+            'Partner Ecosystem: Presented before Generation Thailand, MHESI, JobThai, ShakeSphere, MFEC, Microsoft, and Canva.',
           ],
         },
         { type: 'h3', text: 'Workflow' },

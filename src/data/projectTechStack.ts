@@ -19,12 +19,13 @@ export interface ProjectStackSpec {
  */
 export const PROJECT_TECH_STACK: Record<string, ProjectStackSpec> = {
   maskedmatch: {
-    shortTags: ['Hackathon', 'Full-Stack', 'Vercel', '2026'],
+    shortTags: ['Hackathon', 'Next.js', 'AI', 'Vercel'],
     groups: [
       {
         labelEn: 'Frontend & UI',
         labelDe: 'Frontend & UI',
         items: [
+          { name: 'Next.js', icon: '/assets/images/logo-tech-nextjs.svg' },
           { name: 'React', icon: '/assets/images/logo-tech-react.svg' },
           { name: 'Tailwind CSS', icon: '/assets/images/logo-tech-tailwind.svg' },
           { name: 'TypeScript', icon: '/assets/images/logo-tech-typescript.svg' },
