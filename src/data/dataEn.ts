@@ -437,7 +437,7 @@ export const dataEn: PortfolioDataBundle = {
     },
     {
       title: 'IT Systems',
-      description: 'I have experience with printers & RFID-based systems, user access control, and event tech setup.',
+      description: 'Hands-on across hardware maintenance, CCTV installation, enterprise printer access control, and live event lighting, audio & stage AV setup.',
       icon: 'it-systems',
     },
     {

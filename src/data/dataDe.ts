@@ -437,7 +437,7 @@ export const dataDe: PortfolioDataBundle = {
     },
     {
       title: 'IT-Systeme',
-      description: 'Ich verfüge über Erfahrung mit Druckern und RFID-Systemen, Benutzerzugriffskontrolle und Veranstaltungstechnik.',
+      description: 'Praktische Erfahrung in Hardware-Wartung, CCTV-Installation, Druckerrechte-Verwaltung sowie Licht-, Ton- und Bühnentechnik für Events.',
       icon: 'it-systems',
     },
     {

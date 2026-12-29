@@ -44,7 +44,7 @@ import {
 const SERVICE_TAGS: Record<string, string[]> = {
   iot: ['Raspberry Pi', 'ESP32', 'ADS1293', 'KiCad PCB', 'MPU-6050'],
   programming: ['Python', 'C/C++', 'React', 'Swift', 'Kotlin'],
-  'it-systems': ['RFID RC522', 'MikroTik', 'Access Control', 'Print Ops'],
+  'it-systems': ['CCTV / NVR', 'Print Access', 'Event AV/DMX', 'OS & Firmware'],
   'software-tools': ['VS Code', 'KiCad', 'Photoshop', 'Final Cut Pro'],
 };
 
@@ -202,8 +202,8 @@ export function AboutView() {
       de: 'Durchgängige Entwicklung von Python-KI-/DSP-Modellen, C/C++-Embedded-Treibern, React/TypeScript-Webapps sowie Swift-/Kotlin-Mobilapps.',
     },
     'it-systems': {
-      en: 'Proven infrastructure reliability: RFID access control, secure print automation, MikroTik networking, and exhibition/event AV systems.',
-      de: 'Bewährte Infrastruktur-Zuverlässigkeit: RFID-Zugangskontrolle, sichere Drucksysteme, MikroTik-Netzwerke und Multimedia-Eventtechnik.',
+      en: 'Also experienced in electronics servicing, clean Windows OS imaging/rebuilds, and flashing firmware updates on mobile & handheld devices.',
+      de: 'Zudem erfahren in Elektronik-Instandhaltung, Windows-Neuinstallation/Imaging sowie Firmware-Updates für Mobil- und Handheld-Geräte.',
     },
     'software-tools': {
       en: 'Production-grade workflow across VS Code, KiCad schematic/PCB CAD, Adobe Photoshop & Lightroom retouching, and Final Cut Pro post-production.',

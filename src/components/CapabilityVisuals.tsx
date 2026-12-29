@@ -487,12 +487,12 @@ export function ITSystemsTrendGraph() {
   const BLOCKS = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
 
   const SERVICES = [
-    { name: 'rfid-authd', proto: 'ISO-14443A', msg: 'badge_uid=A4:9F auth=grant rtt=11ms', tag: 'OK' },
-    { name: 'vlan-router', proto: '802.1Q', msg: 'trunk=eth0.20 gw=10.0.1.1 loss=0.0%', tag: 'UP' },
-    { name: 'cups-spoold', proto: 'IPP/TLS', msg: 'queue=0 jobs=48/48 tls=1.3', tag: 'OK' },
-    { name: 'mqtt-broker', proto: 'TCP:1883', msg: 'clients=14 pub=240/s qos=1', tag: 'RX' },
-    { name: 'snmp-watch', proto: 'UDP:161', msg: 'temp=38C mem=41% load=0.34', tag: 'OK' },
-    { name: 'av-matrixd', proto: 'OSC/UDP', msg: 'ch=1..8 sync=locked drift=0.2ms', tag: 'SYNC' },
+    { name: 'cctv-nvr', proto: 'RTSP/PoE', msg: 'cams=8/8 rec=h265 loss=0.0%', tag: 'REC' },
+    { name: 'print-auth', proto: 'IPP/LDAP', msg: 'policy=rbac queue=0 jobs=42', tag: 'OK' },
+    { name: 'dmx-audio', proto: 'Art-Net', msg: 'u=1 ch=512 foh=locked 0.2ms', tag: 'SYNC' },
+    { name: 'win-deploy', proto: 'PXE/WIM', msg: 'img=win11-pro drivers=ok 100%', tag: 'DONE' },
+    { name: 'fw-flasher', proto: 'USB/DFU', msg: 'handheld=v2.4.1 crc32=pass', tag: 'OK' },
+    { name: 'hw-repair', proto: 'PSU/DIAG', msg: 'rail=12.0V esr=ok temp=36C', tag: 'PASS' },
   ];
 
   useEffect(() => {
