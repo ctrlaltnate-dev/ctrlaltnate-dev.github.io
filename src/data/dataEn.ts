@@ -338,8 +338,9 @@ export const dataEn: PortfolioDataBundle = {
       id: 'kidsalarm',
       title: 'KidsAlarm (Child-In-Van Alarm)',
       category: 'IoT & Image Processing',
-      image: '/assets/images/project-kidsalarm.jpg',
+      image: '/assets/images/project-kidsalarm-logo.svg',
       extraImages: [
+        '/assets/images/project-kidsalarm.jpg',
         '/assets/images/project-kidsalarm-2.jpg',
         '/assets/images/project-kidsalarm-3.jpg',
         '/assets/images/project-kidsalarm-4.jpg',
@@ -387,8 +388,9 @@ export const dataEn: PortfolioDataBundle = {
       id: 'student-checker',
       title: 'Student Checker System with RFID + WebApp',
       category: 'Cloud IoT & RFID System',
-      image: '/assets/images/project-studentchecker.jpg',
+      image: '/assets/images/project-studentchecker-logo.svg',
       extraImages: [
+        '/assets/images/project-studentchecker.jpg',
         '/assets/images/project-studentchecker-2.jpg',
         '/assets/images/project-studentchecker-3.jpg',
       ],
@@ -437,8 +439,9 @@ export const dataEn: PortfolioDataBundle = {
       id: 'smart-guide',
       title: 'Smart Guide – Hospital Navigation',
       category: 'Embedded BLE & Navigation',
-      image: '/assets/images/project-smartguide.jpg',
+      image: '/assets/images/project-smartguide-logo.svg',
       extraImages: [
+        '/assets/images/project-smartguide.jpg',
         '/assets/images/project-smartguide-2.jpg',
         '/assets/images/project-smartguide-3.jpg',
       ],
@@ -495,8 +498,9 @@ export const dataEn: PortfolioDataBundle = {
       id: 'smartcane',
       title: 'SmartCane IoT Assistive Device',
       category: 'Assistive IoT System',
-      image: '/assets/images/project-smartcane.jpg',
-      extraImages: ['/assets/images/project-smartcane-2.jpg'],
+      image: '/assets/images/project-smartcane-logo.svg',
+      extraImages: [
+        '/assets/images/project-smartcane.jpg','/assets/images/project-smartcane-2.jpg'],
       description:
         "IoT-based smart assistive system designed to monitor a user's real-time location, fall detection, and safety status via geofencing.",
       richContent: [

@@ -339,8 +339,9 @@ export const dataDe: PortfolioDataBundle = {
       id: 'kidsalarm',
       title: 'KidsAlarm (Kind-im-Auto-Alarm)',
       category: 'IoT & Bildverarbeitung',
-      image: '/assets/images/project-kidsalarm.jpg',
+      image: '/assets/images/project-kidsalarm-logo.svg',
       extraImages: [
+        '/assets/images/project-kidsalarm.jpg',
         '/assets/images/project-kidsalarm-2.jpg',
         '/assets/images/project-kidsalarm-3.jpg',
         '/assets/images/project-kidsalarm-4.jpg',
@@ -388,8 +389,9 @@ export const dataDe: PortfolioDataBundle = {
       id: 'student-checker',
       title: 'Student Checker System mit RFID + WebApp',
       category: 'Cloud IoT & RFID-System',
-      image: '/assets/images/project-studentchecker.jpg',
+      image: '/assets/images/project-studentchecker-logo.svg',
       extraImages: [
+        '/assets/images/project-studentchecker.jpg',
         '/assets/images/project-studentchecker-2.jpg',
         '/assets/images/project-studentchecker-3.jpg',
       ],
@@ -438,8 +440,9 @@ export const dataDe: PortfolioDataBundle = {
       id: 'smart-guide',
       title: 'Smart Guide – Krankenhaus-Navigation',
       category: 'Embedded BLE & Navigation',
-      image: '/assets/images/project-smartguide.jpg',
+      image: '/assets/images/project-smartguide-logo.svg',
       extraImages: [
+        '/assets/images/project-smartguide.jpg',
         '/assets/images/project-smartguide-2.jpg',
         '/assets/images/project-smartguide-3.jpg',
       ],
@@ -496,8 +499,9 @@ export const dataDe: PortfolioDataBundle = {
       id: 'smartcane',
       title: 'SmartCane IoT-Assistenzgerät',
       category: 'Assistenz-IoT-System',
-      image: '/assets/images/project-smartcane.jpg',
-      extraImages: ['/assets/images/project-smartcane-2.jpg'],
+      image: '/assets/images/project-smartcane-logo.svg',
+      extraImages: [
+        '/assets/images/project-smartcane.jpg','/assets/images/project-smartcane-2.jpg'],
       description:
         'IoT-basiertes intelligentes Assistenzsystem zur Überwachung des Echtzeit-Standorts eines Benutzers, Sturzerkennung und Sicherheitsstatus über Geofencing.',
       richContent: [

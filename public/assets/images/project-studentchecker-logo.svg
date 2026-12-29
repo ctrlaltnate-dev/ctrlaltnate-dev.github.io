@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#41206b"/>
+      <stop offset="55%" stop-color="#2a1548"/>
+      <stop offset="100%" stop-color="#140a24"/>
+    </linearGradient>
+    <radialGradient id="sc-glow" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#140a24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sc-bg)"/>
+  <rect width="800" height="600" fill="url(#sc-glow)"/>
+  <!-- Subtle dot pattern -->
+  <g fill="#ffffff" fill-opacity="0.06">
+    <circle cx="120" cy="120" r="3"/><circle cx="200" cy="120" r="3"/><circle cx="600" cy="120" r="3"/><circle cx="680" cy="120" r="3"/>
+    <circle cx="120" cy="480" r="3"/><circle cx="200" cy="480" r="3"/><circle cx="600" cy="480" r="3"/><circle cx="680" cy="480" r="3"/>
+  </g>
+  <!-- RFID Card + NFC Waves + Green Check badge -->
+  <g transform="translate(400, 224)">
+    <!-- NFC card body -->
+    <rect x="-102" y="-66" width="204" height="132" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#e9d5ff" stroke-width="5"/>
+    <!-- Card chip -->
+    <rect x="-74" y="-20" width="42" height="32" rx="6" fill="none" stroke="#e9d5ff" stroke-width="3.5"/>
+    <path d="M -60 -20 V12 M -46 -20 V12 M -74 -4 H-32" stroke="#e9d5ff" stroke-width="2.2" opacity="0.75"/>
+    <!-- Contactless wave arcs -->
+    <path d="M 10 -18 A 24 24 0 0 1 10 18" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 24 -30 A 40 40 0 0 1 24 30" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M 38 -42 A 56 56 0 0 1 38 42" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <!-- Verified green check badge -->
+    <circle cx="88" cy="54" r="32" fill="#12c244" stroke="#24123d" stroke-width="6"/>
+    <path d="M 74 54 L 84 64 L 103 44" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="400" y="424" fill="#ffffff" font-family="'Barlow Condensed', 'Impact', system-ui, sans-serif" font-size="108" font-weight="900" font-style="italic" text-anchor="middle" letter-spacing="1">CHECKER<tspan fill="#4aff77">PI</tspan></text>
+  <text x="400" y="466" fill="#e9d5ff" fill-opacity="0.85" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" letter-spacing="3.5" text-anchor="middle">CLOUD RFID · STUDENT ATTENDANCE</text>
+  <g transform="translate(400, 514)">
+    <rect x="-140" y="-15" width="280" height="30" rx="15" fill="#12c244" fill-opacity="0.18" stroke="#4aff77" stroke-opacity="0.5"/>
+    <text y="5" fill="#4aff77" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">FIREBASE · REACT · REALTIME</text>
+  </g>
+</svg>
