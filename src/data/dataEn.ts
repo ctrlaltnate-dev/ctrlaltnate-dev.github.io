@@ -21,7 +21,7 @@ export const dataEn: PortfolioDataBundle = {
       company: 'Generation Thailand',
       role: 'Junior Software Developer Learner (Cohort #13)',
       period: 'Oct 2026',
-      logo: '/assets/images/logo-generation.svg',
+      logo: '/assets/images/logo-generation.jpg',
       details: [
         'Finished a 12-week software bootcamp focused on practical full-stack web engineering (Cohort #13).',
         'Created web applications in small groups using React, Node.js, Express, and PostgreSQL/MongoDB.',
