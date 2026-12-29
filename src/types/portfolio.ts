@@ -59,6 +59,7 @@ export interface ProjectItem {
   category: string;
   image: string;
   extraImages?: string[];
+  liveUrl?: string;
   description: string;
   richContent: RichContentBlock[];
 }

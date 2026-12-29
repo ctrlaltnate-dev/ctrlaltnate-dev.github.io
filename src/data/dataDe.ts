@@ -197,13 +197,14 @@ export const dataDe: PortfolioDataBundle = {
         '/assets/images/project-maskedmatch-8.jpg',
         '/assets/images/project-maskedmatch-9.jpg',
       ],
+      liveUrl: 'https://lnkd.in/gXdisc8U',
       description:
-        '3. Preis & Publikumspreis — Generation Thailand Hackathon 2026 (Team „แหกกระท้อน“ / Haek Kra-thon). Als Tech Lead in 72 Stunden entwickelt und auf Vercel veröffentlicht. Live-Demo: https://lnkd.in/gXdisc8U',
+        '3. Preis & Publikumspreis — Generation Thailand Hackathon 2026 (Team „แหกกระท้อน“ / Haek Kra-thon). Als Tech Lead in 72 Stunden entwickelt und auf Vercel veröffentlicht.',
       richContent: [
         { type: 'h3', text: 'Zielsetzung' },
         {
           type: 'p',
-          text: 'Während des 3-tägigen Hackathons (28.–30. Aug.) entwickelte Team „แหกกระท้อน“ (Haek Kra-thon) MaskedMatch, um Vorurteile im Recruiting abzubauen und Berufseinsteiger über Skill-First Blind Matching zu fördern. Live-Recruiter-Demo: https://lnkd.in/gXdisc8U',
+          text: 'Während des 3-tägigen Hackathons (28.–30. Aug.) entwickelte Team „แหกกระท้อน“ (Haek Kra-thon) MaskedMatch, um Vorurteile im Recruiting abzubauen und Berufseinsteiger über Skill-First Blind Matching zu fördern.',
         },
         { type: 'h3', text: 'Wichtige Merkmale' },
         {
@@ -237,13 +238,14 @@ export const dataDe: PortfolioDataBundle = {
         '/assets/images/project-that-tae-2.jpg',
         '/assets/images/project-that-tae-3.jpg',
       ],
+      liveUrl: 'https://thattae.vercel.app/',
       description:
-        'Responsive Thai-Kochset-E-Commerce-Plattform mit React, Node.js, Express, MongoDB und Tailwind CSS — Generation Thailand Cohort #13 Team-Projekt 2026. Live: https://thattae.vercel.app/',
+        'Responsive Thai-Kochset-E-Commerce-Plattform mit React, Node.js, Express, MongoDB und Tailwind CSS — Generation Thailand Cohort #13 Team-Projekt 2026.',
       richContent: [
         { type: 'h3', text: 'Zielsetzung' },
         {
           type: 'p',
-          text: 'Entwicklung einer vollständigen Full-Stack-E-Commerce-Plattform für Thai-Kochsets nach Elementenlehre mit Authentifizierung, Element-Quiz & Identity Pass, Produktkatalog, Warenkorbverwaltung und Checkout. Live-Demo: https://thattae.vercel.app/',
+          text: 'Entwicklung einer vollständigen Full-Stack-E-Commerce-Plattform für Thai-Kochsets nach Elementenlehre mit Authentifizierung, Element-Quiz & Identity Pass, Produktkatalog, Warenkorbverwaltung und Checkout.',
         },
         { type: 'h3', text: 'Wichtige Merkmale' },
         {

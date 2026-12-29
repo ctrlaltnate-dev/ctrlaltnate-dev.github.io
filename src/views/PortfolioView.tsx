@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Bluetooth,
   Cpu,
+  ExternalLink,
   LayoutGrid,
   RotateCcw,
   Search,
@@ -289,11 +290,18 @@ export function PortfolioView() {
             {filtered.map((project) => {
               const tags = PROJECT_TECH_STACK[project.id]?.shortTags || [];
               return (
-                <button
+                <div
                   key={project.id}
                   data-project-card
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedProject(project);
+                    }
+                  }}
                   className="lg-surface lg-surface-interactive rounded-[28px] overflow-hidden flex flex-col text-left group cursor-pointer h-full w-full"
                 >
                   {/* Pure unobstructed photo */}
@@ -336,14 +344,32 @@ export function PortfolioView() {
                     </div>
 
                     <div
-                      className="pt-4 border-t flex items-center justify-between font-mono-tech text-[11px] font-semibold uppercase tracking-wider accent-text"
+                      className="pt-4 border-t flex items-center justify-between gap-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider"
                       style={{ borderColor: 'var(--border)' }}
                     >
-                      <span>{t.portfolio.viewCaseStudy}</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      <span className="inline-flex items-center gap-1.5 accent-text">
+                        <span>{t.portfolio.viewCaseStudy}</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10.5px] font-bold tracking-wider transition-transform duration-200 hover:scale-[1.03] shrink-0"
+                          style={{
+                            backgroundColor: 'var(--accent)',
+                            color: 'var(--accent-ink)',
+                          }}
+                        >
+                          <span>Live Demo</span>
+                          <ExternalLink className="w-3 h-3" strokeWidth={2.5} />
+                        </a>
+                      )}
                     </div>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>

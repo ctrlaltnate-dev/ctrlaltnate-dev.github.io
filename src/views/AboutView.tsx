@@ -7,6 +7,7 @@ import {
   Camera,
   Clock,
   Cpu,
+  ExternalLink,
   Facebook,
   Github,
   Globe,
@@ -846,10 +847,17 @@ export function AboutView() {
             {data.projectsData.slice(0, 3).map((project) => {
               const tags = PROJECT_TECH_STACK[project.id]?.shortTags || [];
               return (
-                <button
+                <div
                   key={project.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedProject(project);
+                    }
+                  }}
                   className="lg-surface lg-surface-interactive rounded-2xl sm:rounded-3xl overflow-hidden text-left group cursor-pointer flex flex-col"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -883,8 +891,26 @@ export function AboutView() {
                     <p className="text-[13.5px] sm:text-[14px] leading-relaxed line-clamp-2 m-0" style={{ color: 'var(--ink-secondary)' }}>
                       {project.description}
                     </p>
+                    {project.liveUrl && (
+                      <div className="pt-2.5 mt-1 border-t flex items-center justify-end" style={{ borderColor: 'var(--border)' }}>
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono-tech text-[10px] font-bold uppercase tracking-wider transition-transform duration-200 hover:scale-[1.03]"
+                          style={{
+                            backgroundColor: 'var(--accent)',
+                            color: 'var(--accent-ink)',
+                          }}
+                        >
+                          <span>Live Demo</span>
+                          <ExternalLink className="w-3 h-3" strokeWidth={2.5} />
+                        </a>
+                      </div>
+                    )}
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>

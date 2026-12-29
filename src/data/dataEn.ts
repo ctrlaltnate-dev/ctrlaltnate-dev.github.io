@@ -196,13 +196,14 @@ export const dataEn: PortfolioDataBundle = {
         '/assets/images/project-maskedmatch-8.jpg',
         '/assets/images/project-maskedmatch-9.jpg',
       ],
+      liveUrl: 'https://lnkd.in/gXdisc8U',
       description:
-        '2nd Runner-Up & Popular Vote Award — Generation Thailand Hackathon 2026 (Team "แหกกระท้อน" / Haek Kra-thon). Led web architecture as Tech Lead to ship a skill-first blind recruitment portal on Vercel in 72 hours. Live demo: https://lnkd.in/gXdisc8U',
+        '2nd Runner-Up & Popular Vote Award — Generation Thailand Hackathon 2026 (Team "แหกกระท้อน" / Haek Kra-thon). Led web architecture as Tech Lead to ship a skill-first blind recruitment portal on Vercel in 72 hours.',
       richContent: [
         { type: 'h3', text: 'Objective' },
         {
           type: 'p',
-          text: 'Over an intense 3-day hackathon (Aug 28–30), Team "แหกกระท้อน" (Haek Kra-thon) built MaskedMatch to eliminate hiring bias and empower fresh graduates through skill-first, blind matching before revealing candidate identities. Live recruiter demo: https://lnkd.in/gXdisc8U',
+          text: 'Over an intense 3-day hackathon (Aug 28–30), Team "แหกกระท้อน" (Haek Kra-thon) built MaskedMatch to eliminate hiring bias and empower fresh graduates through skill-first, blind matching before revealing candidate identities.',
         },
         { type: 'h3', text: 'Key Highlights' },
         {
@@ -236,13 +237,14 @@ export const dataEn: PortfolioDataBundle = {
         '/assets/images/project-that-tae-2.jpg',
         '/assets/images/project-that-tae-3.jpg',
       ],
+      liveUrl: 'https://thattae.vercel.app/',
       description:
-        'Responsive Thai elemental cooking kit e-commerce platform built with React, Node.js, Express, MongoDB, and Tailwind CSS — Generation Thailand Cohort #13 Team Project 2026. Live: https://thattae.vercel.app/',
+        'Responsive Thai elemental cooking kit e-commerce platform built with React, Node.js, Express, MongoDB, and Tailwind CSS — Generation Thailand Cohort #13 Team Project 2026.',
       richContent: [
         { type: 'h3', text: 'Objective' },
         {
           type: 'p',
-          text: 'Build a complete full-stack e-commerce web platform for Thai traditional element-based cooking kits featuring user authentication, elemental quiz & Identity Pass, product catalog, cart management, and checkout flows. Live demo: https://thattae.vercel.app/',
+          text: 'Build a complete full-stack e-commerce web platform for Thai traditional element-based cooking kits featuring user authentication, elemental quiz & Identity Pass, product catalog, cart management, and checkout flows.',
         },
         { type: 'h3', text: 'Key Highlights' },
         {

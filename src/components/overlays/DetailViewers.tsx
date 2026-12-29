@@ -24,6 +24,7 @@ import {
   Cpu,
   CreditCard,
   Database,
+  ExternalLink,
   FileCode2,
   Fingerprint,
   Flame,
@@ -537,18 +538,18 @@ function highlightText(text: string, headline = false): React.ReactNode {
             isMetric
               ? 'font-bold px-1.5 py-[1px] rounded-md'
               : headline
-              ? 'font-black italic'
-              : 'font-semibold'
+                ? 'font-black italic'
+                : 'font-semibold'
           }
           style={
             isMetric
               ? {
-                  backgroundColor: 'rgba(var(--accent-rgb), 0.18)',
-                  color: 'var(--accent)',
-                }
+                backgroundColor: 'rgba(var(--accent-rgb), 0.18)',
+                color: 'var(--accent)',
+              }
               : headline
-              ? { color: 'var(--accent)' }
-              : { color: 'var(--ink)' }
+                ? { color: 'var(--accent)' }
+                : { color: 'var(--ink)' }
           }
         >
           {part}
@@ -837,9 +838,8 @@ function WorkflowSection({
                     {title}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
+                    className={`w-4 h-4 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
+                      }`}
                     style={{ color: isOpen ? 'var(--accent)' : 'var(--ink-muted)' }}
                   />
                 </div>
@@ -1034,9 +1034,8 @@ function renderBentoCopy(
         return (
           <span
             key={pIdx}
-            className={`inline-block px-1.5 py-[1px] mx-[2px] font-black text-[1.16em] leading-[1.12] tracking-tight ${
-              italicMode ? 'font-display italic uppercase' : ''
-            }`}
+            className={`inline-block px-1.5 py-[1px] mx-[2px] font-black text-[1.16em] leading-[1.12] tracking-tight ${italicMode ? 'font-display italic uppercase' : ''
+              }`}
             style={{ ...chipStyle(), transform: `rotate(${pIdx % 2 === 0 ? -0.9 : 0.7}deg)` }}
           >
             {part}
@@ -1046,16 +1045,15 @@ function renderBentoCopy(
       return (
         <strong
           key={pIdx}
-          className={`font-black text-[1.16em] leading-[1.1] tracking-tight ${
-            italicMode ? 'font-display italic' : ''
-          }`}
+          className={`font-black text-[1.16em] leading-[1.1] tracking-tight ${italicMode ? 'font-display italic' : ''
+            }`}
           style={{
             color:
               tone === 'contrast'
                 ? isLight ? '#22f05a' : '#095d22'
                 : tone === 'accent'
-                ? isLight ? '#060d07' : '#ffffff'
-                : 'var(--accent)',
+                  ? isLight ? '#060d07' : '#ffffff'
+                  : 'var(--accent)',
           }}
         >
           {part}
@@ -1139,13 +1137,12 @@ function renderRichSections(blocks: RichContentBlock[], isLight: boolean, langua
                 key={idx}
                 data-bento-reveal
                 data-bento-idx={idx}
-                className={`group relative overflow-hidden rounded-[24px] border ${bentoColClass(slot.col, slot.row)} ${
-                  isTall
+                className={`group relative overflow-hidden rounded-[24px] border ${bentoColClass(slot.col, slot.row)} ${isTall
                     ? 'p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[186px]'
                     : isWide
-                    ? 'p-4 sm:p-5 flex flex-col justify-end gap-2 min-h-[104px]'
-                    : 'p-3.5 sm:p-4 flex flex-col justify-between gap-3 min-h-[100px]'
-                }`}
+                      ? 'p-4 sm:p-5 flex flex-col justify-end gap-2 min-h-[104px]'
+                      : 'p-3.5 sm:p-4 flex flex-col justify-between gap-3 min-h-[100px]'
+                  }`}
                 style={{
                   borderColor: toneStyle.border,
                   backgroundColor: toneStyle.bg,
@@ -1173,17 +1170,16 @@ function renderRichSections(blocks: RichContentBlock[], isLight: boolean, langua
                 )}
 
                 <span
-                  className={`relative z-10 min-w-0 ${
-                    useDisplayFont
+                  className={`relative z-10 min-w-0 ${useDisplayFont
                       ? 'font-display italic text-[24px] sm:text-[28px] font-black leading-[1.06] tracking-tight pr-14'
                       : isTall
-                      ? 'text-[19px] sm:text-[22px] font-extrabold leading-[1.16] tracking-tight'
-                      : isWide
-                      ? 'text-[18px] sm:text-[20px] font-bold leading-[1.22] tracking-tight pr-16'
-                      : useLightBody
-                      ? 'text-[14.5px] sm:text-[15.5px] font-light leading-[1.35]'
-                      : 'text-[15px] sm:text-[16px] font-semibold leading-[1.3]'
-                  }`}
+                        ? 'text-[19px] sm:text-[22px] font-extrabold leading-[1.16] tracking-tight'
+                        : isWide
+                          ? 'text-[18px] sm:text-[20px] font-bold leading-[1.22] tracking-tight pr-16'
+                          : useLightBody
+                            ? 'text-[14.5px] sm:text-[15.5px] font-light leading-[1.35]'
+                            : 'text-[15px] sm:text-[16px] font-semibold leading-[1.3]'
+                    }`}
                   style={{ color: isFeatured ? toneStyle.text : toneStyle.muted }}
                 >
                   {hasLabel ? (
@@ -1277,9 +1273,8 @@ function AutoCarousel({
   return (
     <div data-modal-stagger className={flush ? 'w-full' : 'space-y-3'}>
       <div
-        className={`relative w-full ${aspectClass} ${
-          flush ? 'border-b' : 'rounded-2xl border'
-        } overflow-hidden group`}
+        className={`relative w-full ${aspectClass} ${flush ? 'border-b' : 'rounded-2xl border'
+          } overflow-hidden group`}
         style={{ borderColor: flush ? 'var(--border)' : 'var(--border-strong)', backgroundColor: '#090c0a' }}
       >
         <button
@@ -1341,9 +1336,8 @@ function AutoCarousel({
                     type="button"
                     onClick={() => selectSlide(idx, idx >= activeIdx ? 1 : -1)}
                     aria-label={`Slide ${idx + 1}`}
-                    className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
-                      isActive ? 'w-8 bg-white/30' : 'w-1.5 bg-white/45 hover:bg-white/75'
-                    }`}
+                    className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${isActive ? 'w-8 bg-white/30' : 'w-1.5 bg-white/45 hover:bg-white/75'
+                      }`}
                   >
                     {isActive && !paused && (
                       <span
@@ -1501,10 +1495,10 @@ export function ProjectViewer() {
         const pane = !isDesktop
           ? 'outer'
           : leftPane?.contains(tile)
-          ? 'left'
-          : rightPane?.contains(tile)
-          ? 'right'
-          : 'outer';
+            ? 'left'
+            : rightPane?.contains(tile)
+              ? 'right'
+              : 'outer';
         const vr = pane === 'left' ? leftRect : pane === 'right' ? rightRect : outerRect;
         const viewH = Math.max(vr.height, 1);
         const r = tile.getBoundingClientRect();
@@ -1621,14 +1615,31 @@ export function ProjectViewer() {
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={smoothClose}
-              aria-label={t.modal.close}
-              className="btn-close-x w-10 h-10"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {selectedProject.liveUrl && (
+                <a
+                  href={selectedProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-mono-tech text-[11px] font-bold uppercase tracking-wider transition-transform duration-200 hover:scale-[1.03]"
+                  style={{
+                    backgroundColor: 'var(--accent)',
+                    color: 'var(--accent-ink)',
+                  }}
+                >
+                  <span>Live Demo</span>
+                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={2.5} />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={smoothClose}
+                aria-label={t.modal.close}
+                className="btn-close-x w-10 h-10"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
           {/* ZERO-WASTE BENTO GRID: Flush Media + Frameless Stack | Editorial Headline + Compact Workflow */}
@@ -1732,11 +1743,10 @@ export function ProjectViewer() {
                           </div>
 
                           <div
-                            className={`flex-1 gap-2 ${
-                              spanWide
+                            className={`flex-1 gap-2 ${spanWide
                                 ? 'grid grid-cols-2 sm:grid-cols-6 sm:grid-flow-dense auto-rows-fr'
                                 : 'grid grid-cols-2 grid-flow-dense auto-rows-fr'
-                            }`}
+                              }`}
                           >
                             {group.items.map((tech, tIdx) => {
                               const tone = tones[(gIdx * 2 + tIdx) % tones.length];
@@ -1749,8 +1759,8 @@ export function ProjectViewer() {
                               const layoutCls = isHorizontal
                                 ? 'px-3 sm:px-4 py-2.5 sm:py-3.5 flex flex-row items-center gap-2.5 sm:gap-3.5 min-h-[52px] sm:min-h-[68px]'
                                 : textOnTop
-                                ? 'px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col-reverse justify-between items-start gap-2 sm:gap-3 min-h-[76px] sm:min-h-[104px]'
-                                : 'px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col justify-between items-start gap-2 sm:gap-3 min-h-[76px] sm:min-h-[104px]';
+                                  ? 'px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col-reverse justify-between items-start gap-2 sm:gap-3 min-h-[76px] sm:min-h-[104px]'
+                                  : 'px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 flex flex-col justify-between items-start gap-2 sm:gap-3 min-h-[76px] sm:min-h-[104px]';
 
                               return (
                                 <div
@@ -1770,8 +1780,8 @@ export function ProjectViewer() {
                                     const iconCls = isTallTile
                                       ? 'w-11 h-11 sm:w-20 sm:h-20'
                                       : isHorizontal
-                                      ? 'w-8 h-8 sm:w-12 sm:h-12'
-                                      : 'w-8 h-8 sm:w-[52px] sm:h-[52px]';
+                                        ? 'w-8 h-8 sm:w-12 sm:h-12'
+                                        : 'w-8 h-8 sm:w-[52px] sm:h-[52px]';
                                     const isDarkSurface =
                                       tone === 'dark' || tone === 'grey' || (!isLight && tone === 'accent') || (isLight && tone === 'contrast');
                                     const brandColor = matchBrandColor(tech.name, isDarkSurface);
