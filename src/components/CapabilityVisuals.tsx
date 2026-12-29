@@ -604,7 +604,7 @@ export function ITSystemsTrendGraph() {
   return (
     <div
       ref={opsRef}
-      className="relative rounded-2xl border overflow-hidden font-mono-tech select-none"
+      className="relative isolate rounded-2xl border overflow-hidden font-mono-tech select-none"
       style={{
         backgroundColor: '#050a06',
         borderColor: 'rgba(57, 255, 20, 0.2)',

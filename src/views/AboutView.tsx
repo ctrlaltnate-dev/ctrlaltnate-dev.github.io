@@ -789,7 +789,7 @@ export function AboutView() {
                   key={service.icon}
                   onMouseEnter={() => setHoveredService(service.icon)}
                   onMouseLeave={() => setHoveredService((p) => (p === service.icon ? null : p))}
-                  className="lg-surface rounded-2xl sm:rounded-[30px] p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6 overflow-hidden"
+                  className="relative isolate lg-surface rounded-2xl sm:rounded-[30px] p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6 overflow-hidden"
                 >
                   {/* Top: Bare SVG Icon (draws on hover!) + Title + Complete Explanation */}
                   <div className="space-y-3 sm:space-y-4">
