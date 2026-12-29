@@ -19,7 +19,7 @@ export interface ProjectStackSpec {
  */
 export const PROJECT_TECH_STACK: Record<string, ProjectStackSpec> = {
   maskedmatch: {
-    shortTags: ['Hackathon', 'Next.js', 'AI', 'Vercel'],
+    shortTags: ['Scrum Agile', 'Team', 'Next.js', 'Hackathon'],
     groups: [
       {
         labelEn: 'Frontend & UI',
@@ -43,7 +43,7 @@ export const PROJECT_TECH_STACK: Record<string, ProjectStackSpec> = {
     ],
   },
   'that-tae': {
-    shortTags: ['Full-Stack', 'E-Commerce', 'MERN', '2026'],
+    shortTags: ['Scrum Agile', 'Team', 'Full-Stack', 'MERN'],
     groups: [
       {
         labelEn: 'Frontend',

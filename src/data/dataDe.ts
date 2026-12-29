@@ -184,9 +184,9 @@ export const dataDe: PortfolioDataBundle = {
       id: 'maskedmatch',
       title: 'MaskedMatch — Blind-Recruiting-Plattform',
       category: 'Full-Stack-Webanwendung',
-      image: '/assets/images/project-maskedmatch.jpg',
+      image: '/assets/images/project-maskedmatch-logo.svg',
       extraImages: [
-        '/assets/images/project-maskedmatch-logo.svg',
+        '/assets/images/project-maskedmatch.jpg',
         '/assets/images/project-maskedmatch-2.jpg',
         '/assets/images/project-maskedmatch-3.jpg',
         '/assets/images/project-maskedmatch-4.jpg',
@@ -230,9 +230,9 @@ export const dataDe: PortfolioDataBundle = {
       id: 'that-tae',
       title: 'That-Tae — Full-Stack E-Commerce',
       category: 'Full-Stack-Webanwendung',
-      image: '/assets/images/project-that-tae.jpg',
+      image: 'https://thattae.vercel.app/assets/logo_brown_choc-BxfZMUTg.png',
       extraImages: [
-        'https://thattae.vercel.app/assets/logo_brown_choc-BxfZMUTg.png',
+        '/assets/images/project-that-tae.jpg',
         '/assets/images/project-that-tae-2.jpg',
         '/assets/images/project-that-tae-3.jpg',
       ],
