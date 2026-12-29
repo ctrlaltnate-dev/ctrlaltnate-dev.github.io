@@ -511,8 +511,6 @@ export function LiquidGlassSkills({ items }: { items: SkillEntry[] }) {
                 height: `${entry.h}px`,
                 borderRadius: entry.isSquare ? '22px' : '24px',
                 willChange: 'transform',
-                opacity: isMobile || glassReady ? 1 : 0,
-                transition: 'opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             >
               <div
