@@ -18,6 +18,61 @@ export interface ProjectStackSpec {
  * Verified tech stack per project strictly grounded in /ref/data/data_en.js.
  */
 export const PROJECT_TECH_STACK: Record<string, ProjectStackSpec> = {
+  maskedmatch: {
+    shortTags: ['Hackathon', 'Full-Stack', 'Vercel', '2026'],
+    groups: [
+      {
+        labelEn: 'Frontend & UI',
+        labelDe: 'Frontend & UI',
+        items: [
+          { name: 'React', icon: '/assets/images/logo-tech-react.svg' },
+          { name: 'Tailwind CSS', icon: '/assets/images/logo-tech-tailwind.svg' },
+          { name: 'TypeScript', icon: '/assets/images/logo-tech-typescript.svg' },
+        ],
+      },
+      {
+        labelEn: 'Deploy & Workflow',
+        labelDe: 'Deploy & Workflow',
+        items: [
+          { name: 'Vercel', icon: '/assets/images/logo-tech-vercel.svg' },
+          { name: 'GitHub', icon: '/assets/images/logo-tech-github.svg' },
+          { name: 'Figma', icon: '/assets/images/logo-tech-figma.svg' },
+        ],
+      },
+    ],
+  },
+  'that-tae': {
+    shortTags: ['Full-Stack', 'E-Commerce', 'MERN', '2026'],
+    groups: [
+      {
+        labelEn: 'Frontend',
+        labelDe: 'Frontend',
+        items: [
+          { name: 'React', icon: '/assets/images/logo-tech-react.svg' },
+          { name: 'Tailwind CSS', icon: '/assets/images/logo-tech-tailwind.svg' },
+          { name: 'JavaScript', icon: '/assets/images/logo-tech-javascript.svg' },
+        ],
+      },
+      {
+        labelEn: 'Backend & DB',
+        labelDe: 'Backend & DB',
+        items: [
+          { name: 'Node.js', icon: '/assets/images/logo-tech-nodejs.svg' },
+          { name: 'Express.js', icon: '/assets/images/logo-tech-express.svg' },
+          { name: 'MongoDB', icon: '/assets/images/logo-tech-mongodb.svg' },
+        ],
+      },
+      {
+        labelEn: 'Tools',
+        labelDe: 'Werkzeuge',
+        items: [
+          { name: 'GitHub', icon: '/assets/images/logo-tech-github.svg' },
+          { name: 'Postman', icon: '/assets/images/logo-tech-postman.svg' },
+          { name: 'REST APIs' },
+        ],
+      },
+    ],
+  },
   'ecg-ai': {
     shortTags: ['IoT', 'Edge AI', 'PCB', 'Swift'],
     groups: [

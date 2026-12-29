@@ -176,6 +176,76 @@ export const dataEn: PortfolioDataBundle = {
   ],
   projectsData: [
     {
+      id: 'maskedmatch',
+      title: 'MaskedMatch — Blind Recruitment Platform',
+      category: 'Full-Stack Web Application',
+      image: '/assets/images/project-maskedmatch.svg',
+      description:
+        '3rd Prize & Popular Vote — Generation Thailand National Hackathon 2026. Architected and deployed a blind recruitment web app on Vercel within 72 hours to eliminate hiring bias.',
+      richContent: [
+        { type: 'h3', text: 'Objective' },
+        {
+          type: 'p',
+          text: 'Design and ship a skill-first blind recruitment platform in 72 hours during the Generation Thailand National Hackathon 2026, empowering fresh graduates by hiding personal identifiers during early screening.',
+        },
+        { type: 'h3', text: 'Key Highlights' },
+        {
+          type: 'ul',
+          items: [
+            'Award Winner: Earned 3rd Prize and Popular Vote at Generation Thailand National Hackathon Competition 2026.',
+            '72-Hour Ship: Architected, built, and deployed end-to-end on Vercel under strict hackathon deadlines.',
+            'Bias-Free Screening: Recruiter portal masks candidate identities to prioritize verified technical skills.',
+            'Dynamic Dashboards: Streamlined matching flows and real-time review pipelines for recruiters.',
+          ],
+        },
+        { type: 'h3', text: 'Workflow' },
+        {
+          type: 'ol',
+          items: [
+            'Candidate submits a skill-first profile with project evidence while identity fields stay masked.',
+            'Matching engine surfaces top-fit profiles into the recruiter portal dashboard.',
+            'Recruiters shortlist candidates strictly by skill metrics and role fit.',
+            'Identity reveals only after mutual shortlist confirmation to advance to interview.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'that-tae',
+      title: 'That-Tae — Full-Stack E-Commerce',
+      category: 'Full-Stack Web Application',
+      image: '/assets/images/project-that-tae.svg',
+      description:
+        'Responsive cooking kit e-commerce platform built with React, Node.js, Express, MongoDB, and Tailwind CSS — Generation Thailand Cohort #13 Team Project 2026.',
+      richContent: [
+        { type: 'h3', text: 'Objective' },
+        {
+          type: 'p',
+          text: 'Build a complete full-stack e-commerce web platform for Thai cooking kits featuring user authentication, product catalog, cart management, and checkout flows.',
+        },
+        { type: 'h3', text: 'Key Highlights' },
+        {
+          type: 'ul',
+          items: [
+            'Full-Stack Architecture: Connected React + Tailwind CSS frontend with Node.js, Express, and MongoDB RESTful APIs.',
+            'Auth & Security: Implemented account signup, login, and protected checkout flows.',
+            'Shopping Experience: Interactive product catalog, filtering, persistent cart management, and order review.',
+            'Agile Team Delivery: Built collaboratively using Scrum standups, sprint boards, and GitHub PR reviews.',
+          ],
+        },
+        { type: 'h3', text: 'Workflow' },
+        {
+          type: 'ol',
+          items: [
+            'Users browse and filter curated cooking kit catalogs across mobile and desktop.',
+            'Authenticated users add items, update quantities, and manage their cart state.',
+            'RESTful APIs validate orders and persist transactions securely in MongoDB.',
+            'Order summaries confirm checkout and track fulfillment status.',
+          ],
+        },
+      ],
+    },
+    {
       id: 'ecg-ai',
       title: 'Myocardial Infarction AI Prediction',
       category: 'IoT & AI Embedded System',

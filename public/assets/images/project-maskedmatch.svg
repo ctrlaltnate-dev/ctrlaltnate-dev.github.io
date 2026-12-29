@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b150e"/>
+      <stop offset="100%" stop-color="#050806"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#22f05a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22f05a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <g stroke="#22f05a" stroke-opacity="0.12" stroke-width="1">
+    <path d="M0 120 H800 M0 240 H800 M0 360 H800 M0 480 H800"/>
+    <path d="M160 0 V600 M320 0 V600 M480 0 V600 M640 0 V600"/>
+  </g>
+  <rect x="64" y="64" width="672" height="472" rx="28" fill="none" stroke="#22f05a" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 8"/>
+  <g transform="translate(400, 260)" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif">
+    <text y="-24" fill="#22f05a" font-size="18" font-weight="700" letter-spacing="4">3RD PRIZE &amp; POPULAR VOTE · 2026</text>
+    <text y="48" fill="#f5f7f5" font-size="68" font-weight="900" font-style="italic" letter-spacing="-1">MASKEDMATCH</text>
+    <text y="96" fill="#9ec4a2" font-size="22" font-weight="500">Blind Recruitment Web Application · 72h Hackathon</text>
+    <rect x="-150" y="132" width="300" height="42" rx="21" fill="#22f05a" fill-opacity="0.14" stroke="#22f05a" stroke-opacity="0.45"/>
+    <text y="159" fill="#4aff77" font-size="15" font-weight="700" letter-spacing="2">IMAGE PLACEHOLDER</text>
+  </g>
+</svg>

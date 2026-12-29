@@ -176,6 +176,76 @@ export const dataDe: PortfolioDataBundle = {
   ],
   projectsData: [
     {
+      id: 'maskedmatch',
+      title: 'MaskedMatch — Blind-Recruiting-Plattform',
+      category: 'Full-Stack-Webanwendung',
+      image: '/assets/images/project-maskedmatch.svg',
+      description:
+        '3. Preis & Publikumspreis — Generation Thailand National Hackathon 2026. Innerhalb von 72 Stunden entwickelte und auf Vercel bereitgestellte Blind-Recruiting-Webanwendung gegen Voreingenommenheit.',
+      richContent: [
+        { type: 'h3', text: 'Zielsetzung' },
+        {
+          type: 'p',
+          text: 'Konzeption und Live-Bereitstellung einer Skill-First Blind-Recruiting-Plattform innerhalb von 72 Stunden beim Generation Thailand National Hackathon 2026 zur fairen Förderung von Berufseinsteigern.',
+        },
+        { type: 'h3', text: 'Wichtige Merkmale' },
+        {
+          type: 'ul',
+          items: [
+            'Auszeichnung: 3. Preis und Publikumspreis beim Generation Thailand National Hackathon Competition 2026.',
+            '72-Stunden-Release: End-to-End-Architektur und Deployment auf Vercel unter Zeitdruck.',
+            'Vorurteilsfreies Screening: Das Recruiter-Portal blendet persönliche Daten im Erstscreening aus.',
+            'Dynamische Dashboards: Übersichtliche Matching-Flows und schnelle Bewertungs-Pipelines.',
+          ],
+        },
+        { type: 'h3', text: 'Ablauf' },
+        {
+          type: 'ol',
+          items: [
+            'Kandidaten erstellen Skill-First-Profile; Identitätsdaten bleiben zunächst maskiert.',
+            'Das Matching-System sortiert passende Profile in das Recruiter-Dashboard ein.',
+            'Recruiter treffen die Vorauswahl rein nach nachgewiesenen Fähigkeiten.',
+            'Die Identität wird erst nach bestätigter Shortlist für das Interview freigegeben.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'that-tae',
+      title: 'That-Tae — Full-Stack E-Commerce',
+      category: 'Full-Stack-Webanwendung',
+      image: '/assets/images/project-that-tae.svg',
+      description:
+        'Responsive Kochset-E-Commerce-Plattform mit React, Node.js, Express, MongoDB und Tailwind CSS — Generation Thailand Cohort #13 Team-Projekt 2026.',
+      richContent: [
+        { type: 'h3', text: 'Zielsetzung' },
+        {
+          type: 'p',
+          text: 'Entwicklung einer vollständigen Full-Stack-E-Commerce-Plattform für Thai-Kochsets mit Authentifizierung, Produktkatalog, Warenkorbverwaltung und Checkout.',
+        },
+        { type: 'h3', text: 'Wichtige Merkmale' },
+        {
+          type: 'ul',
+          items: [
+            'Full-Stack-Architektur: React + Tailwind CSS Frontend verbunden mit Node.js, Express und MongoDB REST-APIs.',
+            'Authentifizierung: Sichere Registrierung, Anmeldung und geschützter Checkout.',
+            'Einkaufserlebnis: Produktkatalog, Filter, persistenter Warenkorb und Bestellübersicht.',
+            'Agiles Teamwork: Entwicklung mit Scrum-Standups, Sprint-Planung und GitHub-Code-Reviews.',
+          ],
+        },
+        { type: 'h3', text: 'Ablauf' },
+        {
+          type: 'ol',
+          items: [
+            'Nutzer durchsuchen und filtern den Kochset-Katalog auf Mobilgeräten und Desktop.',
+            'Angemeldete Nutzer verwalten Artikel und Mengen im Warenkorb.',
+            'RESTful APIs validieren Bestellungen und speichern Daten sicher in MongoDB.',
+            'Bestellübersichten bestätigen den Checkout und zeigen den Status an.',
+          ],
+        },
+      ],
+    },
+    {
       id: 'ecg-ai',
       title: 'KI-Vorhersage von Myokardinfarkt',
       category: 'IoT & KI-Embedded-System',
