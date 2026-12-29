@@ -250,6 +250,11 @@ export function LiquidGlassShowcase({
 
     const onScroll = () => {
       if (reducedMotion) return;
+      const root = rootRef.current;
+      if (root) {
+        const r = root.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > (window.innerHeight || 900) + 120) return;
+      }
       parallaxRef.current.target = computeTargetParallax();
       if (!parallaxRef.current.raf) {
         parallaxRef.current.raf = requestAnimationFrame(stepParallax);
@@ -313,8 +318,8 @@ export function LiquidGlassShowcase({
             : isLight
             ? `1px solid rgba(255, 255, 255, ${Math.min(1, 0.55 + config.edgeHighlight).toFixed(2)})`
             : `1px solid rgba(255, 255, 255, ${Math.min(0.65, 0.1 + config.edgeHighlight).toFixed(2)})`,
-          backdropFilter: `blur(${blurPx}px) saturate(${satPct}%) brightness(${brightVal.toFixed(2)})`,
-          WebkitBackdropFilter: `blur(${blurPx}px) saturate(${satPct}%) brightness(${brightVal.toFixed(2)})`,
+          backdropFilter: `blur(${blurPx}px) saturate(${satPct}%)`,
+          WebkitBackdropFilter: `blur(${blurPx}px) saturate(${satPct}%)`,
           background: isLight
             ? `rgba(244, 246, 244, ${tintAlpha.toFixed(2)})`
             : `rgba(8, 13, 9, ${tintAlpha.toFixed(2)})`,

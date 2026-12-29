@@ -911,6 +911,7 @@ function ImpactBentoSection({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const hasPlayedRef = useRef<boolean[]>(metrics.map(() => false));
   const [entered, setEntered] = useState<boolean[]>(() => metrics.map(() => false));
 
   useEffect(() => {
@@ -923,19 +924,20 @@ function ImpactBentoSection({
       const enterRange = Math.min(200, vh * 0.28);
       const exitRange = Math.min(130, vh * 0.18);
 
-      const nextEntered: boolean[] = [];
+      let newlyEntered = false;
       for (let i = 0; i < metrics.length; i++) {
         const el = tileRefs.current[i];
-        if (!el) {
-          nextEntered.push(false);
-          continue;
-        }
+        if (!el) continue;
         const rect = el.getBoundingClientRect();
-        const isVisible = rect.top < vh * 0.96 && rect.bottom > 16;
-        nextEntered.push(isVisible);
+        const isVisible = rect.top < vh * 0.94 && rect.bottom > 16;
+
+        if (isVisible && !hasPlayedRef.current[i]) {
+          hasPlayedRef.current[i] = true;
+          newlyEntered = true;
+        }
 
         if (!prefersReduced) {
-          const stagger = (i % 4) * 32;
+          const stagger = (i % 4) * 28;
           const enterRaw = (vh - (rect.top + stagger)) / Math.max(enterRange, 1);
           const exitRaw = (rect.bottom - 12) / Math.max(exitRange, 1);
           const pEnter = Math.max(0, Math.min(1, enterRaw));
@@ -944,17 +946,14 @@ function ImpactBentoSection({
           const e = 1 - Math.pow(1 - p, 3);
           const dir = pExit < pEnter ? -1 : 1;
 
-          el.style.setProperty('--bento-op', e.toFixed(3));
-          el.style.setProperty('--bento-ty', `${((1 - e) * dir * 26).toFixed(1)}px`);
-          el.style.setProperty('--bento-sc', (0.91 + 0.09 * e).toFixed(3));
+          el.style.opacity = e.toFixed(3);
+          el.style.transform = `translate3d(0, ${((1 - e) * dir * 24).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * e).toFixed(3)})`;
         }
       }
 
-      setEntered((prev) =>
-        prev.length === nextEntered.length && prev.every((v, idx) => v === nextEntered[idx])
-          ? prev
-          : nextEntered
-      );
+      if (newlyEntered) {
+        setEntered([...hasPlayedRef.current]);
+      }
     };
 
     const onScroll = () => {
@@ -1098,12 +1097,12 @@ function ImpactBentoSection({
               ref={(el) => {
                 tileRefs.current[idx] = el;
               }}
-              data-bento-reveal
               className={`group relative overflow-hidden rounded-[24px] sm:rounded-[30px] border cursor-default ${cfg.span}`}
               style={{
                 backgroundColor: cfg.style.bg,
                 borderColor: cfg.style.border,
                 color: cfg.style.text,
+                willChange: 'opacity, transform',
               }}
             >
               {/* Single oversized tilted watermark SVG (no duplicate corner badge!) */}
